@@ -11,6 +11,9 @@ metroverse_data/
 # API 키
 .seoul_api_key
 
+# 팀 내부 문서 (협업 규칙)
+rule.md
+
 # Python
 __pycache__/
 *.py[cod]
