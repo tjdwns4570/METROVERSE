@@ -51,7 +51,7 @@
 - **대상**: 서울 소재 1~9호선 299개 역 (평일·주말 시간대 비교는 1~8호선 261개 역)
 - **단위**: 역(호선-역명) × 연도 × 시간대의 하루 평균 승차/하차 인원
 
-> `data/raw/`(116MB)와 `data/processed/`(18MB)는 용량 문제로 Git에 올리지 않습니다. 위 출처에서 직접 받거나, 팀원에게 자료 묶음(`analysis/export_data.py`가 만든 `metroverse_data_*.zip`)을 받아 `data/raw/`에 넣으세요. 파일별 설명·열 정의·이용 조건은 [`analysis/export_readme.md`](analysis/export_readme.md)에 있습니다.
+> `data/raw/`(116MB)와 `data/processed/`(18MB)는 용량 때문에 저장소에 포함되어 있지 않습니다. 위 출처에서 받거나 자료 묶음(`analysis/export_data.py`가 만든 `metroverse_data_*.zip`)을 `data/raw/`에 넣으면 됩니다. 파일별 설명·열 정의·이용 조건은 [`analysis/export_readme.md`](analysis/export_readme.md)에 있습니다.
 > 웹사이트가 읽는 결과 파일(`site/data/`)은 Git에 포함되어 있어, 원자료 없이도 사이트는 바로 열립니다.
 
 ## 폴더 구조
@@ -112,7 +112,7 @@ python analysis/pipeline_type.py  # 3) 역 성격 (1, 2 다음)
 python analysis/export_data.py    # 4) 공유용 자료 묶음 (선택)
 ```
 
-원자료를 API로 새로 받을 때만 서울 열린데이터광장 API 키가 필요합니다. 키 파일(`.seoul_api_key`)은 커밋하지 않습니다.
+원자료를 API로 새로 받을 때만 서울 열린데이터광장 API 키가 필요합니다.
 
 ## 해석의 경계
 
