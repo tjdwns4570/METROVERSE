@@ -4,6 +4,13 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+# 자료 묶음(export_data.py 결과)·압축 파일
+metroverse_data/
+*.zip
+
+# API 키
+.seoul_api_key
+
 # Python
 __pycache__/
 *.py[cod]

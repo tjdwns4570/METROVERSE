@@ -29,36 +29,52 @@
 | 메뉴 | 내용 |
 |------|------|
 | 메인 | 핵심 질문, 분석 범위, 탐험/학습 시작 |
-| 데이터 탐험 | 역 검색·호선 선택, 시간대별 승하차 곡선, 날짜×시간 히트맵 |
+| 데이터 탐험 | 지도에서 역 검색·호선 선택, 시간대별 승하차 곡선 |
+| 역 성격 | 대학가·상권·회사가·주거·환승 규칙 분류 (기준값 조정 가능) |
 | 패턴 그룹 | 그룹별 중심 패턴, 소속 역, 대표·경계 사례 |
 | 패턴 비교 | 같은 역의 평일·주말 비교 (인원/비중 전환) |
 | 발견한 이야기 | 발견 → 근거 → 지역 맥락 → 한계 → 다음 질문 |
 | 튜토리얼 | 6단계: 문제·수집 → 정제 → EDA → 군집분석 → 비교·검증 → 해석 |
+| 하루 재생 | 04시부터 다음 날 03시까지 지도 위 승하차 변화 재생 |
 
-보조 메뉴: 데이터 출처 · 방법 · 한계
+보조 메뉴: 출처 · 방법 · 한계
 
 ## 데이터
 
-- **범위**: 서울교통공사 관할 자료 중 서울 소재 역 (서울 전체·수도권 전체가 아님)
-- **단위**: 날짜별·시간대별 승차/하차, 역명 + 호선
-- 분석 연도·대상 역·기간·관측일 수는 원자료 확인 후 확정
+| 자료 | 출처 | 범위 | 쓰는 곳 |
+|------|------|------|---------|
+| 지하철 호선별 역별 시간대별 승하차 인원 (월 합계) | 서울 열린데이터광장 OA-12252 | 2016-01 ~ 2026-10, 1~9호선 | 지도·탐험·패턴 그룹·하루 재생 |
+| 역별 일별 시간대별 승하차인원 | 서울교통공사, 공공데이터포털 15048032 | 2016 ~ 2024, 1~8호선 | 평일·주말 비교, 역 성격 |
+| 지하철 호선별 역별 승하차 인원 (일 합계) | 서울 열린데이터광장 OA-12914 | 2016-01 ~ 2026-09 | 9호선 평일·주말 비교 |
+| 행정구역 경계, 역 좌표·하천 | 통계청(2013), OpenStreetMap | 서울 | 바탕 지도 |
 
-> 원본 데이터 파일은 용량 문제로 Git에 올리지 않습니다. `data/raw/`에 직접 내려받아 넣어 주세요. (출처 링크는 확정 후 추가)
+- **대상**: 서울 소재 1~9호선 299개 역 (평일·주말 시간대 비교는 1~8호선 261개 역)
+- **단위**: 역(호선-역명) × 연도 × 시간대의 하루 평균 승차/하차 인원
+
+> `data/raw/`(116MB)와 `data/processed/`(18MB)는 용량 문제로 Git에 올리지 않습니다. 위 출처에서 직접 받거나, 팀원에게 자료 묶음(`analysis/export_data.py`가 만든 `metroverse_data_*.zip`)을 받아 `data/raw/`에 넣으세요. 파일별 설명·열 정의·이용 조건은 [`analysis/export_readme.md`](analysis/export_readme.md)에 있습니다.
+> 웹사이트가 읽는 결과 파일(`site/data/`)은 Git에 포함되어 있어, 원자료 없이도 사이트는 바로 열립니다.
 
 ## 폴더 구조
 
 ```
 METROVERSE/
+├── analysis/                  # 분석 코드
+│   ├── data_preparation.ipynb #   정제·EDA 노트북
+│   ├── pipeline_map.py        #   월 자료 → 군집·지도 자료 (site/data/map/metro.*)
+│   ├── pipeline_week.py       #   일별 자료 → 평일·주말 비교 (site/data/map/week.*)
+│   ├── pipeline_type.py       #   역 성격 분류 (site/data/map/type.*)
+│   ├── pipeline.py            #   일별 자료 단일 파이프라인 (site/data/summary.json, stations/, 디자인 시안용)
+│   ├── export_data.py         #   자료 묶음 zip 만들기
+│   └── export_readme.md       #   자료 묶음 설명서
 ├── data/
-│   ├── raw/          # 원자료 (Git 제외)
-│   ├── processed/    # 정제된 데이터 (Git 제외)
-│   └── external/     # 지역 맥락 자료 (학사일정, 시설 정보 등)
-├── notebooks/        # 분석 Jupyter Notebook (튜토리얼 6단계와 연결)
-├── src/              # 공통 Python 코드 (정제·집계·군집 함수)
-├── web/              # 웹사이트 (HTML/CSS/JS + Leaflet)
-│   ├── assets/       # 웹에서 쓰는 데이터(JSON)·이미지
-│   └── prototypes/   # 화면 디자인 시안 (map.html 등)
-├── docs/             # 기획안 등 문서
+│   ├── raw/                   # 원자료 (Git 제외)
+│   ├── processed/             # 정제 결과 (Git 제외)
+│   └── reference/             # 공휴일·시간 구간·역 목록 등 참고표
+├── site/                      # 웹사이트 (HTML/CSS/JS + Leaflet)
+│   ├── index.html             #   메인 사이트
+│   ├── assets/                #   스크립트·스타일·바탕 지도
+│   ├── data/                  #   사이트가 읽는 결과 파일 (map/, stations/)
+│   └── designs/               #   화면 디자인 시안 (A 에디토리얼, B 대시보드, 지도)
 ├── requirements.txt
 └── README.md
 ```
@@ -73,15 +89,30 @@ METROVERSE/
 ```bash
 git clone https://github.com/tjdwns4570/METROVERSE.git
 cd METROVERSE
+```
 
-# 분석 환경
+**웹사이트 보기** — `site/index.html`을 브라우저로 바로 열면 됩니다(지도 라이브러리를 CDN에서 받으므로 인터넷 필요).
+디자인 시안(`site/designs/`)은 `fetch`로 자료를 읽으므로 로컬 서버로 엽니다.
+
+```bash
+cd site
+python -m http.server 8000      # → http://localhost:8000
+```
+
+**분석 다시 돌리기** — `data/raw/`에 원자료를 넣은 뒤 저장소 루트에서 실행합니다.
+
+```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-jupyter notebook
+
+python analysis/pipeline_map.py   # 1) 지도·군집
+python analysis/pipeline_week.py  # 2) 평일·주말 비교 (1 다음)
+python analysis/pipeline_type.py  # 3) 역 성격 (1, 2 다음)
+python analysis/export_data.py    # 4) 공유용 자료 묶음 (선택)
 ```
 
-웹 시안 보기: `web/prototypes/map.html`을 브라우저로 열기
+원자료를 API로 새로 받을 때만 서울 열린데이터광장 API 키가 필요합니다. 키 파일(`.seoul_api_key`)은 커밋하지 않습니다.
 
 ## 해석의 경계
 
