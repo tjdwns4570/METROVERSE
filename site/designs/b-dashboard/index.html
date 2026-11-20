@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METROVERSE — 분석 워크스페이스 (후보 B · 대시보드)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/mv-core.css">
+<style>
+:root{
+  --bg:#f4f6f7; --panel:#ffffff; --ink:#111c24; --ink2:#4b5862; --muted:#7b8790; --line:#e3e7ea; --accent:#0d9488; --accent-d:#0f766e; --accent-s:#e6f5f3;
+  --mv-on:#0d9488; --mv-off:#6d4fc2; --mv-cond-a:#0f766e; --mv-cond-b:#d9480f; --mv-cmp:#1f2933;
+  --mv-text:var(--ink); --mv-muted:var(--muted); --mv-grid:#eef1f3; --mv-axis:#a7b1b8; --mv-band:rgba(13,148,136,.05);
+  --mv-heat-lo:#eaf6f4; --mv-heat-hi:#0b5c55; --mv-missing:#d4d9dd; --mv-surface:#fff; --mv-font-num:"Pretendard Variable",sans-serif;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.logo b{display:block;font-size:14.5px;letter-spacing:.06em}.logo small{color:var(--muted);font-size:11.5px}
+.navlist{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.navlist a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink2);font-weight:500}
+.navlist a span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;width:18px}
+.navlist a:hover{background:var(--bg)}
+.navlist a.on{background:var(--accent-s);color:var(--accent-d);font-weight:700}.navlist a.on span{color:var(--accent)}
+.side .grow{flex:1}
+.side .aux{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:13px}
+.side .aux b{display:block}.side .aux small{color:var(--muted)}
+.side .aux:hover{border-color:var(--accent)}
+/* topbar */
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:30;background:rgba(244,246,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 26px}
+.top h1{font-size:17px;margin:0}.top .crumb{color:var(--muted);font-size:12.5px}
+.top .ctx{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.page{display:none;padding:22px 26px 60px}.page.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h2 small{color:var(--muted);font-weight:500;font-size:12px}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.grid{display:grid;gap:14px}
+/* overview */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.hero .card.title{padding:26px 26px 22px;background:linear-gradient(160deg,#fff 0,#fff 55%,var(--accent-s) 100%)}
+.eyebrow{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.hero h3{font-size:34px;line-height:1.25;margin:8px 0 10px;letter-spacing:-.02em}
+.hero p{color:var(--ink2);margin:0 0 16px;font-size:15px}
+.who{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{color:var(--muted);font-size:12px}.kpi b{display:block;font-size:24px;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.find .n{font-size:28px;font-weight:800;color:var(--accent-d);letter-spacing:-.02em}
+.find h4{margin:4px 0;font-size:14.5px}.find p{margin:0 0 8px;color:var(--ink2);font-size:13px}
+.find button{border:0;background:none;color:var(--accent-d);font-weight:700;cursor:pointer;padding:0}
+/* explore */
+.ex{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;gap:14px;align-items:start}
+.listcard{position:sticky;top:70px;max-height:calc(100vh - 90px);display:flex;flex-direction:column;padding:12px}
+.listcard input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.listcard input:focus{outline:2px solid var(--accent);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 8px}
+.mv-chip{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer}
+.mv-chip.is-sel{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.count{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.list{overflow:auto;flex:1;margin:0 -4px}
+.mv-item{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;padding:7px 6px;border-radius:7px;cursor:pointer;text-align:left}
+.mv-item:hover{background:var(--bg)}.mv-item.is-sel{background:var(--accent-s);font-weight:700}
+.mv-item-meta{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:400}
+.stbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stbar h3{margin:0;font-size:22px;letter-spacing:-.02em}.stbar .full{color:var(--muted);font-size:12.5px}
+.st-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink2)}
+.st-meta span{background:var(--bg);border-radius:6px;padding:3px 8px}.st-meta b{color:var(--ink)}
+.mv-gchip{display:inline-flex;gap:4px;align-items:center;padding:0 7px;border-radius:5px;background:color-mix(in srgb,var(--g) 14%,#fff);color:color-mix(in srgb,var(--g) 75%,#000);font-weight:700;text-decoration:none}
+.seg{display:inline-flex;background:var(--bg);border-radius:8px;padding:2px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12.5px;color:var(--ink2)}
+.seg button.is-sel{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+select{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.rail{position:sticky;top:70px;display:grid;gap:14px}
+.obs .q{font-weight:700;font-size:15px;line-height:1.45;margin-bottom:8px}
+.obs p{margin:8px 0 0;font-size:13px;color:var(--ink2);background:var(--accent-s);border-radius:8px;padding:10px}
+.obs .btn{width:100%;justify-content:center}
+.links{display:grid;gap:6px}
+.links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px}
+.links a:hover{border-color:var(--accent);color:var(--accent-d)}
+.links a small{color:var(--muted);font-weight:500}
+/* groups */
+.gtabs{display:grid;grid-template-columns:repeat(var(--k,4),1fr);gap:12px;margin-bottom:14px}
+.mv-gtab{display:grid;grid-template-columns:auto 1fr;gap:0 10px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.mv-gtab b{grid-row:1/3;width:30px;height:30px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:15px}
+.mv-gtab span{font-weight:700;font-size:13px;line-height:1.35}.mv-gtab small{color:var(--muted);font-size:12px}
+.mv-gtab .mv-gspark{grid-column:1/3;margin-top:6px}
+.mv-gtab.is-sel{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 25%,transparent)}
+.gmain{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.mv-ginfo-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.mv-ginfo-head b{width:38px;height:38px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:19px}
+.mv-ginfo-head strong{display:block;font-size:15px}.mv-ginfo-head small{color:var(--muted);font-size:12px}
+.mv-ginfo-dl{margin:0;display:grid;gap:6px;font-size:13px}
+.mv-ginfo-dl div{display:flex;justify-content:space-between;background:var(--bg);border-radius:7px;padding:6px 10px}
+.mv-ginfo-dl dt{color:var(--ink2)} .mv-ginfo-dl dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.mv-ginfo-sel{font-size:12.5px;color:var(--ink2);margin:10px 0}
+.mv-link{border:0;background:none;color:var(--accent-d);font-weight:700;cursor:pointer;padding:0}
+.glist{max-height:430px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px}
+.mv-member{display:flex;align-items:center;gap:6px;border:0;background:none;padding:5px 4px;border-radius:6px;cursor:pointer;text-align:left;font-size:12.5px;min-width:0}
+.mv-member:hover{background:var(--bg)}.mv-member span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-member small{margin-left:auto;color:var(--muted);font-size:11px}
+.mv-tag{font-style:normal;font-size:10px;padding:0 4px;border-radius:4px;font-weight:700;white-space:nowrap}
+.mv-tag-rep{background:var(--g);color:#fff}.mv-tag-bnd{border:1px dashed var(--muted);color:var(--ink2)}.mv-tag-sel{background:var(--ink);color:#fff}
+.kexp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.mtable{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:8px}
+.mtable th,.mtable td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}.mtable th:first-child,.mtable td:first-child{text-align:left}
+.mtable tr.sel{background:var(--accent-s);font-weight:700}
+/* compare */
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cbar label{display:flex;gap:6px;align-items:center;color:var(--ink2);font-size:12.5px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:14px;align-items:start}
+.cmp-stats{margin:0;display:grid;gap:10px}
+.cmp-stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cmp-stats dt{font-size:12px;color:var(--muted)} .cmp-stats dd{margin:2px 0 0;font-size:14px}
+.cmp-stats dd b{font-size:22px} .cmp-stats small{display:block;color:var(--muted);font-size:11.5px}
+.mv-up{color:#c2410c;font-weight:700}.mv-down{color:var(--accent-d);font-weight:700}
+/* story & tutorial */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.steps .s{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.steps .s b{font-size:11.5px;color:var(--accent)}.steps .s p{margin:4px 0 0;font-size:12.5px;color:var(--ink2)}
+.steps .s.todo{border-style:dashed;background:transparent}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:4px}
+.tag.o{background:var(--accent-s);color:var(--accent-d)}.tag.i{background:#fff1e8;color:#b4410c}
+.tsteps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tsteps span{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px}
+.tsteps span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+pre{margin:8px 0 0;padding:12px 14px;border-radius:10px;background:#0f1a22;color:#d5e5e2;font-size:12px;line-height:1.6;overflow:auto;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.res table{width:100%;border-collapse:collapse;font-size:12.5px}.res td,.res th{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+.res td:first-child,.res th:first-child{text-align:left}.res .bad{background:#fff4e5;font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,28,36,.35);display:none;place-items:center;z-index:100;padding:20px}
+.modal.open{display:grid}
+.modal .box{background:#fff;border-radius:14px;max-width:680px;width:100%;max-height:85vh;overflow:auto;padding:22px 26px;position:relative}
+.modal h3{font-size:13.5px;color:var(--accent-d);margin:18px 0 4px}.modal p,.modal li{font-size:13.5px;color:var(--ink2)}
+.modal .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:20px;cursor:pointer}
+.mv-empty{color:var(--muted);font-size:13px;padding:10px}
+@media (max-width:1180px){.ex{grid-template-columns:230px minmax(0,1fr)}.rail{grid-column:1/-1;position:static;grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}.side{position:sticky;top:0;height:auto;z-index:40;flex-direction:row;align-items:center;padding:8px 12px;overflow-x:auto}
+  .logo{border:0;padding:0 10px 0 0;margin:0}.logo small{display:none}.navlist{display:flex}.navlist a{white-space:nowrap;padding:6px 8px}.navlist a span{display:none}
+  .side .grow{display:none}.side .aux{width:auto;white-space:nowrap;padding:6px 10px}.side .aux small{display:none}
+  .top{position:static;padding:10px 16px}.top .ctx{display:none}.page{padding:14px 16px 40px}
+  .hero,.ex,.gmain,.cgrid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.finds,.steps{grid-template-columns:1fr}
+  .listcard{position:static;max-height:360px}.rail{grid-template-columns:1fr}.gtabs{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="logo"><i>M</i><div><b>METROVERSE</b><small>서울 지하철 생활 패턴</small></div></div>
+  <ul class="navlist" id="nav">
+    <li><a href="#main" data-page="main"><span>01</span>메인</a></li>
+    <li><a href="#explore" data-page="explore"><span>02</span>데이터 탐험</a></li>
+    <li><a href="#groups" data-page="groups"><span>03</span>패턴 그룹</a></li>
+    <li><a href="#compare" data-page="compare"><span>04</span>패턴 비교</a></li>
+    <li><a href="#stories" data-page="stories"><span>05</span>발견한 이야기</a></li>
+    <li><a href="#tutorial" data-page="tutorial"><span>06</span>튜토리얼</a></li>
+  </ul>
+  <div class="grow"></div>
+  <button class="aux" id="openAbout"><b>출처·방법·한계</b><small>서울교통공사 2024 · 258개 역</small></button>
+</aside>
+
+<div class="main">
+  <div class="top"><div><div class="crumb">METROVERSE /</div><h1 id="ptitle">메인</h1></div>
+    <div class="ctx"><span class="pill">선택 역 <b data-mv="station-name"></b><span data-mv="station-line"></span></span><span class="pill">기간 <b data-mv="sum-period"></b></span></div></div>
+
+  <!-- 01 메인 -->
+  <section class="page" id="p-main">
+    <div class="hero">
+      <div class="card title">
+        <div class="eyebrow">PROJECT · 지하철 데이터로 읽는 서울의 생활 패턴</div>
+        <h3>같은 지하철,<br>서로 다른 하루</h3>
+        <p>서울의 역들은 어떤 하루의 리듬을 공유할까? 시간대별 승하차에서 공통점과 차이를 찾고, 비슷한 역을 묶은 뒤 지역 맥락과 연결해 해석합니다.</p>
+        <div class="who">작성자 ○○○ · 팀원 ○○○ · 데이터사이언스 웹 튜토리얼</div>
+        <a class="btn p" href="#explore">역 탐험하기 →</a> <a class="btn" href="#tutorial">분석 과정 배우기</a>
+      </div>
+      <div class="card"><h2>서울 전체, 평일과 주말의 하루 <small>모든 대상 역 합계 · 하루 평균</small></h2><div data-mv="sys-curve" data-h="250"></div></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>분석 기간</small><b data-mv="sum-period"></b></div>
+      <div class="kpi"><small>대상 역 (서울 소재 · 호선별)</small><b data-mv="sum-stations"></b></div>
+      <div class="kpi"><small>하루 평균 승차+하차</small><b data-mv="sum-avg"></b></div>
+      <div class="kpi"><small>패턴 그룹 (분석 후 결정)</small><b data-mv="sum-k"></b></div>
+    </div>
+    <div class="finds" data-mv="facts"></div>
+  </section>
+
+  <!-- 02 데이터 탐험 -->
+  <section class="page" id="p-explore">
+    <div class="ex">
+      <div class="card listcard">
+        <input data-mv="search" type="search" placeholder="역명 검색" aria-label="역명 검색">
+        <div class="chips" data-mv="lines"></div>
+        <div class="count" data-mv="list-count"></div>
+        <div class="list" data-mv="list"></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="stbar"><span data-mv="station-line"></span><h3 data-mv="station-name"></h3><span class="full" data-mv="station-full"></span></div>
+          <div class="st-meta" data-mv="station-meta"></div>
+        </div>
+        <div class="card">
+          <h2>시간대별 승하차 <small>승차 실선 · 하차 점선</small><span class="r"><button class="ghost" data-mv="tabletoggle" aria-pressed="false">표 보기</button></span></h2>
+          <div class="toolbar">
+            <div class="seg" data-mv="cond"><button data-cond="weekday">평일</button><button data-cond="weekend">주말·공휴일</button><button data-cond="sat">토</button><button data-cond="sunhol">일·공휴일</button></div>
+            <select data-mv="month" aria-label="월"></select>
+            <div class="seg" data-mv="unit"><button data-unit="count">인원</button><button data-unit="share">비중</button></div>
+          </div>
+          <div data-mv="curve" data-h="280"></div><div data-mv="table" hidden></div>
+        </div>
+        <div class="card">
+          <h2>날짜 × 시간대 <small>366일 × 20개 시간대</small><span class="r"><div class="seg" data-mv="heatmode"><button data-heat="total">합계</button><button data-heat="on">승차</button><button data-heat="off">하차</button></div></span></h2>
+          <div data-mv="heat" data-h="190"></div>
+          <div class="mv-heat-legend"><span><i style="background:#eaf6f4"></i>적음</span><span><i style="background:#0b5c55"></i>많음</span><span><i style="background:#fff"></i>0명</span><span><i style="background:#d4d9dd"></i>자료 없음</span></div>
+        </div>
+      </div>
+      <div class="rail">
+        <div class="card obs"><h2>관찰 질문</h2><div class="q">아침에 타는 사람이 많은가, 내리는 사람이 많은가?</div>
+          <button class="btn" data-mv="observe-btn">데이터로 확인하기</button><p data-mv="observe-answer" hidden></p></div>
+        <div class="card"><h2>다음으로</h2><div class="links">
+          <a href="#groups" data-goto-group-self>이 역과 비슷한 역 보기 <small>03 →</small></a>
+          <a href="#compare" data-goto-compare>평일·주말 비교하기 <small>04 →</small></a>
+          <a href="#tutorial">인원과 비중은 왜 다를까? <small>튜토리얼 →</small></a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 패턴 그룹 -->
+  <section class="page" id="p-groups">
+    <div class="gtabs" data-mv="group-tabs"></div>
+    <div class="gmain">
+      <div class="grid">
+        <div class="card"><h2>선택 그룹의 중심 승하차 패턴 <small>평일 · 하루 합 = 100%</small></h2><div data-mv="group-curve" data-h="300"></div></div>
+        <div class="card"><h2>군집 수 바꿔 보기 <small>기본은 선정된 결과</small></h2>
+          <div class="kexp"><select data-mv="k-select" aria-label="군집 수"></select><span data-mv="k-metrics"></span></div>
+          <table class="mtable" id="ktable"></table></div>
+      </div>
+      <div class="card"><div data-mv="group-info"></div><div class="glist" data-mv="group-list"></div></div>
+    </div>
+  </section>
+
+  <!-- 04 패턴 비교 -->
+  <section class="page" id="p-compare">
+    <div class="card"><div class="cbar">
+      <label>역 <select data-mv="cmp-station"></select></label><label>기준 <select data-mv="cmp-a"></select></label><label>비교 <select data-mv="cmp-b"></select></label>
+      <div class="seg" data-mv="cmpunit"><button data-cmpunit="count">인원</button><button data-cmpunit="share">비중</button></div></div></div>
+    <div class="cgrid">
+      <div class="grid">
+        <div class="card"><h2 data-mv="cmp-title"></h2><div data-mv="cmp-curve" data-h="290"></div></div>
+        <div class="card"><h2>시간대 비중 차이 <small>비교 − 기준</small></h2><div data-mv="cmp-diff" data-h="170"></div></div>
+      </div>
+      <dl class="cmp-stats" data-mv="cmp-stats"></dl>
+    </div>
+  </section>
+
+  <!-- 05 이야기 (미리보기) -->
+  <section class="page" id="p-stories">
+    <div class="card" style="margin-bottom:14px"><div class="eyebrow">이야기 미리보기</div><h3 style="font-size:22px;margin:4px 0">이름이 같은 ‘잠실’, 왜 다른 그룹일까?</h3><p style="margin:0;color:var(--ink2)" data-mv="story-find"></p></div>
+    <div class="steps">
+      <div class="s"><b>01 발견</b><p><span class="tag o">관찰</span>2호선·8호선 잠실이 다른 그룹</p></div>
+      <div class="s"><b>02 근거 확인</b><p>두 역의 평일 곡선 비교 (아래)</p></div>
+      <div class="s todo"><b>03 지역 맥락</b><p><span class="tag i">해석</span>공식 지역 자료 조사 예정</p></div>
+      <div class="s todo"><b>04 다른 설명·한계</b><p>환승 구조·출구 위치 등</p></div>
+      <div class="s"><b>05 다음 질문</b><p>다른 환승역도 갈릴까?</p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h2>근거: 두 잠실의 평일 시간대 비중</h2><div data-mv="story-curve" data-ids="L2-216,L8-2815" data-h="240"></div></div>
+  </section>
+
+  <!-- 06 튜토리얼 (미리보기) -->
+  <section class="page" id="p-tutorial">
+    <div class="tsteps"><span>01 문제·수집</span><span class="on">02 정제·관리</span><span>03 EDA</span><span>04 군집분석</span><span>05 비교·검증</span><span>06 해석·인사이트</span></div>
+    <div class="cgrid" style="margin-top:0">
+      <div class="card"><h2>개념 · 원자료의 13–14시 칸이 이상하다</h2>
+        <p style="color:var(--ink2);margin:0">2024년 4월에만 13–14시 값이 다른 달의 8배였습니다. 그 칸이 앞 시간대(06시 이전~12–13시)의 합과 정확히 같아서, 소계 칸이 끼어 뒤 시간대가 한 칸씩 밀린 것으로 판단했습니다.</p>
+        <pre>V  = df[hour_cols].to_numpy()
+cs = V.cumsum(axis=1)
+hit = (V[:, 8] == cs[:, 7])          # 13–14시 칸 == 앞 칸들의 합?
+print(pd.Series(hit).groupby(df["month"]).mean())</pre></div>
+      <div class="card res"><h2>결과 확인</h2><table><thead><tr><th>월</th><th>소계 일치</th><th>서울시 합계 대비</th></tr></thead><tbody data-mv="tut-table"></tbody></table>
+        <a class="btn" style="margin-top:12px" href="#explore">같은 조건으로 체험 →</a></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="modal" id="about" role="dialog" aria-label="출처·방법·한계"><div class="box"><button class="x" id="closeAbout" aria-label="닫기">×</button><h2 style="margin:0">출처·방법·한계</h2><div data-mv="about"></div></div></div>
+
+<script src="../../assets/mv-core.js" data-base="../../data/"></script>
+<script src="../../assets/mv-app.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const TITLES = { main: "메인", explore: "데이터 탐험", groups: "패턴 그룹", compare: "패턴 비교", stories: "발견한 이야기", tutorial: "튜토리얼" };
+function route() {
+  const p = (location.hash || "#main").slice(1).split("?")[0];
+  const page = TITLES[p] ? p : "main";
+  document.querySelectorAll(".page").forEach((s) => s.classList.toggle("on", s.id === "p-" + page));
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === page));
+  $("#ptitle").textContent = TITLES[page];
+  window.scrollTo(0, 0);
+  window.dispatchEvent(new Event("resize"));
+}
+addEventListener("hashchange", route); route();
+$("#openAbout").onclick = () => $("#about").classList.add("open");
+$("#closeAbout").onclick = () => $("#about").classList.remove("open");
+$("#about").onclick = (e) => { if (e.target.id === "about") $("#about").classList.remove("open"); };
+APP.on("goto", (p) => (location.hash = p));
+APP.on("ready", () => {
+  const E = MV.S.eda;
+  MV.curve($('[data-mv="sys-curve"]'), { unit: "count", height: 250, series: [
+    { label: "평일 승차", values: E.weekday_on, color: "#0f766e" }, { label: "평일 하차", values: E.weekday_off, color: "#0f766e", dash: "6 5" },
+    { label: "주말 승차", values: E.weekend_on, color: "#d9480f" }, { label: "주말 하차", values: E.weekend_off, color: "#d9480f", dash: "6 5" }] });
+  document.querySelector(".gtabs").style.setProperty("--k", MV.S.cluster.k);
+  const M = MV.S.cluster.metrics;
+  $("#ktable").innerHTML = `<thead><tr><th>k</th><th>실루엣</th><th>안정성(ARI)</th><th>최소 그룹</th></tr></thead><tbody>` +
+    M.map((r) => `<tr class="${r.k === MV.S.cluster.k ? "sel" : ""}"><td>${r.k}${r.k === MV.S.cluster.k ? " ✓" : ""}</td><td>${r.silhouette}</td><td>${r.stability}</td><td>${r.min_size}</td></tr>`).join("") + `</tbody>`;
+  const v = MV.S.meta.clean_log.validation.monthly;
+  $('[data-mv="tut-table"]').innerHTML = [3, 4, 5].map((m) => `<tr class="${m === 4 ? "bad" : ""}"><td>${m}월</td><td>${m === 4 ? "100%" : "0%"}</td><td>${v[m - 1].on_ratio.toFixed(4)}</td></tr>`).join("");
+  const a = MV.byId["L2-216"], b = MV.byId["L8-2815"];
+  $('[data-mv="story-find"]').innerHTML = `2호선 잠실(평일 ${MV.fmt(a.avg_wd)}명)은 <b>${MV.groups[a.group].letter} · ${MV.groups[a.group].name}</b>, 8호선 잠실(${MV.fmt(b.avg_wd)}명)은 <b>${MV.groups[b.group].letter} · ${MV.groups[b.group].name}</b>.`;
+});
+APP.on("facts", (box, F) => {
+  const top = F.weekendTop[0];
+  box.innerHTML = `
+  <div class="card find"><div class="n">${F.split.length}곳</div><h4>이름은 같아도 호선마다 다른 하루</h4><p>호선별로 다른 그룹에 묶인 환승역. 예: ${F.split.slice(0, 3).map((v) => v[0].name).join(", ")}</p><button onclick="location.hash='stories'">이야기 →</button></div>
+  <div class="card find"><div class="n">${top.r.toFixed(2)}배</div><h4>주말이 더 붐비는 ${top.s.name}</h4><p>주말·공휴일 하루 평균 ÷ 평일. 원인은 일정 자료와 대조 필요.</p><button onclick="APP.select('${top.s.id}');location.hash='compare'">비교 →</button></div>
+  <div class="card find"><div class="n">${F.concStay} / ${F.conc.length}</div><h4>주말엔 ‘집중형’이 사라진다</h4><p>평일 집중형 역 중 주말에도 같은 그룹에 가까운 역</p><button onclick="location.hash='groups'">그룹 →</button></div>`;
+});
+APP.start();
+</script>
+</body>
+</html>
