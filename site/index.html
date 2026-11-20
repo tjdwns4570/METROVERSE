@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METROVERSE — 같은 지하철, 서로 다른 하루</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --ink:#16202b; --ink2:#4a5661; --muted:#7b8790; --line:#e3e7ea; --soft:#f4f7f7; --ac:#0f766e; --acs:#e7f4f2;
+  --on:#0f9f8f; --off:#7c5cbf; --cmp:#9aa4ac; --panel-w:384px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#eef1f3;color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+#map{position:fixed;inset:0;background:#eef1f3}
+.leaflet-container{font-family:inherit;background:#eef1f3}
+.gu{text-align:center;font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none;color:#a7b0b7}
+.tipname{background:#16202b;color:#fff;border:0;border-radius:6px;font-weight:700;font-size:12.5px;padding:3px 8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.tipname::before{display:none}
+.leaflet-tooltip.hover{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:6px 9px;font-size:12px;color:var(--ink)}
+.leaflet-tooltip.hover b{font-size:13px}
+.lb{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;color:#fff;font-size:11px;font-weight:800;vertical-align:middle;line-height:1}
+.muted{color:var(--muted)}
+/* 상단 메뉴 */
+.topnav{position:fixed;z-index:1000;top:14px;left:14px;right:14px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:14px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.brand{font-weight:900;letter-spacing:.14em;font-size:13.5px;border:0;background:none;cursor:pointer;padding:0}
+.menu{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+.menu button{border:0;background:none;padding:6px 11px;border-radius:8px;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.menu button:hover{background:var(--soft)}
+.menu button.on{background:var(--acs);color:var(--ac);font-weight:700}
+.auxbtn{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.auxbtn:hover{border-color:var(--ac);color:var(--ac)}
+/* 왼쪽 패널 */
+.panel{position:fixed;z-index:900;top:78px;left:14px;bottom:86px;width:var(--panel-w);background:rgba(255,255,255,.98);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.14);overflow:auto;padding:20px 20px 22px}
+.view{display:none}.view.on{display:block}
+.ey{font-size:11.5px;font-weight:800;color:var(--ac);letter-spacing:.08em}
+.panel h1{font-size:34px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em;font-weight:900}
+.panel h1 span{color:var(--ac)}
+.panel h2{font-size:22px;margin:4px 0 6px;letter-spacing:-.02em}
+.panel h3{font-size:13.5px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.panel h3 small{font-weight:500;color:var(--muted);font-size:12px}
+.panel h3 .r{margin-left:auto}
+.panel p{color:var(--ink2);font-size:14px;line-height:1.65;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:700;font-size:13.5px;border:1px solid var(--ink);background:#fff;cursor:pointer;margin:0 4px 6px 0}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.kpi div{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:11.5px;color:#66727c}
+.kpi b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .up{color:#b45309}.kpi .down{color:var(--ac)}
+.find{border-top:1px solid #edf0f2;padding:10px 0;font-size:13px;line-height:1.5}
+.find b{color:var(--ac);font-size:16px;margin-right:6px}
+.find button{border:0;background:none;color:var(--ac);font-weight:700;cursor:pointer;padding:0;font-size:12.5px}
+.who{font-size:12px;color:var(--muted);margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
+.seg button{border:0;background:none;padding:3px 10px;border-radius:999px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#fff}
+select{font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.search{position:relative}
+.search input{width:100%;padding:10px 12px 10px 34px;border:1px solid var(--line);border-radius:10px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b8790' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 11px 50% no-repeat;font-size:14px}
+.search input:focus{outline:2px solid var(--ac);background-color:#fff}
+.results{position:absolute;z-index:5;left:0;right:0;top:44px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.12);max-height:300px;overflow:auto;display:none}
+.results.on{display:block}
+.results button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;padding:8px 10px;text-align:left;cursor:pointer;font-size:13.5px}
+.results button:hover,.results button.hl{background:var(--soft)}
+.results small{margin-left:auto;color:var(--muted);font-size:11.5px}
+.sthead{display:flex;align-items:center;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.sthead h2{margin:0;font-size:28px}
+.gchip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--g) 13%,#fff);color:color-mix(in srgb,var(--g) 80%,#000);border:0;cursor:pointer}
+.gchip i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.stmeta{font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:3px 12px;margin-bottom:6px}
+.stmeta b{color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px;font-size:12.5px;color:var(--ink2)}
+.chart{position:relative}
+.legend-line{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink2);margin-bottom:2px}
+.legend-line span{display:inline-flex;align-items:center;gap:5px}
+.tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;z-index:20;background:#16202b;color:#f3f6f7;border-radius:8px;padding:7px 9px;font-size:11.5px;line-height:1.5;min-width:150px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.tip b{display:block;font-size:12px}.tip div{display:flex;gap:6px;align-items:center}.tip div span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;padding-left:10px}
+.tip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.q{margin-top:14px;background:#f2f8f7;border-left:3px solid var(--ac);padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.45}
+.q p{font-weight:500;font-size:13px;margin:8px 0 0;color:var(--ink2)}
+.q .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.q .acts button{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--ac);color:var(--ac);background:#fff;cursor:pointer;font-weight:600}
+.q .acts button.p{background:var(--ac);color:#fff}
+.empty{color:var(--muted);font-size:13px;padding:14px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px}
+.glist{display:grid;gap:8px}
+.gcard{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}
+.gcard b.l{grid-row:1/3;width:30px;height:30px;border-radius:9px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+.gcard strong{font-size:13.5px}.gcard small{color:var(--muted);font-size:12px}
+.gcard .n{grid-row:1/3;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+.gcard .sp{grid-column:1/4;margin-top:4px}
+.gcard.on{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 25%,transparent)}
+.members{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:6px;max-height:260px;overflow:auto}
+.members button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:5px 2px;cursor:pointer;font-size:12.5px;text-align:left;border-bottom:1px solid #f0f2f4}
+.members button small{margin-left:auto;color:var(--muted);font-size:11px}
+.steps{counter-reset:s;display:grid;gap:8px;margin-top:10px}
+.steps div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+.steps div b{display:block;color:var(--ink);font-size:13.5px}
+.steps div.todo{border-style:dashed}
+.legend .lrow{display:flex;align-items:center;gap:7px;padding:2.5px 2px;font-size:12px}
+.legend .lrow span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend-line .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.note.warn{color:#9a3412;background:#fff7ed;border-radius:8px;padding:6px 9px}
+ul.sum{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+ul.sum li{font-size:13px;line-height:1.5;color:var(--ink2);border-bottom:1px solid #f0f2f4;padding-bottom:6px}
+ul.sum li b:first-child{display:block;color:var(--ink);font-size:12px}
+.grow{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12.5px;flex-wrap:wrap}
+.grow > span:first-child{width:30px}
+.tblbox{margin:8px 0 2px;font-size:12.5px}
+.tblbox summary{cursor:pointer;color:var(--ac);font-weight:700}
+.tbl{border-collapse:collapse;width:100%;margin-top:6px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.sum td{font-weight:800}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:4px;margin-left:6px;background:#fff4e5;color:#9a3412;vertical-align:1px}
+/* 역 성격 */
+.tchip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--g) 14%,#fff);color:color-mix(in srgb,var(--g) 78%,#000);border:0;cursor:pointer;white-space:nowrap}
+.tchip i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.tchip.sub{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--g) 45%,#fff);font-weight:600}
+.tcard{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left;width:100%}
+.tcard i{grid-row:1/3;width:14px;height:14px;border-radius:50%;background:var(--g)}
+.tcard strong{font-size:13.5px}.tcard small{grid-column:2;color:var(--muted);font-size:11.5px;line-height:1.45}
+.tcard .n{grid-row:1/3;grid-column:3;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+.tcard.on{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 25%,transparent)}
+.ev{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.ev td{padding:4px 4px;border-bottom:1px solid #f0f2f4;vertical-align:top}
+.ev td:nth-child(2),.ev td:nth-child(3){text-align:right;white-space:nowrap}
+.ev tr.hd td{font-weight:800;padding-top:9px;border-bottom:1px solid var(--line)}
+.ev .ok{color:#0f766e;font-weight:800}.ev .no{color:#b4bbc0}
+.tune{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:12px;font-size:12.5px}
+.tune summary{cursor:pointer;font-weight:700;color:var(--ac)}
+.tune label{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-top:9px;color:var(--ink2)}
+.tune label b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.tune input[type=range]{grid-column:1/3;width:100%;accent-color:var(--ac);margin:2px 0 0}
+.tune h6{margin:12px 0 0;font-size:12px;display:flex;align-items:center;gap:6px}
+.tune h6 i{width:9px;height:9px;border-radius:50%;background:var(--g)}
+/* 아래 연도 막대 */
+.yearbar{position:fixed;z-index:950;left:calc(var(--panel-w) + 28px);right:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.yearbar .lbl{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;padding-left:4px}
+.years{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.years button{flex:1 1 0;min-width:38px;border:0;background:none;border-radius:8px;padding:6px 2px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;font-variant-numeric:tabular-nums;position:relative}
+.years button small{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:-2px}
+.years button:hover{background:var(--soft)}
+.years button.on{background:var(--ink);color:#fff}.years button.on small{color:#c9d3d8}
+.playbtn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:800;font-size:13.5px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.playbtn:hover{filter:brightness(1.06)}
+/* 범례 */
+.legend{position:fixed;z-index:800;right:14px;bottom:86px;width:250px;background:rgba(255,255,255,.96);border-radius:12px;padding:10px 12px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.legend h6{margin:0 0 5px;font-size:11.5px;color:#66727c;font-weight:600}
+.legend button{display:flex;width:100%;align-items:center;gap:7px;border:0;background:none;padding:3px 2px;cursor:pointer;font-size:12px;text-align:left;border-radius:6px}
+.legend button:hover{background:var(--soft)}
+.legend button.dim{opacity:.35}
+.legend i{width:11px;height:11px;border-radius:50%;flex:none}
+.legend button span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend .lines{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px;padding-top:7px;border-top:1px solid #eef0f2}
+/* 하루 재생 */
+.playui{display:none}
+body.playing .playui{display:block}
+body.playing .legend{display:none}
+.clock{position:fixed;z-index:800;top:86px;left:calc(var(--panel-w) + 34px);pointer-events:none}
+.clock b{display:block;font-size:58px;font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);text-shadow:0 2px 0 #fff,0 0 18px #fff}
+.clock small{display:block;color:var(--ink2);font-size:13px;margin-top:4px;text-shadow:0 0 8px #fff}
+.rank{position:fixed;z-index:800;top:86px;right:60px;width:270px;background:rgba(255,255,255,.96);border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.rank .seg{margin-bottom:6px}
+.rank .row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid #f0f2f4;cursor:pointer}
+.rank .row span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.timeline{position:fixed;z-index:960;left:calc(var(--panel-w) + 28px);right:14px;bottom:82px;background:rgba(255,255,255,.97);border-radius:14px;padding:10px 14px 8px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.timeline .row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.tbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+.tl{position:relative;height:58px}
+.tl svg{position:absolute;inset:0 0 16px 0;width:100%;height:42px}
+.tl input{position:absolute;left:0;right:0;top:0;width:100%;height:42px;margin:0;opacity:0;cursor:pointer}
+.tl .knob{position:absolute;top:0;height:42px;width:2px;background:var(--ink);pointer-events:none}
+.tl .knob::after{content:attr(data-l);position:absolute;top:-2px;left:6px;font-size:11px;font-weight:800;background:var(--ink);color:#fff;border-radius:5px;padding:0 6px;white-space:nowrap}
+.tl .ticks{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.speed{display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:11.5px;color:var(--ink2)}
+.pkey{display:flex;gap:12px;font-size:12px;color:var(--ink2);margin:8px 0}
+.pkey i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+/* 출처 서랍 */
+.drawer{position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:26px 28px}
+.drawer.open{transform:none}
+.drawer h2{margin:0 0 6px}
+.drawer h3{font-size:14px;color:var(--ac);margin:20px 0 4px}
+.drawer p,.drawer li{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.drawer .x{position:absolute;right:18px;top:16px;border:0;background:none;font-size:22px;cursor:pointer}
+.drawer table{border-collapse:collapse;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
+.drawer td,.drawer th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.drawer td:first-child,.drawer th:first-child{text-align:left}
+.drawer tr.sel{background:var(--acs);font-weight:700}
+@media (max-width:900px){
+  :root{--panel-w:0px}
+  .topnav{top:8px;left:8px;right:8px;padding:6px 8px;gap:8px}
+  .panel{top:auto;left:8px;right:8px;bottom:70px;width:auto;max-height:46vh;padding:16px}
+  .panel h1{font-size:26px}
+  .yearbar{left:8px;right:8px;bottom:8px;padding:6px}
+  .yearbar .lbl{display:none}
+  .legend{display:none}
+  .timeline{left:8px;right:8px;bottom:70px}
+  body.playing .panel{display:none}
+  .clock{left:16px;top:66px}.clock b{font-size:40px}
+  .rank{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="map" aria-label="서울 지하철 역 지도"></div>
+
+<header class="topnav">
+  <button class="brand" data-go="main">METROVERSE</button>
+  <nav class="menu" id="menu">
+    <button data-go="main">메인</button><button data-go="explore">데이터 탐험</button><button data-go="types">역 성격</button><button data-go="groups">패턴 그룹</button>
+    <button data-go="compare">패턴 비교</button><button data-go="stories">발견한 이야기</button><button data-go="tutorial">튜토리얼</button>
+  </nav>
+  <button class="auxbtn" id="openAbout">출처·방법·한계</button>
+</header>
+
+<aside class="panel" id="panel">
+  <!-- 메인 -->
+  <section class="view" data-view="main">
+    <div class="ey">지하철 데이터로 읽는 서울의 생활 패턴</div>
+    <h1>같은 지하철,<br><span>서로 다른 하루</span></h1>
+    <p>서울의 역들은 어떤 하루의 리듬을 공유할까? 지도 위 점 하나가 역 하나입니다. 색은 시간대별 승하차 모양이 비슷한 역끼리 같고, 아래에서 연도를 바꾸면 그해의 모습으로 다시 그립니다.</p>
+    <button class="btn p" data-go="types">역 성격 보기 →</button><button class="btn" data-go="explore">역 탐험하기</button><button class="btn" data-play>▶ 하루 재생</button><button class="btn" data-go="tutorial">분석 과정 배우기</button>
+    <div class="kpi" id="kpi"></div>
+    <div id="finds"></div>
+    <div class="who">작성자 ○○○ · 팀원 ○○○ · 데이터사이언스 웹 튜토리얼</div>
+  </section>
+
+  <!-- 데이터 탐험 / 패턴 비교 -->
+  <section class="view" data-view="explore">
+    <div class="search"><input id="q" type="search" placeholder="역명 검색 (예: 강남, 을지로)" autocomplete="off" aria-label="역명 검색"><div class="results" id="results"></div></div>
+    <div id="station"></div>
+  </section>
+
+  <!-- 역 성격 -->
+  <section class="view" data-view="types"><div id="typeBox"></div></section>
+
+  <!-- 패턴 그룹 -->
+  <section class="view" data-view="groups">
+    <div class="ey">03 · 패턴 그룹</div>
+    <h2>비슷한 하루를 보내는 역끼리</h2>
+    <p>이용 규모를 지우고 ‘언제 타고 내리는가’(24시간 × 승차·하차 비중)만 남겨 묶었습니다. 이름은 지역 유형이 아니라 곡선 모양으로 붙였습니다. 그룹을 누르면 지도에서 그 역들만 남습니다.</p>
+    <div class="glist" id="glist"></div>
+    <div id="gdetail"></div>
+    <p class="note" id="gnote"></p>
+  </section>
+
+  <!-- 발견한 이야기 -->
+  <section class="view" data-view="stories">
+    <div class="ey">05 · 발견한 이야기</div>
+    <h2>예상과 다른 역은 왜?</h2>
+    <p>분석이 끝난 뒤 근거가 있는 대표 사례와 예외 사례를 골라 아래 순서로 씁니다.</p>
+    <div class="steps"><div><b>01 발견</b>어떤 해·조건에서 두 역이 비슷하게 묶였는가</div><div><b>02 근거 확인</b>두 역의 시간대 곡선과 그룹 중심 비교</div><div class="todo"><b>03 지역 맥락<span class="tag">작성 예정</span></b>공식 지역 자료(사업체·인구·시설) 조사, 출처·연도 표시</div><div class="todo"><b>04 다른 설명·한계<span class="tag">작성 예정</span></b>교통 연결성·행사·기록 방식 등</div><div><b>05 다음 질문</b>다른 해·비슷한 역에서도 나타나는가</div></div>
+    <p class="note">후보: 2019 → 2021 사이 그룹이 바뀐 역, 같은 이름인데 호선마다 다른 그룹인 환승역, 주말에 오히려 더 붐비는 역(패턴 비교 화면의 목록), 평일인데 주말처럼 보인 근로자의 날.</p>
+  </section>
+
+  <!-- 튜토리얼 -->
+  <section class="view" data-view="tutorial">
+    <div class="ey">06 · 튜토리얼</div>
+    <h2>결과를 만든 과정을 배우기</h2>
+    <p>각 단계는 짧은 개념 설명 → 실제 Python 코드 → 결과 → 지도에서 직접 해보기 순서로 구성합니다.</p>
+    <div class="steps"><div><b>01 문제·수집</b>서울시 OA-12252 월별 시간대별 자료 130개월, API로 받기</div><div><b>02 정제·관리</b>중복 달 제거, 역 이름 변경 통일, 9호선 2·3단계 합치기, 서울 밖 역 제외, 한쪽 기록만 있는 역 표시</div><div><b>03 EDA</b>인원과 비중의 차이, 연도 × 시간대 변화</div><div><b>04 군집분석</b>모든 연도를 함께 학습한 고정 중심, k 고르기(안정성)</div><div class="todo"><b>05 비교·검증<span class="tag">작성 예정</span></b>평일·주말 비교(1~8호선 일별 자료: 열 맞추기, 공휴일·근로자의 날, 원자료 오류 날 빼기), 월 자료와 합계 대조, 연도 간 변화의 크기와 불확실성</div><div class="todo"><b>06 해석·인사이트<span class="tag">작성 예정</span></b>지역 맥락과 한계</div></div>
+  </section>
+
+  <!-- 하루 재생 중 -->
+  <section class="view" data-view="play">
+    <div class="ey">하루 재생</div>
+    <h2 id="playTitle">하루 재생</h2>
+    <p>시간 막대를 움직이면 그 시간대에 역마다 타고 내린 사람 수(하루 평균)만큼 점이 커집니다. 색은 그 시간에 더 많은 쪽입니다.</p>
+    <div class="pkey"><span><i style="background:var(--on)"></i>타는 사람이 더 많음</span><span><i style="background:var(--off)"></i>내리는 사람이 더 많음</span></div>
+    <div id="playStation"></div>
+    <h3>서울 전체, 이 해의 하루 <small>승차 실선 · 하차 점선</small></h3>
+    <div class="chart" id="playSys"></div>
+    <p class="note">값은 월 합계를 날 수로 나눈 하루 평균(모든 요일)입니다. 평일과 주말이 섞여 있습니다. 둘을 나눈 모습은 ‘패턴 비교’에서 봅니다(1~8호선).</p>
+    <button class="btn" data-stopplay>재생 끝내기</button>
+  </section>
+</aside>
+
+<div class="legend" id="legend"></div>
+
+<div class="playui">
+  <div class="clock" id="clock"></div>
+  <div class="rank" id="rank"></div>
+  <div class="timeline"><div class="row">
+    <button class="tbtn" id="tplay" aria-label="재생/일시정지">❚❚</button>
+    <div class="tl" id="tl"><svg id="tlsvg" preserveAspectRatio="none"></svg><div class="knob" id="knob"></div><input type="range" id="hour" min="0" max="23" step="1" value="0" aria-label="시간대"><div class="ticks" id="ticks"></div></div>
+    <div class="speed"><div class="seg" id="speed"><button data-sp="1200">느리게</button><button data-sp="700" class="on">보통</button><button data-sp="350">빠르게</button></div><button class="auxbtn" data-stopplay>재생 끝내기</button></div>
+  </div></div>
+</div>
+
+<div class="yearbar">
+  <span class="lbl">연도</span>
+  <div class="years" id="years"></div>
+  <button class="playbtn" data-play id="playToggle">▶ 하루 재생</button>
+</div>
+
+<aside class="drawer" id="about" aria-label="출처·방법·한계"><button class="x" id="closeAbout" aria-label="닫기">×</button><h2>출처·방법·한계</h2><div id="aboutBody"></div></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/base-map.js"></script>
+<script src="data/map/metro.js"></script>
+<script src="data/map/week.js"></script>
+<script src="data/map/type.js"></script>
+<script src="assets/map-app.js"></script>
+</body>
+</html>
