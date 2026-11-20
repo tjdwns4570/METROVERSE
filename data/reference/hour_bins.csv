@@ -1,0 +1,10 @@
+hour_bin_id,label,start_minute,end_minute,wraps_midnight,duration_known,native_bins
+dawn,새벽 ~07시,,420,false,false,lt06+06-07
+am_peak,출근 07–10시,420,600,false,true,07-08+08-09+09-10
+morning,오전 10–12시,600,720,false,true,10-11+11-12
+lunch,점심 12–14시,720,840,false,true,12-13+13-14
+afternoon,오후 14–17시,840,1020,false,true,14-15+15-16+16-17
+pm_peak,퇴근 17–20시,1020,1200,false,true,17-18+18-19+19-20
+evening,저녁 20–22시,1200,1320,false,true,20-21+21-22
+night,밤 22–23시,1320,1380,false,true,22-23
+late,심야 23시~,1380,,true,false,ge23 | 23-24+ge24

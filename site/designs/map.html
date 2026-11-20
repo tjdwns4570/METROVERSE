@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METROVERSE 지도 디자인 후보</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eceff1;color:#16202b;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.g-head{max-width:1280px;margin:0 auto;padding:30px 20px 6px}
+.g-head h1{margin:0 0 6px;font-size:25px;letter-spacing:-.02em}
+.g-head p{margin:0;color:#56626c;font-size:14px;line-height:1.6}
+.g-tabs{max-width:1280px;margin:16px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g-tab{text-align:left;border:1px solid #d5dbe0;background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.g-tab em{font-style:normal;font-size:11px;font-weight:800;color:#0f766e;letter-spacing:.08em}
+.g-tab b{display:block;font-size:15px}.g-tab span{display:block;font-size:12.5px;color:#66727c;margin-top:3px;line-height:1.45}
+.g-tab.on{border-color:#0f766e;box-shadow:0 0 0 2px rgba(15,118,110,.25)}
+.cand{display:none;max-width:1280px;margin:0 auto;padding:16px 20px 50px}.cand.on{display:block}
+.meta3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.meta3 div{background:#fff;border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.55;color:#3d4851}
+.meta3 b{display:block;font-size:12px;color:#0f766e;margin-bottom:2px}
+.views{display:flex;gap:6px;margin:0 0 8px 2px}
+.views button{font:inherit;font-size:13px;border:1px solid #cfd6db;background:#fff;border-radius:999px;padding:5px 13px;cursor:pointer}
+.views button.on{background:#16202b;color:#fff;border-color:#16202b}
+.frame{position:relative;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(15,30,40,.14)}
+.frame .bar{height:32px;background:#f3f5f6;border-bottom:1px solid #e2e6e9;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12px;color:#8a949c}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#dde2e5}
+.frame .bar span{margin-left:14px;background:#fff;border-radius:6px;padding:2px 12px;border:1px solid #e2e6e9}
+.stage{position:relative;height:680px}
+.map{position:absolute;inset:0;z-index:0;background:#eef1f2}
+.gray .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.06)}
+.dark .leaflet-tile-pane{filter:grayscale(1) invert(1) contrast(.85) brightness(.82) hue-rotate(180deg)}
+.ov{position:absolute;z-index:500}
+.state{display:none}.state.on{display:block}
+.lb{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;color:#fff;font-size:11px;font-weight:800;vertical-align:middle}
+.l1{background:#0052A4}.l2{background:#00A84D}.l3{background:#EF7C1C}.l4{background:#00A5DE}.l5{background:#996CAC}.l6{background:#CD7C2F}.l7{background:#747F00}.l8{background:#E6186C}
+svg.c{display:block;width:100%;height:auto}
+.muted{color:#7b8790}
+.tipname{background:#16202b;color:#fff;border:0;border-radius:6px;font-weight:700;font-size:12.5px;padding:3px 8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.tipname::before{display:none}
+.leaflet-container{font-family:inherit}
+.gu{text-align:center;font-size:11px;font-weight:600;white-space:nowrap;pointer-events:none}
+.gu span{display:block;transform:translateY(-2px)}
+.dark .leaflet-control-attribution{background:rgba(10,17,22,.7);color:#7d9096}.dark .leaflet-control-attribution a{color:#9fb3b1}
+.heat{height:80px;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.62) 9px 12px),linear-gradient(180deg,#eef7f6 0%,#cfe7e3 8%,#3c8e84 17%,#0b5d56 22%,#4f9b91 28%,#a9d3cc 36%,#9ccbc4 50%,#8fc4bc 58%,#2f8378 68%,#0b5d56 72%,#5ea59b 80%,#a9d3cc 88%,#dceeeb 100%)}
+.seg{display:inline-flex;border:1px solid #dfe4e7;border-radius:999px;padding:2px;background:#fff}
+.seg span{white-space:nowrap;padding:3px 10px;border-radius:999px;font-size:12px;color:#4a5661}.seg span.on{background:#16202b;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid #16202b;background:#fff;color:#16202b}
+.btn.p{background:#0f766e;border-color:#0f766e;color:#fff}
+
+/* ---------- 1. 떠 있는 패널 ---------- */
+.m1 .topnav{top:14px;left:14px;right:14px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:14px;padding:9px 14px;box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.m1 .topnav b{font-weight:900;letter-spacing:.14em;font-size:13.5px}
+.m1 .topnav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13px;color:#4a5661}
+.m1 .topnav li{padding:5px 10px;border-radius:8px}.m1 .topnav li.on{background:#e7f4f2;color:#0f766e;font-weight:700}
+.m1 .topnav .aux{font-size:12px;border:1px solid #dfe4e7;border-radius:999px;padding:4px 11px;color:#4a5661}
+.m1 .panel{top:80px;left:14px;width:370px;bottom:14px;background:rgba(255,255,255,.97);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:20px 20px;overflow:hidden}
+.m1 .panel h2{font-size:34px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em;font-weight:900}
+.m1 .panel h2 span{color:#0f766e}
+.m1 .ey{font-size:11.5px;font-weight:800;color:#0f766e;letter-spacing:.08em}
+.m1 .panel p{color:#4a5661;font-size:14px;line-height:1.65;margin:0 0 14px}
+.m1 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.m1 .kpi div{background:#f4f7f7;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#66727c}.m1 .kpi b{display:block;font-size:18px;color:#16202b}
+.m1 .find{border-top:1px solid #edf0f2;padding:9px 0;font-size:13px}.m1 .find b{color:#0f766e;font-size:16px;margin-right:6px}
+.m1 .search{display:flex;align-items:center;gap:8px;border:1px solid #dfe4e7;border-radius:10px;padding:9px 12px;font-size:13.5px;color:#8a949c;background:#f7f9f9}
+.m1 .st{display:flex;align-items:center;gap:8px;margin:16px 0 4px}.m1 .st h3{margin:0;font-size:28px;letter-spacing:-.02em}
+.m1 .gchip{display:inline-block;background:#e5f0fa;color:#1f5f98;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px}
+.m1 .tags{font-size:12.5px;color:#4a5661;display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+.m1 .q{margin-top:12px;background:#f2f8f7;border-left:3px solid #0f766e;padding:10px 12px;font-size:13.5px;font-weight:700}
+.m1 .q small{display:block;font-weight:500;color:#4a5661;margin-top:6px}
+.m1 .legend{right:14px;bottom:28px;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.1);width:230px}
+.m1 .legend div{display:flex;align-items:center;gap:7px;margin:3px 0}.m1 .legend i{width:12px;height:12px;border-radius:50%}
+.m1 .legend h6{margin:0 0 4px;font-size:11.5px;color:#66727c}
+
+/* ---------- 2. 하단 시트 ---------- */
+.m2 .topbar{position:absolute;z-index:600;top:0;left:0;right:0;height:52px;background:#fff;border-bottom:1px solid #e6e9ec;display:flex;align-items:center;gap:16px;padding:0 20px}
+.m2 .topbar b{font-weight:900;letter-spacing:.14em;font-size:13.5px}
+.m2 .topbar ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:13.5px;color:#4a5661}
+.m2 .topbar li.on{color:#16202b;font-weight:800;box-shadow:inset 0 -2px 0 #0f766e;padding-bottom:15px;margin-bottom:-15px}
+.m2 .topbar .search{margin-left:auto;border:1px solid #dfe4e7;border-radius:999px;padding:6px 14px;font-size:13px;color:#8a949c;width:220px}
+.m2 .topbar .aux{font-size:12px;color:#4a5661}
+.m2 .stage .map{top:52px}
+.m2 .scale{top:66px;left:16px;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 14px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.1);width:260px}
+.m2 .scale .bar2{height:10px;border-radius:5px;background:linear-gradient(90deg,#0f766e,#9fd4cd 45%,#e9e5f4 55%,#7c5cbf);margin:6px 0 3px}
+.m2 .scale .ends{display:flex;justify-content:space-between;color:#4a5661}
+.m2 .sheet{left:0;right:0;bottom:0;height:270px;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.12);padding:12px 22px 18px}
+.m2 .grab{width:44px;height:5px;border-radius:3px;background:#d6dcdf;margin:0 auto 10px}
+.m2 .sgrid{display:grid;grid-template-columns:260px 1fr 1fr;gap:22px;height:220px}
+.m2 h2{font-size:30px;line-height:1.2;margin:4px 0 8px;letter-spacing:-.02em;font-weight:900}.m2 h2 span{color:#0f766e}
+.m2 .sgrid p{margin:0 0 12px;color:#4a5661;font-size:13.5px;line-height:1.6}
+.m2 .card{border:1px solid #e6e9ec;border-radius:14px;padding:12px 14px}
+.m2 .card h5{margin:0 0 6px;font-size:12.5px;color:#4a5661;display:flex;justify-content:space-between;align-items:center}
+.m2 .fd{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;border-bottom:1px solid #f0f2f4;padding:7px 0;font-size:13px}.m2 .fd b{font-size:20px;color:#0f766e}
+
+/* ---------- 3. 하루 재생 (야간 지도) ---------- */
+.m3 .brand{top:16px;left:18px;color:#e9f3f2}
+.m3 .brand b{font-weight:900;letter-spacing:.16em;font-size:14px;display:block}
+.m3 .brand small{color:#9fb3b1;font-size:12px}
+.m3 .nav{top:16px;right:18px;display:flex;gap:4px;background:rgba(13,22,28,.72);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px;font-size:12.5px;color:#c4d2d1}
+.m3 .nav span{padding:5px 11px;border-radius:999px}.m3 .nav span.on{background:#14b8a6;color:#04201c;font-weight:800}
+.m3 .hero{left:34px;top:120px;max-width:470px;color:#eef6f5}
+.m3 .hero h2{font-size:54px;line-height:1.12;margin:0 0 14px;font-weight:900;letter-spacing:-.03em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.m3 .hero h2 span{color:#2dd4bf}
+.m3 .hero p{color:#c4d2d1;font-size:15px;line-height:1.7;margin:0 0 18px}
+.m3 .hero .btn{background:#14b8a6;border-color:#14b8a6;color:#04201c}.m3 .hero .btn.o{background:transparent;color:#eef6f5;border-color:#5b6f6d}
+.m3 .clock{top:84px;left:30px;color:#eef6f5}
+.m3 .clock b{font-size:64px;font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.m3 .clock small{display:block;color:#9fb3b1;font-size:13px;margin-top:4px}
+.m3 .rank{top:84px;right:18px;width:260px;background:rgba(13,22,28,.82);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;color:#e2eceb;font-size:12.5px}
+.m3 .rank h6{margin:0 0 6px;font-size:12px;color:#9fb3b1;font-weight:600}
+.m3 .rank div{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}.m3 .rank div span{margin-left:auto;font-variant-numeric:tabular-nums;color:#c5b5f5;font-weight:700}
+.m3 .timeline{left:18px;right:64px;bottom:18px;background:rgba(13,22,28,.85);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 16px;color:#c4d2d1;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.m3 .play{width:42px;height:42px;border-radius:50%;background:#14b8a6;display:grid;place-items:center;color:#04201c;font-size:16px;font-weight:900}
+.m3 .tl{position:relative}
+.m3 .tl svg{height:52px}
+.m3 .ticks{display:flex;justify-content:space-between;font-size:11px;color:#8aa09e;margin-top:2px}
+.m3 .knob{position:absolute;top:-4px;bottom:14px;width:2px;background:#2dd4bf;left:17.5%}
+.m3 .knob::after{content:"08–09시";position:absolute;top:-22px;left:-26px;background:#2dd4bf;color:#04201c;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap}
+.m3 .key{left:30px;bottom:128px;color:#c4d2d1;font-size:12px;display:flex;gap:14px}
+.m3 .key i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+
+/* ---------- 4. 스토리 + 고정 지도 ---------- */
+.m4 .stage{display:grid;grid-template-columns:42% 58%}
+.m4 .left{position:relative;z-index:2;background:#fff;border-right:1px solid #e6e9ec;overflow:hidden;display:flex;flex-direction:column}
+.m4 .lnav{display:flex;align-items:center;gap:10px;padding:14px 26px;border-bottom:1px solid #eef0f2}
+.m4 .lnav b{font-weight:900;letter-spacing:.14em;font-size:13px}
+.m4 .lnav .steps{display:flex;gap:3px;margin-left:auto}
+.m4 .lnav .steps span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;background:#f0f3f4;color:#66727c}
+.m4 .lnav .steps span.on{background:#0f766e;color:#fff}
+.m4 .lnav .aux{white-space:nowrap;font-size:11.5px;color:#66727c;border:1px solid #e3e7ea;border-radius:999px;padding:3px 9px}
+.m4 .body{padding:28px 30px;flex:1;overflow:hidden}
+.m4 .no{font-size:12.5px;font-weight:800;color:#0f766e;letter-spacing:.06em}
+.m4 h2{font-size:42px;line-height:1.18;margin:8px 0 14px;letter-spacing:-.03em;font-weight:900}.m4 h2 span{color:#0f766e}
+.m4 .body p{color:#4a5661;font-size:15px;line-height:1.75;margin:0 0 14px}
+.m4 .chap{border-left:3px solid #e3e7ea;padding:4px 0 4px 16px;margin:14px 0;color:#8a949c;font-size:13.5px}
+.m4 .chap.on{border-color:#0f766e;color:#16202b}
+.m4 .chap b{display:block;font-size:15px}
+.m4 .right{position:relative}
+.m4 .right .map{position:absolute;inset:0}
+.m4 .note{top:16px;right:16px;width:250px;background:rgba(255,255,255,.96);border-radius:12px;padding:11px 13px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.12);color:#4a5661}
+.m4 .note b{color:#16202b;display:block;font-size:13.5px;margin-bottom:2px}
+.m4 .list{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin:10px 0 0;font-size:13px}
+.m4 .list div{display:flex;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px solid #f0f2f4}.m4 .list div.on{background:#e8f4f2;font-weight:800}
+@media (max-width:900px){.g-tabs,.meta3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gn" viewBox="0 0 600 200"><g stroke="#edf0f2"><line x1="0" x2="600" y1="40" y2="40"/><line x1="0" x2="600" y1="90" y2="90"/><line x1="0" x2="600" y1="140" y2="140"/></g><rect x="40" y="20" width="96" height="172" fill="rgba(15,118,110,.05)"/><rect x="360" y="20" width="96" height="172" fill="rgba(15,118,110,.05)"/><line x1="0" x2="600" y1="192" y2="192" stroke="#c9d0d5"/>
+    <path d="M14,189 L44,184 L74,172 L104,160 L134,167 L165,169 L195,162 L225,156 L255,150 L285,145 L315,133 L345,121 L375,74 L405,32 L435,88 L466,116 L496,107 L526,120 L556,158 L586,185" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linejoin="round"/><path d="M14,186 L44,164 L74,109 L104,29 L134,34 L165,121 L195,148 L225,153 L255,146 L285,151 L315,152 L345,149 L375,133 L405,107 L435,144 L466,168 L496,172 L526,175 L556,183 L586,188" fill="none" stroke="#7c5cbf" stroke-width="3.5" stroke-dasharray="9 7" stroke-linejoin="round"/></symbol>
+  <symbol id="sys" viewBox="0 0 600 200"><g stroke="#edf0f2"><line x1="0" x2="600" y1="40" y2="40"/><line x1="0" x2="600" y1="90" y2="90"/><line x1="0" x2="600" y1="140" y2="140"/></g><line x1="0" x2="600" y1="192" y2="192" stroke="#c9d0d5"/><path d="M14,176 L44,158 L74,99 L104,78 L134,126 L165,147 L195,148 L225,144 L255,142 L285,140 L315,131 L345,117 L375,82 L405,48 L435,121 L466,138 L496,141 L526,152 L556,174 L586,188" fill="none" stroke="#0f766e" stroke-width="3.5"/><path d="M14,188 L44,166 L74,124 L104,29 L134,91 L165,135 L195,143 L225,143 L255,140 L285,142 L315,138 L345,130 L375,110 L405,69 L435,106 L466,142 L496,149 L526,152 L556,168 L586,182" fill="none" stroke="#7c5cbf" stroke-width="3.5" stroke-dasharray="9 7"/></symbol>
+  <symbol id="sysline" viewBox="0 0 600 60"><path d="M14,53 L44,47 L74,30 L104,23 L134,38 L165,44 L195,44 L225,43 L255,43 L285,42 L315,39 L345,35 L375,25 L405,14 L435,36 L466,41 L496,42 L526,46 L556,52 L586,56" fill="none" stroke="#2dd4bf" stroke-width="2.5"/><path d="M14,56 L44,50 L74,37 L104,9 L134,27 L165,40 L195,43 L225,43 L255,42 L285,43 L315,41 L345,39 L375,33 L405,21 L435,32 L466,43 L496,45 L526,46 L556,50 L586,55" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="6 5"/></symbol>
+</svg>
+
+<div class="g-head">
+  <h1>METROVERSE 지도 디자인 후보</h1>
+  <p>서울 지도(구 경계·한강·하천)를 배경으로 실제 역 위치에 점을 올린 정적 시안입니다. 바탕 지도는 외부 타일 없이 직접 그려서 파일로 열어도 깨지지 않습니다. 점의 위치·색·크기는 실제 좌표와 2024년 평일 분석 결과이고, 패널·버튼은 그림입니다(지도 끌기·확대만 됩니다). 각 후보 위의 버튼으로 <b>메인 화면</b>과 <b>데이터 탐험 화면</b>을 바꿔 볼 수 있습니다.</p>
+</div>
+<div class="g-tabs">
+  <button class="g-tab on" data-c="m1"><em>지도 1</em><b>떠 있는 패널</b><span>지도가 화면 전체, 왼쪽에 흰 패널이 떠 있음. 점 색 = 패턴 그룹</span></button>
+  <button class="g-tab" data-c="m2"><em>지도 2</em><b>지도 + 하단 시트</b><span>위는 지도, 아래에서 올라오는 시트에 그래프. 점 색 = 아침 승차·하차 비율</span></button>
+  <button class="g-tab" data-c="m3"><em>지도 3</em><b>하루 재생 (야간 지도)</b><span>어두운 지도 위에서 시간 막대를 움직이면 역들이 부풀었다 줄어듦</span></button>
+  <button class="g-tab" data-c="m4"><em>지도 4</em><b>이야기 + 고정 지도</b><span>왼쪽 글을 읽어 내려가면 오른쪽 지도가 장면을 바꿈</span></button>
+</div>
+
+<!-- =============== 지도 1 =============== -->
+<section class="cand on" id="m1">
+  <div class="meta3"><div><b>느낌</b>지도 앱처럼 지도가 주인공. 흰 패널 하나에 설명·그래프를 모아 깔끔하다.</div><div><b>잘 맞는 점</b>역을 지도에서 바로 고르고, 같은 색(그룹)의 역이 어디에 모여 있는지 한눈에 보인다.</div><div><b>주의할 점</b>패널이 지도를 가린다. 히트맵·표처럼 넓은 그래프는 패널을 넓히거나 펼쳐 보기가 필요하다.</div></div>
+  <div class="views"><button class="on" data-v="main">메인 화면</button><button data-v="explore">데이터 탐험 화면</button></div>
+  <div class="frame m1"><div class="bar"><i></i><i></i><i></i><span>username.github.io/metroverse</span></div>
+    <div class="stage"><div class="map gray" id="map1"></div>
+      <div class="ov topnav"><b>METROVERSE</b><ul><li class="on" data-nav>메인</li><li data-nav2>데이터 탐험</li><li>패턴 그룹</li><li>패턴 비교</li><li>발견한 이야기</li><li>튜토리얼</li></ul><span class="aux">출처·방법·한계</span></div>
+      <div class="ov panel">
+        <div class="state on" data-s="main">
+          <div class="ey">지하철 데이터로 읽는 서울의 생활 패턴</div>
+          <h2>같은 지하철,<br><span>서로 다른 하루</span></h2>
+          <p>서울의 역들은 어떤 하루의 리듬을 공유할까? 지도 위 점 하나가 역 하나입니다. 색은 시간대별 승하차 모양이 비슷한 역끼리 같습니다.</p>
+          <span class="btn p">역 탐험하기 →</span> <span class="btn">분석 과정 배우기</span>
+          <div class="kpi"><div>분석 기간<b>2024.01–12</b></div><div>서울 소재 역<b>258개</b></div><div>하루 평균 승하차<b>845만 명</b></div><div>패턴 그룹<b>4개</b></div></div>
+          <div class="find"><b>14곳</b>이름은 같아도 호선마다 다른 하루</div>
+          <div class="find"><b>1.74배</b>주말이 더 붐비는 월드컵경기장</div>
+          <div class="find"><b>0/109</b>주말엔 ‘집중형’이 사라진다</div>
+          <div class="muted" style="font-size:12px;margin-top:8px">작성자 ○○○ · 팀원 ○○○</div>
+        </div>
+        <div class="state" data-s="explore">
+          <div class="search">🔍 역명 검색 (예: 강남, 을지로)</div>
+          <div class="st"><span class="lb l2">2</span><h3>강남</h3><span class="gchip">B 아침 하차 우세·낮 분산형</span></div>
+          <div class="tags"><span>평일 관측 246일</span><span>하루 평균 <b>177,433명</b></span></div>
+          <div style="display:flex;gap:6px;margin-bottom:8px"><span class="seg"><span class="on">평일</span><span>주말·공휴일</span><span>월별</span></span><span class="seg"><span class="on">인원</span><span>비중</span></span></div>
+          <svg class="c" viewBox="0 0 600 200"><use href="#gn"/></svg>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#9aa4ac;margin:2px 0 10px"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+          <div class="heat"></div>
+          <div class="q">아침에 타는 사람이 많은가, 내리는 사람이 많은가?<small>이 역과 비슷한 역 보기 · 평일·주말 비교하기 · 분석 방법 보기</small></div>
+        </div>
+      </div>
+      <div class="ov legend" id="leg1"></div>
+    </div></div>
+</section>
+
+<!-- =============== 지도 2 =============== -->
+<section class="cand" id="m2">
+  <div class="meta3"><div><b>느낌</b>지도와 그래프를 위아래로 나눈 균형형. 시트를 끌어 올리면 그래프가 커진다.</div><div><b>잘 맞는 점</b>점 색이 ‘아침에 타는 역 ↔ 내리는 역’ 연속 색이라, 그룹 이름 없이 데이터 그대로 먼저 보여준다(교수님 피드백: 유형을 먼저 정하지 않기).</div><div><b>주의할 점</b>세로 공간을 나눠 쓰므로 노트북 화면에서는 지도가 작아진다.</div></div>
+  <div class="views"><button class="on" data-v="main">메인 화면</button><button data-v="explore">데이터 탐험 화면</button></div>
+  <div class="frame m2"><div class="bar"><i></i><i></i><i></i><span>username.github.io/metroverse</span></div>
+    <div class="stage"><div class="map gray" id="map2"></div>
+      <div class="topbar"><b>METROVERSE</b><ul><li class="on" data-nav>메인</li><li data-nav2>데이터 탐험</li><li>패턴 그룹</li><li>패턴 비교</li><li>발견한 이야기</li><li>튜토리얼</li></ul><span class="search">🔍 역명 검색</span><span class="aux">출처·방법·한계</span></div>
+      <div class="ov scale"><b>평일 아침(06–09시) 승하차 비율</b><div class="bar2"></div><div class="ends"><span>타는 사람이 많음</span><span>내리는 사람이 많음</span></div><div class="muted" style="margin-top:4px">점 크기 = 평일 하루 이용량</div></div>
+      <div class="ov sheet">
+        <div class="grab"></div>
+        <div class="state on" data-s="main"><div class="sgrid">
+          <div><div style="font-size:11.5px;font-weight:800;color:#0f766e;letter-spacing:.08em">METROVERSE</div><h2>같은 지하철,<br><span>서로 다른 하루</span></h2><p>서울의 역들은 어떤 하루의 리듬을 공유할까?</p><span class="btn p">역 탐험하기 →</span></div>
+          <div class="card"><h5>서울 전체 평일 하루 <span>승차 실선 · 하차 점선</span></h5><svg class="c" viewBox="0 0 600 200"><use href="#sys"/></svg></div>
+          <div class="card"><h5>지금까지 발견한 것</h5><div class="fd"><b>14곳</b>이름은 같아도 호선마다 다른 하루</div><div class="fd"><b>1.74배</b>주말이 더 붐비는 월드컵경기장</div><div class="fd" style="border:0"><b>0/109</b>주말엔 ‘집중형’이 사라진다</div></div>
+        </div></div>
+        <div class="state" data-s="explore"><div class="sgrid">
+          <div><div style="display:flex;gap:8px;align-items:center"><span class="lb l2">2</span><b style="font-size:26px">강남</b></div><div class="muted" style="font-size:12.5px;margin:6px 0 10px">평일 관측 246일 · 하루 평균 177,433명<br>아침 06–09시 하차가 승차의 <b style="color:#7c5cbf">4.6배</b></div>
+            <div style="display:grid;gap:6px"><span class="seg"><span class="on">평일</span><span>주말·공휴일</span><span>월별</span></span><span class="seg"><span class="on">인원</span><span>비중</span></span></div>
+            <div style="margin-top:12px;font-size:12.5px;color:#0f766e;font-weight:700">비슷한 역 보기 → · 평일·주말 비교 →</div></div>
+          <div class="card"><h5>시간대별 승하차 <span>표 보기</span></h5><svg class="c" viewBox="0 0 600 200"><use href="#gn"/></svg></div>
+          <div class="card"><h5>날짜 × 시간대 <span>366일</span></h5><div class="heat" style="height:150px"></div></div>
+        </div></div>
+      </div>
+    </div></div>
+</section>
+
+<!-- =============== 지도 3 =============== -->
+<section class="cand" id="m3">
+  <div class="meta3"><div><b>느낌</b>밤의 도시. 시간 막대를 재생하면 출근·퇴근 때 역들이 부풀었다 가라앉는다. 가장 인상적인 첫 화면.</div><div><b>잘 맞는 점</b>‘하루의 리듬’이라는 주제를 움직임으로 바로 느끼게 한다. 발표 시연 효과가 크다.</div><div><b>주의할 점</b>기획안의 ‘흰 배경’ 원칙과 다르다. 탐험·튜토리얼 화면은 밝은 지도로 바꾸는 것을 권장. 애니메이션 구현 부담이 가장 크다.</div></div>
+  <div class="views"><button class="on" data-v="main">메인 화면</button><button data-v="explore">데이터 탐험 화면 (08–09시 재생 중)</button></div>
+  <div class="frame m3"><div class="bar"><i></i><i></i><i></i><span>username.github.io/metroverse</span></div>
+    <div class="stage" style="background:#0d161c"><div class="map dark" id="map3"></div>
+      <div class="ov nav"><span class="on" data-nav>메인</span><span data-nav2>데이터 탐험</span><span>패턴 그룹</span><span>패턴 비교</span><span>발견한 이야기</span><span>튜토리얼</span><span>출처·방법·한계</span></div>
+      <div class="ov brand"><b>METROVERSE</b><small>지하철 데이터로 읽는 서울의 생활 패턴</small></div>
+      <div class="state on" data-s="main"><div class="ov hero"><h2>같은 지하철,<br><span>서로 다른 하루</span></h2><p>서울 258개 역의 2024년 하루를 지도 위에서 재생합니다. 점이 커지는 시간과 색이 바뀌는 순간을 따라가 보세요.</p><span class="btn">▶ 하루 재생하기</span> <span class="btn o">분석 과정 배우기</span><div style="color:#8aa09e;font-size:12px;margin-top:14px">작성자 ○○○ · 팀원 ○○○</div></div></div>
+      <div class="state" data-s="explore"><div class="ov clock"><b>08:00</b><small>평일 평균 · 08–09시</small></div><div class="ov rank" id="rank3"></div></div>
+      <div class="ov key"><span><i style="background:#2dd4bf"></i>타는 사람이 더 많음</span><span><i style="background:#a78bfa"></i>내리는 사람이 더 많음</span><span>점 크기 = 그 시간 승차+하차</span></div>
+      <div class="ov timeline"><div class="play">▶</div><div class="tl"><svg class="c" viewBox="0 0 600 60" preserveAspectRatio="none"><use href="#sysline"/></svg><div class="knob"></div><div class="ticks"><span>~06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24~</span></div></div></div>
+    </div></div>
+</section>
+
+<!-- =============== 지도 4 =============== -->
+<section class="cand" id="m4">
+  <div class="meta3"><div><b>느낌</b>데이터 기사 형식. 글을 읽어 내려가면 오른쪽 고정 지도가 장면(강조 역·확대 위치)을 바꾼다.</div><div><b>잘 맞는 점</b>‘발견 → 근거 → 해석 → 한계’ 이야기와 6단계 튜토리얼을 지도와 함께 설명하기 좋다. 글 분량 요구(1500단어)와 잘 맞는다.</div><div><b>주의할 점</b>지도를 자유롭게 탐험하는 느낌은 1·2보다 약하다. 탐험 화면에서는 왼쪽을 역 목록·그래프로 바꾼다.</div></div>
+  <div class="views"><button class="on" data-v="main">메인 화면</button><button data-v="explore">데이터 탐험 화면</button></div>
+  <div class="frame m4"><div class="bar"><i></i><i></i><i></i><span>username.github.io/metroverse</span></div>
+    <div class="stage">
+      <div class="left">
+        <div class="lnav"><b>METROVERSE</b><div class="steps"><span class="on" data-nav title="메인">1</span><span data-nav2 title="데이터 탐험">2</span><span title="패턴 그룹">3</span><span title="패턴 비교">4</span><span title="발견한 이야기">5</span><span title="튜토리얼">6</span></div><span class="aux">출처·방법·한계</span></div>
+        <div class="body">
+          <div class="state on" data-s="main">
+            <div class="no">지하철 데이터로 읽는 서울의 생활 패턴</div>
+            <h2>같은 지하철,<br><span>서로 다른 하루</span></h2>
+            <p>서울의 역들은 어떤 하루의 리듬을 공유할까? 아침 8시, 을지로와 시청 일대에는 내리는 사람이 몰리고 바깥쪽 역들에서는 타는 사람이 몰린다.</p>
+            <div class="chap on"><b>01 · 아침에 내리는 역들</b>평일 아침 하차가 승차의 6배가 넘는 그룹 A 34곳이 지도 가운데에 모인다.</div>
+            <div class="chap"><b>02 · 바깥쪽에서 타는 역들</b>그룹 D 75곳은 반대 모양</div>
+            <div class="chap"><b>03 · 주말에는?</b>집중형 109곳이 모두 분산형에 가까워진다</div>
+            <span class="btn p">역 탐험하기 →</span> <span class="btn">분석 과정 배우기</span>
+          </div>
+          <div class="state" data-s="explore">
+            <div class="no">02 · 데이터 탐험</div>
+            <div style="display:flex;gap:8px;align-items:center;margin:8px 0 4px"><span class="lb l2">2</span><b style="font-size:30px;letter-spacing:-.02em">강남</b><span class="muted" style="font-size:12.5px">평일 246일 · 하루 177,433명</span></div>
+            <div style="display:flex;gap:6px;margin:8px 0"><span class="seg"><span class="on">평일</span><span>주말·공휴일</span><span>월별</span></span><span class="seg"><span class="on">인원</span><span>비중</span></span></div>
+            <svg class="c" viewBox="0 0 600 200"><use href="#gn"/></svg>
+            <div class="list"><div>🔍 역명 검색</div><div><span class="lb l2">2</span>역삼</div><div class="on"><span class="lb l2">2</span>강남</div><div><span class="lb l2">2</span>교대</div><div><span class="lb l2">2</span>선릉</div><div><span class="lb l2">2</span>서초</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="right"><div class="map gray" id="map4"></div><div class="ov note" id="note4"><b>장면 1 · 평일 08–09시</b>색칠된 점은 그룹 A(아침 하차·저녁 승차 집중형) 34곳. 나머지는 회색.</div></div>
+    </div></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="map-mock-data.js"></script>
+<script src="map-base-data.js"></script>
+<script>
+// 시안 보기 전용 스크립트: 지도 그리기와 화면 전환만 한다.
+const LC = { 1: "#0052A4", 2: "#00A84D", 3: "#EF7C1C", 4: "#00A5DE", 5: "#996CAC", 6: "#CD7C2F", 7: "#747F00", 8: "#E6186C" };
+const GC = ["#3346b8", "#2f8fd0", "#c48a16", "#c8502a"];
+const maps = {};
+const THEME = {
+  light: { out: "#eef1f3", land: "#ffffff", edge: "#d6dce0", water: "#cfe2ec", label: "#a3adb4" },
+  dark: { out: "#0a1116", land: "#121c23", edge: "#24333b", water: "#0f2c39", label: "#4e6168" },
+};
+// 바탕 지도: 외부 타일 없이 서울 구 경계와 한강·하천을 직접 그린다 (파일로 열어도 깨지지 않음)
+function base(id, center = [37.552, 126.99], zoom = 11, theme = "light") {
+  const T = THEME[theme];
+  const el = document.getElementById(id); el.style.background = T.out;
+  const m = L.map(id, { zoomControl: false, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25, preferCanvas: true }).setView(center, zoom);
+  m.attributionControl.setPrefix(false).addAttribution("행정구역 © 통계청 · 하천 © OpenStreetMap contributors");
+  BASE_GU.forEach((g) => L.polygon(g.p, { color: T.edge, weight: 1, fillColor: T.land, fillOpacity: 1, interactive: false }).addTo(m));
+  BASE_WATER.forEach((w) => L.polygon(w, { stroke: false, fillColor: T.water, fillOpacity: 1, interactive: false }).addTo(m));
+  BASE_ISLAND.forEach((w) => L.polygon(w, { stroke: false, fillColor: T.land, fillOpacity: 1, interactive: false }).addTo(m));
+  const done = new Set();
+  BASE_GU.forEach((g) => {
+    if (done.has(g.n)) return; done.add(g.n);
+    const c = L.polygon(g.p).getBounds().getCenter();
+    L.marker(c, { interactive: false, icon: L.divIcon({ className: "gu", html: `<span style="color:${T.label}">${g.n}</span>`, iconSize: [60, 14] }) }).addTo(m);
+  });
+  L.control.zoom({ position: "bottomright" }).addTo(m);
+  return m;
+}
+function lines(m, style) {
+  Object.entries(MOCK_LINES).forEach(([ln, segs]) => segs.forEach((seg) => L.polyline(seg, style(+ln)).addTo(m)));
+}
+const r = (v, k = 1) => Math.max(3, Math.sqrt(v) / 38 * k);
+const mix = (t) => { // 0 = 아침에 타는 역(청록), 1 = 내리는 역(보라)
+  const a = [15, 118, 110], b = [233, 229, 244], c = [124, 92, 191];
+  const lerp = (p, q, u) => p.map((x, i) => Math.round(x + (q[i] - x) * u));
+  const u = Math.min(1, Math.max(0, (t - 0.1) / 0.8));
+  return `rgb(${(u < .5 ? lerp(a, b, u / .5) : lerp(b, c, (u - .5) / .5)).join(",")})`;
+};
+const gangnam = MOCK.find((s) => s[0] === "강남" && s[1] === 2);
+// 패널에 가리지 않게 지도 영역을 맞춘다
+const PAD = { m1: { paddingTopLeft: [400, 70], paddingBottomRight: [250, 20] }, m2: { paddingTopLeft: [280, 60], paddingBottomRight: [20, 280] },
+  m3: { paddingTopLeft: [420, 70], paddingBottomRight: [270, 100] }, m4: { paddingTopLeft: [10, 10], paddingBottomRight: [10, 10] } };
+const ALL = () => L.latLngBounds(MOCK.map((s) => [s[3], s[4]]));
+const NEAR = () => L.latLngBounds([[gangnam[3] - 0.035, gangnam[4] - 0.05], [gangnam[3] + 0.035, gangnam[4] + 0.05]]);
+function frame(id, v, fly) { const m = maps[id]; if (!m) return; const b = v === "explore" && id !== "m3" ? NEAR() : ALL(); fly ? m.flyToBounds(b, PAD[id]) : m.fitBounds(b, PAD[id]); }
+
+function init1() {
+  const m = base("map1", [37.545, 127.03], 11); maps.m1 = m;
+  lines(m, (ln) => ({ color: LC[ln], weight: 2.5, opacity: .45 }));
+  MOCK.forEach((s) => L.circleMarker([s[3], s[4]], { radius: r(s[6]), color: "#fff", weight: 1, fillColor: GC[s[5]], fillOpacity: .9 }).addTo(m));
+  L.circleMarker([gangnam[3], gangnam[4]], { radius: r(gangnam[6]) + 5, color: "#16202b", weight: 3, fill: false }).addTo(m)
+    .bindTooltip("강남 2호선", { permanent: true, direction: "right", className: "tipname", offset: [10, 0] });
+  document.getElementById("leg1").innerHTML = `<h6>점 색 = 평일 패턴 그룹 · 크기 = 하루 이용량</h6>` +
+    MOCK_GROUPS.map((g, i) => `<div><i style="background:${GC[i]}"></i><b>${g.letter}</b> ${g.name} <span class="muted">${g.n}</span></div>`).join("");
+}
+function init2() {
+  const m = base("map2", [37.53, 126.99], 11); maps.m2 = m;
+  lines(m, () => ({ color: "#8b969e", weight: 1.6, opacity: .45 }));
+  MOCK.forEach((s) => L.circleMarker([s[3], s[4]], { radius: r(s[6], .95), color: "#fff", weight: 1, fillColor: mix(s[7]), fillOpacity: .95 }).addTo(m));
+  L.circleMarker([gangnam[3], gangnam[4]], { radius: r(gangnam[6]) + 5, color: "#16202b", weight: 3, fill: false }).addTo(m)
+    .bindTooltip("강남 2호선", { permanent: true, direction: "right", className: "tipname", offset: [10, 0] });
+}
+function init3() {
+  const m = base("map3", [37.55, 126.99], 11, "dark"); maps.m3 = m;
+  lines(m, () => ({ color: "#3b5856", weight: 1.4, opacity: .7 }));
+  MOCK.forEach((s) => {
+    const tot = s[8] + s[9], off = s[9] / Math.max(tot, 1);
+    const col = off > .5 ? "#a78bfa" : "#2dd4bf";
+    L.circleMarker([s[3], s[4]], { radius: Math.max(2, Math.sqrt(tot) / 8), color: col, weight: 1, opacity: .9, fillColor: col, fillOpacity: .38 }).addTo(m);
+  });
+  const top = [...MOCK].sort((a, b) => b[9] - a[9]).slice(0, 6);
+  document.getElementById("rank3").innerHTML = `<h6>08–09시 내리는 사람이 가장 많은 역 (평일 평균)</h6>` +
+    top.map((s) => `<div><span class="lb l${s[1]}">${s[1]}</span>${s[0]}<span>${s[9].toLocaleString("ko-KR")}명</span></div>`).join("");
+}
+function init4() {
+  const m = base("map4", [37.552, 126.985], 12); maps.m4 = m;
+  lines(m, (ln) => ({ color: LC[ln], weight: 2, opacity: .25 }));
+  MOCK.forEach((s) => {
+    const on = s[5] === 0;
+    L.circleMarker([s[3], s[4]], on ? { radius: r(s[6], 1.05), color: "#fff", weight: 1, fillColor: GC[0], fillOpacity: .92 }
+      : { radius: 3.2, color: "#9aa4ac", weight: 0, fillColor: "#9aa4ac", fillOpacity: .5 }).addTo(m);
+  });
+}
+const INIT = { m1: init1, m2: init2, m3: init3, m4: init4 };
+function show(id) {
+  document.querySelectorAll(".g-tab").forEach((b) => b.classList.toggle("on", b.dataset.c === id));
+  document.querySelectorAll(".cand").forEach((c) => c.classList.toggle("on", c.id === id));
+  if (!maps[id]) { INIT[id](); frame(id, "main"); } else maps[id].invalidateSize();
+}
+document.querySelectorAll(".g-tab").forEach((b) => (b.onclick = () => show(b.dataset.c)));
+// 메인 ↔ 데이터 탐험 화면 바꾸기 (시안 보기용)
+document.querySelectorAll(".cand").forEach((c) => c.querySelectorAll(".views button").forEach((b) => b.onclick = () => {
+  const v = b.dataset.v;
+  c.querySelectorAll(".views button").forEach((x) => x.classList.toggle("on", x === b));
+  c.querySelectorAll(".state").forEach((s) => s.classList.toggle("on", s.dataset.s === v));
+  c.querySelectorAll("[data-nav]").forEach((n) => n.classList.toggle("on", v === "main"));
+  c.querySelectorAll("[data-nav2]").forEach((n) => n.classList.toggle("on", v === "explore"));
+  frame(c.id, v, true);
+  if (c.id === "m4") document.getElementById("note4").innerHTML = v === "explore"
+    ? "<b>강남 2호선</b>선택한 역 주변을 확대. 왼쪽 그래프와 같은 역이 지도에서도 강조된다."
+    : "<b>장면 1 · 평일 08–09시</b>색칠된 점은 그룹 A(아침 하차·저녁 승차 집중형) 34곳. 나머지는 회색.";
+}));
+show("m1");
+</script>
+</body>
+</html>
