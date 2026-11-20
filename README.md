@@ -93,4 +93,4 @@ jupyter notebook
 | 이름 | 역할 |
 |------|------|
 | 박성준 ([@tjdwns4570](https://github.com/tjdwns4570)) | |
-| | |
+| 이민재 ([@Dove5518](https://github.com/Dove5518)) | |
