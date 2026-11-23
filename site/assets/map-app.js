@@ -758,7 +758,7 @@
     }
     const s = byId[S.sid], d = M.years[S.year].st[S.sid];
     if (cmpMode && !S.cmp) S.cmp = S.year === 2019 ? YEARS[YEARS.length - 2] : 2019;
-    const head = `<div class="sthead">${badge(s.line)}<h2>${s.name}</h2>${d && d.g >= 0 ? `<button class="gchip" style="--g:${GC[d.g]}" data-group="${d.g}"><i></i>${G[d.g].letter} ${G[d.g].name}</button>` : ""}${tChips(S.sid, wYear())}</div>`;
+    const head = `<div class="sthead">${badge(s.line)}<h2>${s.name}</h2>${d && d.g >= 0 ? `<button class="gchip" style="--g:${GC[d.g]}" data-group="${d.g}"><i></i>${G[d.g].letter} ${G[d.g].name}</button>` : ""}</div>`;
     if (!d) {
       box.innerHTML = head + `<p class="empty">${S.year}년에는 이 역 기록이 없습니다 (첫 기록 ${s.first.slice(0, 4)}.${s.first.slice(4)}). 아래 막대에서 다른 해를 눌러 보세요.</p><h3>연도별 하루 평균 승차+하차</h3><div class="chart" id="c-bars"></div>`;
       bars($("#c-bars"), s.id); return;
@@ -788,13 +788,14 @@
     box.innerHTML = (cmpMode ? `<div class="ey">04 · 패턴 비교</div><h2>같은 역도 해마다 다를까?</h2>${cmodeSeg()}` : "") + head + `
       <div class="stmeta"><span>${S.year}년 하루 평균 승차+하차 <b>${fmt(d.t)}명</b></span>${chg != null ? `<span>전년 대비 <b>${chg > 0 ? "+" : ""}${pct(chg)}</b></span>` : ""}<span>관측 ${d.m}개월</span></div>
       ${d.x ? `<p class="note">이 역은 승차 또는 하차 한쪽만 기록되어 그룹을 매기지 않았습니다(환승역을 한쪽 호선으로만 집계한 것으로 보임).</p>` : ""}
+      ${cmpMode ? "" : `<div class="acts stacts"><span>이 역으로</span>${d.g >= 0 ? `<button data-group="${d.g}">비슷한 역 보기</button>` : ""}<button data-go="compare" data-cm="week">평일·주말 비교</button><button data-go="compare" data-cm="year">다른 해와 비교</button><button data-play>하루 재생</button><button data-go="types">규칙 분류와 대조</button></div>`}
       <div class="ctrl"><div class="seg" id="unit"><button data-u="count" class="${share ? "" : "on"}">인원</button><button data-u="share" class="${share ? "on" : ""}">비중</button></div><select id="cmpSel" aria-label="비교 연도">${cmpOpts}</select></div>
       <div class="chart" id="c-curve"></div>${cmpText}
+      <div class="q">관찰 질문 · 아침(06–09시)에 타는 사람이 많은가, 내리는 사람이 많은가?
+        <p id="ans" hidden>${S.year}년 06–09시에는 <b>${more} 사람이 ${ratio.toFixed(1)}배</b> 많습니다 (승차 ${fmt(mOn)} · 하차 ${fmt(mOff)}명/일). 이 관찰만으로 역 주변이 어떤 곳인지 단정하지는 않습니다.</p>
+        <div class="acts"><button class="p" id="ansBtn">데이터로 확인하기</button></div></div>
       <h3>연도 × 시간대 <small>칸을 누르면 그 해로 이동</small></h3><div class="chart" id="c-heat"></div>
       <h3>연도별 하루 평균 승차+하차</h3><div class="chart" id="c-bars"></div>
-      <div class="q">아침(06–09시)에 타는 사람이 많은가, 내리는 사람이 많은가?
-        <p id="ans" hidden>${S.year}년 06–09시에는 <b>${more} 사람이 ${ratio.toFixed(1)}배</b> 많습니다 (승차 ${fmt(mOn)} · 하차 ${fmt(mOff)}명/일). 이 관찰만으로 역 주변이 어떤 곳인지 단정하지는 않습니다.</p>
-        <div class="acts"><button class="p" id="ansBtn">데이터로 확인하기</button>${d.g >= 0 ? `<button data-group="${d.g}">비슷한 역 지도에서 보기</button>` : ""}<button data-go="types">규칙 분류와 대조</button><button data-go="compare" data-cm="week">평일·주말 비교하기</button><button data-go="compare" data-cm="year">다른 해와 비교</button><button data-play>하루 재생에서 보기</button></div></div>
       <p class="note">이 화면의 값은 월 합계를 날 수로 나눈 하루 평균(평일·주말이 섞임)입니다.${s.line <= 8 ? " 평일과 주말을 나눈 모습은 ‘평일·주말 비교하기’에서 봅니다(1~8호선 일별 자료)." : " 9호선은 시간대 없이 하루 합계로만 평일·주말을 비교합니다(‘평일·주말 비교하기’)."}</p>`;
     curve($("#c-curve"), series, S.unit, { h: 200 });
     heatYears($("#c-heat"), s.id);
