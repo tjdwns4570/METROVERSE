@@ -636,13 +636,27 @@
     return `<h3>${TNAME[S.type]} ${mem.length}곳 <small>평일 이용 많은 순 · 옅은 글씨 = 대표 성격이 다른 역</small><button class="auxbtn r" data-type="${S.type}">전체 보기</button></h3>
       <div class="members">${mem.map(([id, c]) => `<button data-sel="${id}" ${c.hit[0] !== S.type ? 'style="opacity:.6"' : ""}>${badge(byId[id].line)}${byId[id].name}<small>${c.hit[0] !== S.type ? TNAME[c.hit[0]] : man(c.i.t)}</small></button>`).join("")}</div>`;
   }
+  /** 규칙 성격(대표) × 데이터 패턴 그룹 교차표. 성격마다 가장 많이 속한 그룹(mode)과 거기서 벗어난 역(off)을 함께 돌려준다. */
+  function tCross(y) {
+    const Y = M.years[y], cells = {}, mode = {}, off = [];
+    TY.meta.types.forEach((t) => (cells[t.key] = G.map(() => [])));
+    Object.keys(Y.st).forEach((id) => { const c = tClass(id, y), d = Y.st[id]; if (c && d.g >= 0) cells[c.hit[0]][d.g].push(id); });
+    TY.meta.types.forEach((t) => {
+      const n = cells[t.key].map((a) => a.length), tot = sum(n);
+      if (!tot || t.key === "mix") return;
+      const m = n.indexOf(Math.max(...n)); mode[t.key] = m;
+      cells[t.key].forEach((a, g) => { if (g !== m) a.forEach((id) => off.push([id, t.key, g])); });
+    });
+    off.sort((a, b) => tClass(b[0], y).i.t - tClass(a[0], y).i.t);
+    return { cells, mode, off };
+  }
   function renderTypes() {
     const box = $("#typeBox");
     if (!TY || !WK) { box.innerHTML = `<p class="empty">역 성격 자료(data/map/type.js, week.js)를 읽지 못했습니다.</p>`; return; }
     const y = wYear();
     const yNote = (y !== S.year ? `<p class="note warn">평일·주말을 나눈 일별 자료는 ${WY[0]}~${WY[WY.length - 1]}년만 있어 <b>${y}년</b>으로 보여 줍니다.</p>` : "") +
       (y === 2020 || y === 2021 ? `<p class="note warn">${y}년은 코로나19로 달마다 이용량이 크게 달라, 방학 ÷ 학기 비교(대학가 판단)를 믿기 어렵습니다.</p>` : "");
-    const head = `<div class="ey">02 · 역 성격</div>`;
+    const head = `<div class="ey">05 · 발견한 이야기 › 규칙 vs 데이터 <button class="auxbtn" data-go="stories" style="margin-left:6px">← 이야기로</button></div>`;
     if (S.sid) {
       const s = byId[S.sid], c = tClass(S.sid, y), r = wRec(S.sid, y);
       const sthead = `<div class="sthead">${badge(s.line)}<h2>${s.name}</h2>${tChips(S.sid, y, true)}<button class="auxbtn r" data-clear>전체 보기</button></div>`;
@@ -655,15 +669,16 @@
       const ev = TORDER.map((k) => { const ok = c.rules[k].every((x) => x[3]);
         return `<tr class="hd"><td colspan="3"><span class="tchip${ok ? "" : " sub"}" style="--g:${ok ? TCOL[k] : "#b4bbc0"}"><i></i>${TNAME[k]}</span></td><td class="${ok ? "ok" : "no"}">${ok ? "해당" : "—"}</td></tr>` +
           c.rules[k].map((x) => `<tr><td>${x[0]}</td><td><b>${x[1]}</b></td><td class="muted">${x[2]}</td><td class="${x[3] ? "ok" : "no"}">${x[3] ? "✓" : "✗"}</td></tr>`).join(""); }).join("");
-      const lead = c.hit[0] === "mix" ? "어느 기준에도 들지 않아 <b>혼합</b>으로 두었습니다." :
-        `대표 성격은 <b style="color:${TCOL[c.hit[0]]}">${TNAME[c.hit[0]]}</b>입니다.${c.hit.length > 1 ? ` ${c.hit.slice(1).map((k) => TNAME[k]).join(", ")} 기준에도 함께 해당합니다.` : ""}`;
+      const dg = (M.years[y].st[S.sid] || {}).g, gtxt = dg != null && dg >= 0 ? ` 데이터가 묶은 패턴 그룹은 <button class="tchip" style="--g:${GC[dg]}" data-group="${dg}"><i></i>${G[dg].letter} ${G[dg].name}</button>입니다.` : "";
+      const lead = (c.hit[0] === "mix" ? "미리 정한 규칙 어디에도 들지 않아 <b>혼합</b>입니다." :
+        `미리 정한 규칙으로는 <b style="color:${TCOL[c.hit[0]]}">${TNAME[c.hit[0]]}</b>에 해당합니다.${c.hit.length > 1 ? ` ${c.hit.slice(1).map((k) => TNAME[k]).join(", ")} 규칙에도 함께 해당합니다.` : ""}`) + gtxt;
       box.innerHTML = head + sthead + yNote + `<p>${lead}</p>
         <div class="kpi"><div>평일 하루 이용자 (승차+하차)<b>${fmt(i.t)}명</b>승차 ${fmt(sum(r.wd.slice(0, NB)))} · 하차 ${fmt(sum(r.wd.slice(NB)))}</div><div>주말 하루 이용자<b>${fmt(i.te)}명</b>평일의 ${pct(i.wr, 0)}</div>
         <div>호선<b>${Math.max(c.ln.length, 1)}개</b>${c.ln.length ? c.ln.join(" · ") : s.line + "호선"}</div><div>방학 ÷ 학기 (평일)<b>${c.vac == null ? "—" : c.vac.toFixed(2) + "배"}</b>${c.vac == null ? "관측일 부족" : c.vac < 1 ? "방학에 " + pct(1 - c.vac, 0) + " 적음" : "방학에 " + pct(c.vac - 1, 0) + " 많음"}</div></div>
         <h3>시간대별 승차·하차 <small>${y}년 하루 평균 · 실선 승차 / 점선 하차</small></h3><div class="chart" id="t-curve"></div>
         <h3>시간대별 붐빔 <small>평일 승차+하차 · 이 역의 가장 붐비는 시간 대비</small></h3><div class="chart" id="t-crowd"></div>
-        <h3>성격을 이렇게 판단했습니다 <small>값 · 기준 · 충족</small></h3><table class="ev"><tbody>${ev}</tbody></table>
-        <p class="note">여러 기준에 해당하면 대학가 → 상권·번화가 → 회사가 → 주거지역 → 환승지역 순서로 대표 하나를 고릅니다. 기준값은 지표 분포를 보고 정한 제안값이며 ‘전체 보기 → 기준 조정’에서 바꿀 수 있습니다. ‘붐빔’은 개찰구 승하차 기록 기준이며 열차 안 혼잡도가 아닙니다.</p>
+        <h3>규칙을 이렇게 적용했습니다 <small>값 · 기준 · 충족</small></h3><table class="ev"><tbody>${ev}</tbody></table>
+        <p class="note">이 성격은 데이터를 보기 전에 사람이 정한 규칙의 결과이지 이 지역의 실제 유형이 아닙니다. 여러 기준에 해당하면 대학가 → 상권·번화가 → 회사가 → 주거지역 → 환승지역 순서로 대표 하나를 고릅니다. 기준값은 지표 분포를 보고 정한 제안값이며 ‘전체 보기 → 기준 조정’에서 바꿀 수 있습니다. ‘붐빔’은 개찰구 승하차 기록 기준이며 열차 안 혼잡도가 아닙니다.</p>
         <div class="q"><div class="acts"><button data-go="compare" data-cm="week">평일·주말 자세히 비교</button><button data-go="explore">연도별 변화 보기</button></div></div>`;
       curve($("#t-curve"), [
         { label: "평일 승차", v: r.wd.slice(0, NB), color: WD, w: 2.4 }, { label: "평일 하차", v: r.wd.slice(NB), color: WD, dash: "6 4", w: 2.4 },
@@ -673,14 +688,28 @@
       return;
     }
     const T = S.T, changed = Object.keys(TY.meta.defaults).some((k) => T[k] !== TY.meta.defaults[k]);
-    box.innerHTML = head + `<h2>이 역은 어떤 곳일까?</h2>
-      <p>평일·주말, 시간대, 방학·학기의 승하차 차이로 역의 성격을 다섯 가지로 나눴습니다. 성격을 누르면 지도에 그 역들만 남고, 지도에서 역을 누르면 하루 이용자 수·성격·시간대별 그래프와 판단 근거가 나옵니다.</p>${yNote}
+    const X = tCross(y), sel = S.cross ? S.cross.split(":") : null;
+    const xt = `<table class="xt"><thead><tr><th>규칙 성격 ＼ 그룹</th>${G.map((g) => `<th style="--g:${GC[g.id]}" title="${g.name}"><b>${g.letter}</b></th>`).join("")}</tr></thead><tbody>` +
+      TY.meta.types.map((t) => `<tr><td><span class="tchip" style="--g:${TCOL[t.key]}"><i></i>${t.name}</span></td>` +
+        X.cells[t.key].map((a, g) => `<td class="${X.mode[t.key] === g ? "mode" : ""}">${a.length ? `<button data-cross="${t.key}:${g}" class="${sel && sel[0] === t.key && +sel[1] === g ? "on" : ""}">${a.length}</button>` : `<span class="muted">·</span>`}</td>`).join("") + `</tr>`).join("") + `</tbody></table>`;
+    const pick = sel ? (X.cells[sel[0]] || [])[+sel[1]] || [] : null;
+    const xlist = pick ? `<h3>${TNAME[sel[0]]} 규칙 × ${G[+sel[1]].letter} 그룹 ${pick.length}곳 <small>평일 이용 많은 순</small><button class="auxbtn r" data-cross="${S.cross}">닫기</button></h3>
+        <div class="members">${pick.map((id) => `<button data-sel="${id}">${badge(byId[id].line)}${byId[id].name}<small>${man(tClass(id, y).i.t)}</small></button>`).join("")}</div>` : "";
+    const nOff = X.off.length, nAll = sum(TY.meta.types.filter((t) => t.key !== "mix").map((t) => sum(X.cells[t.key].map((a) => a.length))));
+    const offList = `<h3>규칙과 그룹이 어긋난 역 ${nOff}곳 <small>그 성격의 다수 그룹이 아닌 곳 · 평일 이용 많은 순 상위 16</small></h3>
+        <div class="members">${X.off.slice(0, 16).map(([id, k, g]) => `<button data-sel="${id}">${badge(byId[id].line)}${byId[id].name}<small><span style="color:${TCOL[k]}">${TNAME[k]}</span> → ${G[g].letter}</small></button>`).join("")}</div>`;
+    box.innerHTML = head + `<h2>미리 정한 규칙 vs 데이터가 묶은 그룹</h2>
+      <p>프로젝트 초기에 우리는 역을 대학가·상권·회사가·주거·환승 다섯 성격으로 나누는 <b>규칙</b>을 먼저 정했습니다. 그런데 정답을 먼저 정하면 데이터가 보여주는 것보다 우리가 기대한 것을 보게 됩니다. 그래서 분석의 기준은 데이터가 시간대 모양만으로 묶은 <b>패턴 그룹</b>이고, 이 화면은 처음 세운 규칙이 그 그룹과 얼마나 맞는지 <b>대조</b>합니다.</p>${yNote}
+      <h3>교차표 <small>${y}년 · 행 = 규칙 성격(대표), 열 = 패턴 그룹 · 굵은 칸 = 그 성격이 가장 많이 속한 그룹</small></h3>${xt}
+      <p class="note">${nAll}곳 가운데 <b>${nOff}곳(${pct(nAll ? nOff / nAll : 0, 0)})</b>이 같은 성격의 다른 역들과 다른 그룹에 묶였습니다. 숫자를 누르면 그 칸의 역이 나옵니다.</p>
+      ${xlist}${offList}
+      <h3>규칙별 역 수</h3>
       <div class="glist" id="tcards">${tCards(y)}</div><div id="tmembers">${tMembers(y)}</div>
       <details class="tune" id="tune"${S.tuneOpen ? " open" : ""}><summary>기준 조정 ${changed ? "<span class='tag'>바꾼 값 있음</span>" : ""}</summary>
         <p class="note" style="margin-top:6px">기준은 아직 확정이 아닙니다. 막대를 움직이면 지도와 역 수가 바로 바뀝니다. 작은 그래프는 ${y}년 분류한 역들의 지표 분포이고, 검은 선이 기준, 색칠한 쪽이 조건을 충족하는 역입니다.</p>
         ${TUNE.map(([k, name, rows]) => `<h6 style="--g:${TCOL[k]}"><i></i>${name}</h6>` + rows.map(([key, lab, mn, mx, st, f]) => `<label>${lab}<b data-tv="${key}">${f(T[key])}</b><input type="range" data-tk="${key}" min="${mn}" max="${mx}" step="${st}" value="${T[key]}">${THIST[key] ? `<div data-th="${key}" style="grid-column:1/3;margin-top:4px">${tHist(key, y)}</div>` : ""}</label>`).join("")).join("")}
         <button class="auxbtn" data-treset style="margin-top:10px">제안값으로 되돌리기</button></details>
-      <p class="note">자료: 서울교통공사 일별 시간대별 승하차(1~8호선, ${WY[0]}–${WY[WY.length - 1]}). 평일 = 월~금 중 공휴일·근로자의 날 제외, 주말 = 토·일. 출퇴근 방향 지수 = (07–09시 하차−승차 비율 + 18–20시 승차−하차 비율) ÷ 2. 9호선은 평일 시간대별 자료가 없어 분류하지 않았습니다. 환승 노선(자료 밖 노선 포함)은 노선도를 보고 적은 목록입니다. 개찰구 기록이라 환승 인원 자체는 보이지 않으며, 이 분류는 승하차 패턴에서 본 경향일 뿐 지역의 공식 유형이 아닙니다.</p>`;
+      <p class="note">자료: 서울교통공사 일별 시간대별 승하차(1~8호선, ${WY[0]}–${WY[WY.length - 1]}). 평일 = 월~금 중 공휴일·근로자의 날 제외, 주말 = 토·일. 출퇴근 방향 지수 = (07–09시 하차−승차 비율 + 18–20시 승차−하차 비율) ÷ 2. 9호선은 평일 시간대별 자료가 없어 분류하지 않았습니다. 환승 노선(자료 밖 노선 포함)은 노선도를 보고 적은 목록입니다. 개찰구 기록이라 환승 인원 자체는 보이지 않으며, 이 분류는 사람이 정한 규칙을 적용한 결과일 뿐 지역의 공식 유형이 아닙니다. 패턴 그룹은 월별 자료(모든 요일)로, 규칙은 일별 자료(평일·주말)로 계산해 바탕 자료가 다릅니다.</p>`;
     const tune = $("#tune");
     tune.addEventListener("toggle", () => (S.tuneOpen = tune.open));
     tune.addEventListener("input", (e) => {
@@ -688,7 +717,7 @@
       S.T[k] = +e.target.value; tCache = {};
       const row = TUNE.flatMap((g) => g[2]).find((x) => x[0] === k);
       tune.querySelector(`[data-tv="${k}"]`).textContent = row[5](S.T[k]);
-      $("#tcards").innerHTML = tCards(y); $("#tmembers").innerHTML = tMembers(y);
+      renderTypes(); return;
       tune.querySelectorAll("[data-th]").forEach((d) => (d.innerHTML = tHist(d.dataset.th, y)));
       renderLegend(); renderMap();
     });
@@ -729,7 +758,7 @@
     }
     const s = byId[S.sid], d = M.years[S.year].st[S.sid];
     if (cmpMode && !S.cmp) S.cmp = S.year === 2019 ? YEARS[YEARS.length - 2] : 2019;
-    const head = `<div class="sthead">${badge(s.line)}<h2>${s.name}</h2>${d && d.g >= 0 ? `<button class="gchip" style="--g:${GC[d.g]}" data-group="${d.g}"><i></i>${G[d.g].letter} ${G[d.g].name}</button>` : ""}${tChips(S.sid, wYear())}</div>`;
+    const head = `<div class="sthead">${badge(s.line)}<h2>${s.name}</h2>${d && d.g >= 0 ? `<button class="gchip" style="--g:${GC[d.g]}" data-group="${d.g}"><i></i>${G[d.g].letter} ${G[d.g].name}</button>` : ""}</div>`;
     if (!d) {
       box.innerHTML = head + `<p class="empty">${S.year}년에는 이 역 기록이 없습니다 (첫 기록 ${s.first.slice(0, 4)}.${s.first.slice(4)}). 아래 막대에서 다른 해를 눌러 보세요.</p><h3>연도별 하루 평균 승차+하차</h3><div class="chart" id="c-bars"></div>`;
       bars($("#c-bars"), s.id); return;
@@ -759,13 +788,14 @@
     box.innerHTML = (cmpMode ? `<div class="ey">04 · 패턴 비교</div><h2>같은 역도 해마다 다를까?</h2>${cmodeSeg()}` : "") + head + `
       <div class="stmeta"><span>${S.year}년 하루 평균 승차+하차 <b>${fmt(d.t)}명</b></span>${chg != null ? `<span>전년 대비 <b>${chg > 0 ? "+" : ""}${pct(chg)}</b></span>` : ""}<span>관측 ${d.m}개월</span></div>
       ${d.x ? `<p class="note">이 역은 승차 또는 하차 한쪽만 기록되어 그룹을 매기지 않았습니다(환승역을 한쪽 호선으로만 집계한 것으로 보임).</p>` : ""}
+      ${cmpMode ? "" : `<div class="acts stacts"><span>이 역으로</span>${d.g >= 0 ? `<button data-group="${d.g}">비슷한 역 보기</button>` : ""}<button data-go="compare" data-cm="week">평일·주말 비교</button><button data-go="compare" data-cm="year">다른 해와 비교</button><button data-play>하루 재생</button><button data-go="types">규칙 분류와 대조</button></div>`}
       <div class="ctrl"><div class="seg" id="unit"><button data-u="count" class="${share ? "" : "on"}">인원</button><button data-u="share" class="${share ? "on" : ""}">비중</button></div><select id="cmpSel" aria-label="비교 연도">${cmpOpts}</select></div>
       <div class="chart" id="c-curve"></div>${cmpText}
+      <div class="q">관찰 질문 · 아침(06–09시)에 타는 사람이 많은가, 내리는 사람이 많은가?
+        <p id="ans" hidden>${S.year}년 06–09시에는 <b>${more} 사람이 ${ratio.toFixed(1)}배</b> 많습니다 (승차 ${fmt(mOn)} · 하차 ${fmt(mOff)}명/일). 이 관찰만으로 역 주변이 어떤 곳인지 단정하지는 않습니다.</p>
+        <div class="acts"><button class="p" id="ansBtn">데이터로 확인하기</button></div></div>
       <h3>연도 × 시간대 <small>칸을 누르면 그 해로 이동</small></h3><div class="chart" id="c-heat"></div>
       <h3>연도별 하루 평균 승차+하차</h3><div class="chart" id="c-bars"></div>
-      <div class="q">아침(06–09시)에 타는 사람이 많은가, 내리는 사람이 많은가?
-        <p id="ans" hidden>${S.year}년 06–09시에는 <b>${more} 사람이 ${ratio.toFixed(1)}배</b> 많습니다 (승차 ${fmt(mOn)} · 하차 ${fmt(mOff)}명/일). 이 관찰만으로 역 주변이 어떤 곳인지 단정하지는 않습니다.</p>
-        <div class="acts"><button class="p" id="ansBtn">데이터로 확인하기</button>${d.g >= 0 ? `<button data-group="${d.g}">비슷한 역 지도에서 보기</button>` : ""}<button data-go="types">역 성격 근거 보기</button><button data-go="compare" data-cm="week">평일·주말 비교하기</button><button data-go="compare" data-cm="year">다른 해와 비교</button><button data-play>하루 재생에서 보기</button></div></div>
       <p class="note">이 화면의 값은 월 합계를 날 수로 나눈 하루 평균(평일·주말이 섞임)입니다.${s.line <= 8 ? " 평일과 주말을 나눈 모습은 ‘평일·주말 비교하기’에서 봅니다(1~8호선 일별 자료)." : " 9호선은 시간대 없이 하루 합계로만 평일·주말을 비교합니다(‘평일·주말 비교하기’)."}</p>`;
     curve($("#c-curve"), series, S.unit, { h: 200 });
     heatYears($("#c-heat"), s.id);
@@ -795,7 +825,7 @@
     const lines = `<div class="lines">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((l) => badge(l)).join("")}<span class="muted" style="font-size:11px;margin-left:4px">선 색 = 호선</span></div>`;
     if (typeMode()) {
       const yy = wYear(), cn = tCounts(yy);
-      $("#legend").innerHTML = `<h6>점 색 = ${yy}년 역 성격 (대표) · 크기 = 평일 하루 이용</h6>` +
+      $("#legend").innerHTML = `<h6>점 색 = ${yy}년 규칙 성격 (대표) · 크기 = 평일 하루 이용</h6>` +
         TY.meta.types.map((t) => `<button data-type="${t.key}" class="${S.type && S.type !== t.key ? "dim" : ""}"><i style="background:${TCOL[t.key]}"></i>${t.name}<span>${cn.main[t.key]}</span></button>`).join("") +
         `<button disabled><i style="background:#fff;border:1.5px dashed #9aa4ac"></i>분류 안 함 (9호선·기록 불완전)<span>${cn.na}</span></button>` + lines;
       return;
@@ -874,7 +904,8 @@
     S.view = v;
     const panelView = v === "compare" ? "explore" : v;
     document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.dataset.view === panelView));
-    document.querySelectorAll("#menu [data-go]").forEach((b) => b.classList.toggle("on", b.dataset.go === v));
+    const menuView = v === "types" ? "stories" : v;   // 규칙 대조는 '발견한 이야기' 아래 화면
+    document.querySelectorAll("#menu [data-go]").forEach((b) => b.classList.toggle("on", b.dataset.go === menuView));
     if (v !== "play") saveURL();
     renderLegend(); renderMap(); renderPanel();
     $("#panel").scrollTop = 0;
@@ -962,6 +993,8 @@
     if (sp) { S.sid = sp.dataset.selPlay; renderPlay(); focus(S.sid); return; }
     const ty = e.target.closest("[data-type]");
     if (ty && !ty.disabled) { const k = ty.dataset.type; S.type = S.type === k ? null : k; if (ty.dataset.keep == null) S.sid = null; if (S.view !== "types") showView("types"); else { saveURL(); renderLegend(); renderMap(); renderTypes(); } return; }
+    const cx = e.target.closest("[data-cross]");
+    if (cx) { S.cross = S.cross === cx.dataset.cross ? null : cx.dataset.cross; renderTypes(); return; }
     if (e.target.closest("[data-treset]")) { S.T = { ...TY.meta.defaults }; tCache = {}; renderLegend(); renderMap(); renderTypes(); return; }
     const gr = e.target.closest("[data-group]");
     if (gr && !gr.disabled) { const g = +gr.dataset.group; S.group = S.group === g ? null : g; renderLegend(); renderMap(); if (S.view !== "groups") showView("groups"); else renderGroups(); return; }
