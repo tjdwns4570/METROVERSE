@@ -1,6 +1,6 @@
 # METROVERSE 협업 규칙
 
-> 팀 내부용 문서입니다. `.gitignore`에 등록되어 저장소에 올라가지 않습니다.
+> 팀원과 Claude가 함께 따르는 규칙입니다. 저장소에 올라가 있고, `CLAUDE.md`가 이 파일을 불러와 Claude도 매 세션 자동으로 읽습니다.
 
 ## 브랜치
 
@@ -20,6 +20,17 @@ data/add-2025-monthly    # 2025년 월 자료 추가
 analysis/kmeans-k-select # 군집 수 선택 분석
 docs/tutorial-step3      # 튜토리얼 3단계 문서
 ```
+
+**작업 시작 전 점검 (항상)**
+
+작업을 시작하거나 다시 이어갈 때마다, 원격과 상태를 맞춘 뒤 시작합니다.
+
+1. `git fetch origin` 으로 원격 상태를 받아옵니다. (내 파일은 바뀌지 않아 언제 해도 안전합니다.)
+2. `git status` 로 뒤처졌는지, 커밋하지 않은 변경이 있는지 확인합니다.
+3. 있는 브랜치에 따라 맞춥니다.
+   - `main` 이면 `git pull --ff-only`
+   - 작업 브랜치면 `git rebase origin/main` (커밋하지 않은 변경은 먼저 커밋하거나 `git stash` 합니다.)
+4. 충돌이 나면 멈추고 팀원과 상의합니다. 이미 푸시한 브랜치를 rebase했다면 `git push --force-with-lease` 로 올립니다.
 
 **작업 흐름**
 
