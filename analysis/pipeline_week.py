@@ -97,8 +97,20 @@ def bin_of(col: str):
 
 
 # ------------------------------------------------------------------ 1. 읽기·맞추기
+def daily_file(y: int) -> Path:
+    """y년 일별 원자료 경로. 자료 묶음의 이름(seoulmetro_daily_hourly_YYYY.csv)이 없으면
+    공공데이터포털에서 받은 그대로의 이름('서울교통공사_…_YYYY1231.csv')을 찾는다."""
+    p = RAW / f"seoulmetro_daily_hourly_{y}.csv"
+    if p.exists():
+        return p
+    hits = sorted(h for h in RAW.glob(f"*서울교통공사*{y}1231.csv") if "좌표" not in h.name and "주소" not in h.name)
+    if not hits:
+        raise FileNotFoundError(f"{y}년 일별 자료가 없습니다: {p.name} 또는 서울교통공사_…_{y}1231.csv")
+    return hits[0]
+
+
 def load_year(y: int, log: dict):
-    df = pd.read_csv(RAW / f"seoulmetro_daily_hourly_{y}.csv", encoding="cp949", dtype=str)
+    df = pd.read_csv(daily_file(y), encoding="cp949", dtype=str)
     cols = list(df.columns)
     dcol = next(c for c in cols if c in ("날짜", "수송일자"))
     ccol = next(c for c in cols if "역번호" in c)
