@@ -864,6 +864,32 @@
   }
 
   /* ---------------------------------------------------------------- 패널: 패턴 그룹 */
+  /** 지역 맥락 (data/map/context.js, analysis/pipeline_context.py) — 관찰한 패턴과 지역 설명을 나눠 보여 준다 */
+  function ctxHTML() {
+    const C = window.CTX;
+    if (!C) return "";
+    const cm = C.meta, n0 = (v) => (v == null ? "—" : Math.round(v).toLocaleString("ko-KR"));
+    const med = (a) => n0(a[1]);
+    if (S.group === null) {
+      const rows = C.groups.map((g) => `<tr><td style="white-space:nowrap"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${GC[g.g]};margin-right:4px"></i>${g.letter}</td><td>${g.n}</td><td><b>${med(g.ratio)}</b></td><td>${med(g.jobs_den)}</td><td>${med(g.pop_den)}</td><td>${pct(g.univ_near_share, 0)}</td></tr>`).join("");
+      return `<h3>그룹이 놓인 동네 <small>${cm.year}년 · 역이 있는 행정동의 중앙값</small></h3>
+        <table class="tbl"><thead><tr><th>그룹</th><th>역</th><th>일자리÷주민</th><th>종사자/㎢</th><th>인구/㎢</th><th>대학 ${cm.univ_near_m / 1000}km 안</th></tr></thead><tbody>${rows}</tbody></table>
+        <p class="note"><b>일자리÷주민</b> = 종사자밀도 ÷ 인구밀도 × 100. 100보다 크면 그 동에 사는 사람보다 일하는 사람이 많습니다. 그룹은 승하차 모양만으로 묶었고, 이 표는 묶은 <i>뒤에</i> 붙인 설명 자료입니다. ${cm.limits} 그룹을 누르면 대표 역의 동네를 봅니다.</p>
+        <p class="note">출처: ${cm.sources.business}; ${cm.sources.boundary}; 대학 ${cm.sources.university}</p>`;
+    }
+    const g = C.groups[S.group], Gm = G[S.group], f = Gm.f;
+    const rep = g.reps.filter((id) => C.st[id] && byId[id]).map((id) => {
+      const [gu, dong, jd, pd, ratio, univ, um] = C.st[id];
+      return `<li><b>${badge(byId[id].line)} ${byId[id].name}</b>${gu} ${dong} · 일자리÷주민 <b>${n0(ratio)}</b> · 가까운 대학 ${univ} ${um < 1000 ? um + "m" : (um / 1000).toFixed(1) + "km"}</li>`;
+    }).join("");
+    const all = C.groups.map((x) => x.ratio[1]).sort((a, b) => a - b), rank = all.indexOf(g.ratio[1]) + 1;
+    return `<h3>${Gm.letter} 그룹의 동네 <small>${cm.year}년 기준</small></h3>
+      <div class="q">관찰한 패턴 (데이터)<p>${Gm.name}. 하루 승하차 가운데 아침(06–09시) 승차 ${pct(f.morning_on, 0)} · 하차 ${pct(f.morning_off, 0)}, 저녁(17–20시) 승차 ${pct(f.evening_on, 0)} · 하차 ${pct(f.evening_off, 0)}.</p></div>
+      <div class="q" style="border-left-color:#9aa4ac;background:#f6f7f8">지역 설명 (공식 자료 · 해석)<p>이 그룹 역 ${g.n}곳이 있는 동의 <b>일자리÷주민 중앙값은 ${med(g.ratio)}</b>(가운데 절반 ${n0(g.ratio[0])}~${n0(g.ratio[2])})로 여섯 그룹 중 ${rank === all.length ? "가장" : all.length + 1 - rank + "번째로"} 높습니다. 대학 캠퍼스가 ${cm.univ_near_m / 1000}km 안에 있는 역은 ${pct(g.univ_near_share, 0)}입니다.</p></div>
+      <h3>대표 역 <small>그룹 중심과 가장 닮은 역</small></h3><ul class="sum">${rep}</ul>
+      <p class="note">지역 자료는 패턴을 ‘설명할 수 있는 후보’일 뿐 원인을 입증하지 않습니다(연관성 ≠ 인과). ${cm.limits}</p>`;
+  }
+
   function renderGroups() {
     const Y = M.years[S.year];
     $("#glist").innerHTML = G.map((g) => `<button class="gcard${S.group === g.id ? " on" : ""}" style="--g:${GC[g.id]}" data-group="${g.id}">
@@ -874,6 +900,7 @@
       $("#gdetail").innerHTML = `<h3>${G[S.group].letter} 그룹 역 ${mem.length}곳 <small>중심 곡선과 일치도 순</small><button class="auxbtn r" data-group="${S.group}">전체 보기</button></h3>
         <div class="members">${mem.map(([id, d]) => `<button data-sel="${id}">${badge(byId[id].line)}${byId[id].name}<small>${pct(d.fit, 0)}</small></button>`).join("")}</div>`;
     } else $("#gdetail").innerHTML = "";
+    $("#gdetail").insertAdjacentHTML("beforeend", ctxHTML());
     const mt = M.meta.metrics.find((r) => r.k === K), next = M.meta.metrics.find((r) => r.k === K + 1);
     $("#gnote").innerHTML = `그룹 중심은 2016–2026년의 모든 역·연도를 함께 학습해 고정했습니다. 그래서 해마다 같은 기준으로 배정되고, 연도끼리 비교할 수 있습니다. 군집 수 k=${K}는 역을 다시 뽑아 학습해도(부트스트랩 100회) 묶음이 유지되는 정도(ARI ${mt.stability}, 기준 0.8 이상) 중 가장 자세한 값입니다${next ? ` (k=${K + 1}은 ${next.stability})` : ""}. 실선은 승차, 점선은 하차.`;
   }
