@@ -271,6 +271,7 @@ body.playing .legend{display:none}
     <div class="ey">06 · 튜토리얼</div>
     <h2>결과를 만든 과정을 배우기</h2>
     <p>각 단계는 짧은 개념 설명 → 실제 Python 코드 → 결과 → 지도에서 직접 해보기 순서로 구성합니다.</p>
+    <a class="btn p" href="tutorial.html" style="text-decoration:none">튜토리얼 전체 읽기 →</a>
     <div class="steps"><div><b>01 문제·수집</b>서울시 OA-12252 월별 시간대별 자료 130개월, API로 받기</div><div><b>02 정제·관리</b>중복 달 제거, 역 이름 변경 통일, 9호선 2·3단계 합치기, 서울 밖 역 제외, 한쪽 기록만 있는 역 표시</div><div><b>03 EDA</b>인원과 비중의 차이, 연도 × 시간대 변화</div><div><b>04 군집분석</b>모든 연도를 함께 학습한 고정 중심, k 고르기(안정성)</div><div class="todo"><b>05 비교·검증<span class="tag">작성 예정</span></b>평일·주말 비교(1~8호선 일별 자료: 열 맞추기, 공휴일·근로자의 날, 원자료 오류 날 빼기), 월 자료와 합계 대조, 연도 간 변화의 크기와 불확실성</div><div class="todo"><b>06 해석·인사이트<span class="tag">작성 예정</span></b>지역 맥락과 한계</div></div>
   </section>
 
@@ -309,14 +310,24 @@ body.playing .legend{display:none}
 <aside class="drawer" id="about" aria-label="출처·방법·한계"><button class="x" id="closeAbout" aria-label="닫기">×</button><h2>출처·방법·한계</h2><div id="aboutBody"></div></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<!-- ?v= 값은 파일을 고칠 때마다 올린다 (브라우저가 옛 파일을 캐시해 HTML과 JS가 어긋나는 것 방지) -->
-<script src="assets/base-map.js?v=2"></script>
-<script src="data/map/k_select.js?v=1"></script>
-<script src="data/map/metro.js?v=2"></script>
-<script src="data/map/week.js?v=2"></script>
-<script src="data/map/type.js?v=2"></script>
-<script src="data/map/test.js?v=1"></script>
-<script src="data/map/context.js?v=1"></script>
-<script src="assets/map-app.js?v=5"></script>
+<!-- 사이트 스크립트는 이 목록 순서대로 읽는다. 버전(?v=)은 손으로 올리지 않는다:
+     페이지가 바뀐 시각(배포 시에는 커밋 해시)을 모든 파일에 똑같이 붙여 옛 캐시와 어긋나지 않게 한다.
+     예전처럼 각자 ?v= 숫자를 올리면 브랜치마다 같은 줄을 고쳐 머지 충돌이 난다. 새 파일만 목록에 한 줄 추가한다. -->
+<script>
+(function () {
+  var build = "__BUILD__";   // 배포 워크플로가 커밋 해시로 바꿀 자리. 그대로면 아래 시각을 쓴다
+  var v = build.indexOf("__") === 0 ? (Date.parse(document.lastModified) || Date.now()) : build;
+  [
+    "assets/base-map.js",
+    "data/map/metro.js",
+    "data/map/week.js",
+    "data/map/type.js",
+    "data/map/k_select.js",
+    "data/map/test.js",
+    "data/map/context.js",
+    "assets/map-app.js"   // 앱은 항상 마지막 (위 자료를 모두 읽은 뒤 실행)
+  ].forEach(function (f) { document.write('<script src="' + f + "?v=" + v + '"><\/script>'); });
+})();
+</script>
 </body>
 </html>
