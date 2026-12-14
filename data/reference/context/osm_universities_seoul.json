@@ -1,0 +1,2266 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-09T04:17:58Z",
+    "timestamp_areas_base": "2026-12-08T23:34:11Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 368650195,
+  "lat": 37.6017392,
+  "lon": 126.9548850,
+  "tags": {
+    "amenity": "university",
+    "name": "상명대학교 서울캠퍼스",
+    "name:en": "Sangmyeong University Seoul Campus",
+    "name:ja": "祥明大学校 ソウルキャンパス",
+    "name:ko": "상명대학교 서울캠퍼스",
+    "name:ko-Latn": "Sangmyeongdaehakgyo Seoulkaempeoseu"
+  }
+},
+{
+  "type": "node",
+  "id": 368650209,
+  "lat": 37.5971115,
+  "lon": 127.0584441,
+  "tags": {
+    "alt_name:ko": "한국외대",
+    "amenity": "university",
+    "name": "한국외국어대학교 서울캠퍼스",
+    "name:en": "Korea Oegukeo University Seoul Campus",
+    "name:ja": "韓国外国語大学校 ソウルキャンパス",
+    "name:ko": "한국외국어대학교 서울캠퍼스",
+    "name:ko-Latn": "Hangukoegukeodaehakgyo Seoulkaempeoseu"
+  }
+},
+{
+  "type": "node",
+  "id": 368650265,
+  "lat": 37.5430380,
+  "lon": 126.9477510,
+  "tags": {
+    "amenity": "university",
+    "name": "서울디지털대학교",
+    "name:en": "Seoul Digital University",
+    "name:ja": "ソウルデジタル大学校",
+    "name:ko": "서울디지털대학교",
+    "name:ko-Latn": "Seouldijiteoldaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368650300,
+  "lat": 37.6008565,
+  "lon": 126.9123274,
+  "tags": {
+    "amenity": "university",
+    "name": "서울기독대학교",
+    "name:en": "Seoul Gidok University",
+    "name:ja": "ソウル基督大学校",
+    "name:ko": "서울기독대학교",
+    "name:ko-Latn": "Seoulgidokdaehakgyo",
+    "name:zh": "首尔基督教大学",
+    "wikidata": "Q11250368"
+  }
+},
+{
+  "type": "node",
+  "id": 368651146,
+  "lat": 37.5631980,
+  "lon": 126.9624743,
+  "tags": {
+    "amenity": "university",
+    "name": "경기대학교 사회교육원",
+    "name:ko": "경기대학교 사회교육원"
+  }
+},
+{
+  "type": "node",
+  "id": 368651475,
+  "lat": 37.6785220,
+  "lon": 127.0475650,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "도봉구",
+    "addr:housenumber": "30",
+    "addr:postcode": "01321",
+    "addr:street": "도봉로168길",
+    "amenity": "university",
+    "name": "성균관대학교 도봉선수촌",
+    "name:en": "Seonggyungwan University",
+    "name:ko": "성균관대학교 도봉선수촌",
+    "name:ko-Latn": "Seonggyungwandaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368651665,
+  "lat": 37.5948716,
+  "lon": 127.0530887,
+  "tags": {
+    "amenity": "university",
+    "internet_access": "wlan",
+    "name": "경희사이버대학교",
+    "name:en": "Kyung Hee Cyber University",
+    "name:ja": "慶熙サイバー大学校",
+    "name:ko": "경희사이버대학교",
+    "name:ko-Latn": "Gyeonghuisaibeodaehakgyo",
+    "wikidata": "Q6452721"
+  }
+},
+{
+  "type": "node",
+  "id": 368651947,
+  "lat": 37.5474115,
+  "lon": 127.0456657,
+  "tags": {
+    "amenity": "university",
+    "name": "한국방송통신대학교 서울지역대학",
+    "name:en": "Korea Open University",
+    "name:ja": "韓国放送通信大学校 ソウル地域大学",
+    "name:ko": "한국방송통신대학교 서울지역대학",
+    "name:ko-Latn": "Hangukbangsongtongsindaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368651957,
+  "lat": 37.5295331,
+  "lon": 126.8653855,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "양천구",
+    "addr:housenumber": "272",
+    "addr:postcode": "07993",
+    "addr:street": "국회대로",
+    "addr:subdistrict": "목동",
+    "amenity": "university",
+    "name": "한국방송통신대학교 서울남부학습센터",
+    "name:en": "Korea Open University",
+    "name:ja": "韓国放送通信大学校 ソウル南部学習センター",
+    "name:ko": "한국방송통신대학교 서울남부학습센터",
+    "name:zh": "韩国广播通信大学南部学习中心"
+  }
+},
+{
+  "type": "node",
+  "id": 368652190,
+  "lat": 37.5746970,
+  "lon": 127.0224720,
+  "tags": {
+    "amenity": "university",
+    "name": "서울장신대학교",
+    "name:en": "Seoul Jangsin University",
+    "name:ko": "서울장신대학교",
+    "name:ko-Latn": "Seouljangsindaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368652222,
+  "lat": 37.5853920,
+  "lon": 126.9437360,
+  "tags": {
+    "amenity": "university",
+    "name": "디지털서울문화예술대학교",
+    "name:en": "Digital Seoul Culture & Art University",
+    "name:ja": "デジタルソウル文化芸術大学校",
+    "name:ko": "디지털서울문화예술대학교",
+    "name:ko-Latn": "Dijiteolseoulmunhwayesuldaehakgyo",
+    "wikidata": "Q16094769"
+  }
+},
+{
+  "type": "node",
+  "id": 368652225,
+  "lat": 37.5195217,
+  "lon": 126.9031245,
+  "tags": {
+    "amenity": "university",
+    "name": "서울사회복지대학원대학교",
+    "name:en": "Seoul Social Welfare University",
+    "name:ja": "ソウル社会福祉大学院大学校",
+    "name:ko": "서울사회복지대학원대학교",
+    "name:ko-Latn": "Seoulsahoebokjidaehakwondaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368652308,
+  "lat": 37.5767170,
+  "lon": 127.0248240,
+  "tags": {
+    "amenity": "university",
+    "name": "남서울대학교",
+    "name:en": "Nam Seoul University",
+    "name:ja": "南ソウル大学校",
+    "name:ko": "남서울대학교",
+    "name:ko-Latn": "Namseouldaehakgyo",
+    "website": "https://www.nsu.ac.kr/"
+  }
+},
+{
+  "type": "node",
+  "id": 368652330,
+  "lat": 37.5967130,
+  "lon": 126.9915840,
+  "tags": {
+    "amenity": "university",
+    "name": "동방대학원대학교",
+    "name:en": "Dongbang University",
+    "name:ko": "동방대학원대학교",
+    "name:ko-Latn": "Dongbangdaehakwondaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368652333,
+  "lat": 37.6295640,
+  "lon": 127.0244070,
+  "tags": {
+    "amenity": "university",
+    "name": "개신대학원대학교",
+    "name:en": "Gaesin University",
+    "name:ko": "개신대학원대학교",
+    "name:ko-Latn": "Gaesindaehakwondaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368652356,
+  "lat": 37.5016528,
+  "lon": 127.0534865,
+  "tags": {
+    "amenity": "university",
+    "name": "한림국제대학원대학교",
+    "name:en": "Hallim International University",
+    "name:ko": "한림국제대학원대학교",
+    "name:ko-Latn": "Hallimgukjedaehakwondaehakgyo"
+  }
+},
+{
+  "type": "node",
+  "id": 368652367,
+  "lat": 37.5106526,
+  "lon": 127.0442090,
+  "tags": {
+    "amenity": "university",
+    "name": "한국벤처대학원대학교",
+    "name:en": "Korea Venture University",
+    "name:ja": "韓国ベンチャー大学院大学校",
+    "name:ko": "한국벤처대학원대학교",
+    "name:ko-Latn": "Hangukbencheodaehakwondaehakgyo",
+    "website": "https://www.svu.ac.kr/"
+  }
+},
+{
+  "type": "node",
+  "id": 368652451,
+  "lat": 37.6509310,
+  "lon": 127.0169080,
+  "tags": {
+    "alt_name:ko": "덕성여대",
+    "amenity": "university",
+    "name": "덕성여자대학교",
+    "name:en": "Deokseong Womans University",
+    "name:ja": "徳成女子大学校",
+    "name:ko": "덕성여자대학교",
+    "name:ko-Latn": "Deokseongyeojadaehakgyo",
+    "wikidata": "Q624575"
+  }
+},
+{
+  "type": "node",
+  "id": 2671038351,
+  "lat": 37.5502939,
+  "lon": 127.1042927,
+  "tags": {
+    "amenity": "university",
+    "name": "장로회신학대학교",
+    "name:ja": "長老会神学大学校",
+    "name:ko": "장로회신학대학교",
+    "wikidata": "Q6674241"
+  }
+},
+{
+  "type": "node",
+  "id": 2671046087,
+  "lat": 37.5626968,
+  "lon": 126.9541023,
+  "tags": {
+    "addr:district": "서대문구",
+    "addr:housenumber": "7",
+    "addr:postcode": "03762",
+    "addr:province": "서울특별시",
+    "addr:street": "북아현로11가길",
+    "addr:subdistrict": "북아현동",
+    "amenity": "university",
+    "name": "추계예술대학교",
+    "name:en": "Chugye University for the Arts",
+    "name:ja": "秋渓芸術大学校",
+    "name:ko": "추계예술대학교",
+    "name:zh": "秋溪藝術大學校",
+    "old_name": "추계예술학교",
+    "old_name:en:1974-1995": "Chugye School of Arts",
+    "old_name:en:1996": "Chugye College of Arts",
+    "old_name:ko": "추계예술대학",
+    "short_name": "추계예대",
+    "short_name:en": "CUfA",
+    "short_name:ko": "추계예술대",
+    "wikidata": "Q5115985"
+  }
+},
+{
+  "type": "node",
+  "id": 2671078340,
+  "lat": 37.5974557,
+  "lon": 126.9474910,
+  "tags": {
+    "amenity": "university",
+    "name": "서울여자간호대학교",
+    "name:en": "Seoul women’s nursing university",
+    "name:ja": "ソウル女子看護大学校",
+    "name:ko": "서울여자간호대학교"
+  }
+},
+{
+  "type": "node",
+  "id": 2671095684,
+  "lat": 37.6308138,
+  "lon": 127.0550367,
+  "tags": {
+    "alt_name:ko": "인덕대",
+    "amenity": "university",
+    "name": "인덕대학교",
+    "name:ko": "인덕대학교"
+  }
+},
+{
+  "type": "node",
+  "id": 4142921285,
+  "lat": 37.5004413,
+  "lon": 127.0059179,
+  "tags": {
+    "amenity": "university",
+    "name": "가톨릭대학교 성의교정",
+    "name:en": "Catholic University of Korea Songeui Campus",
+    "name:ko": "가톨릭대학교 성의교정"
+  }
+},
+{
+  "type": "node",
+  "id": 7231285813,
+  "lat": 37.5578253,
+  "lon": 126.9863241,
+  "tags": {
+    "amenity": "university",
+    "check_date": "2025-07-05",
+    "name": "숭의여자대학교 별관"
+  }
+},
+{
+  "type": "node",
+  "id": 10187586827,
+  "lat": 37.6238282,
+  "lon": 127.0609452,
+  "tags": {
+    "amenity": "university",
+    "name": "광운대학교미디어콘텐츠센터",
+    "name:ko": "광운대학교미디어콘텐츠센터"
+  }
+},
+{
+  "type": "node",
+  "id": 10960666056,
+  "lat": 37.5615883,
+  "lon": 126.9403345,
+  "tags": {
+    "amenity": "university",
+    "name": "의학도서관 4층 자습실"
+  }
+},
+{
+  "type": "node",
+  "id": 11625038275,
+  "lat": 37.5613550,
+  "lon": 126.9400430,
+  "tags": {
+    "amenity": "university",
+    "name": "윤인배홀",
+    "operator": "연세대학교 의과대학",
+    "operator:type": "university"
+  }
+},
+{
+  "type": "node",
+  "id": 12525432185,
+  "lat": 37.5883646,
+  "lon": 126.9924040,
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:postcode": "03063",
+    "addr:street": "명륜3길",
+    "amenity": "university",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "성균관대학교 경영관",
+    "operator": "성균관대학교",
+    "operator:type": "university"
+  }
+},
+{
+  "type": "node",
+  "id": 12533392340,
+  "lat": 37.5652454,
+  "lon": 126.9344528,
+  "tags": {
+    "amenity": "university",
+    "name": "연세대학교 생활환경대학원"
+  }
+},
+{
+  "type": "node",
+  "id": 12557505832,
+  "lat": 37.5614628,
+  "lon": 126.9401882,
+  "tags": {
+    "amenity": "university",
+    "name": "의학도서관 3층 자습실"
+  }
+},
+{
+  "type": "node",
+  "id": 12557505845,
+  "lat": 37.5611216,
+  "lon": 126.9401922,
+  "tags": {
+    "amenity": "university",
+    "name": "의과대학 LC 룸"
+  }
+},
+{
+  "type": "node",
+  "id": 12571244750,
+  "lat": 37.5644587,
+  "lon": 126.9372089,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "연세대학교 산학협력단",
+    "operator": "연세대학교",
+    "operator:type": "private"
+  }
+},
+{
+  "type": "node",
+  "id": 12571244763,
+  "lat": 37.5650543,
+  "lon": 126.9369652,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "법학전문대학원",
+    "name:ja": "法学専門大学院",
+    "operator": "연세대학교"
+  }
+},
+{
+  "type": "node",
+  "id": 12571244775,
+  "lat": 37.5656722,
+  "lon": 126.9366699,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "연합신학대학원",
+    "operator": "연세대학교"
+  }
+},
+{
+  "type": "node",
+  "id": 12571244776,
+  "lat": 37.5660586,
+  "lon": 126.9367322,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "대학원학생회관"
+  }
+},
+{
+  "type": "node",
+  "id": 12571289109,
+  "lat": 37.5672444,
+  "lon": 126.9392949,
+  "tags": {
+    "amenity": "university",
+    "name": "행정대학원",
+    "operator": "연세대학교"
+  }
+},
+{
+  "type": "node",
+  "id": 13352578929,
+  "lat": 37.6065794,
+  "lon": 127.0567466,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "예술정보관",
+    "operator": "한국예술종합학교"
+  }
+},
+{
+  "type": "node",
+  "id": 13957666332,
+  "lat": 37.5719994,
+  "lon": 126.9850372,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "서울감리교신학원"
+  }
+},
+{
+  "type": "node",
+  "id": 13959693135,
+  "lat": 37.5825175,
+  "lon": 126.9969391,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "한국예술종합학교 대학로캠퍼스"
+  }
+},
+{
+  "type": "node",
+  "id": 13959913592,
+  "lat": 37.5695359,
+  "lon": 126.9655221,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "서대문교회 실버대학"
+  }
+},
+{
+  "type": "node",
+  "id": 13959979264,
+  "lat": 37.5859015,
+  "lon": 126.9859347,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "고려사이버대학교 미래교육원"
+  }
+},
+{
+  "type": "node",
+  "id": 13988449883,
+  "lat": 37.6350233,
+  "lon": 127.0121022,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "사회혁신경영대학원",
+    "operator": "한신대학교"
+  }
+},
+{
+  "type": "node",
+  "id": 13988449884,
+  "lat": 37.6350225,
+  "lon": 127.0118080,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "신학대학원",
+    "operator": "한신대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 26253960,
+  "center": {
+    "lat": 37.5880214,
+    "lon": 127.0299781
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "성북구",
+    "addr:housenumber": "145",
+    "addr:postcode": "02841",
+    "addr:street": "안암로",
+    "addr:subdistrict": "안암동5가",
+    "amenity": "university",
+    "education": "university",
+    "mascot": "Tigers",
+    "name": "고려대학교 서울캠퍼스",
+    "name:en": "Korea University Seoul Campus",
+    "name:ja": "高麗大学校 ソウルキャンパス",
+    "name:ko": "고려대학교 서울캠퍼스",
+    "name:zh": "高丽大学首尔校区",
+    "name:zh-Hans": "高丽大学首尔校区",
+    "name:zh-Hant": "高麗大學首爾校區",
+    "short_name": "고대",
+    "website": "https://www.korea.ac.kr/",
+    "wikidata": "Q39997"
+  }
+},
+{
+  "type": "way",
+  "id": 26281749,
+  "center": {
+    "lat": 37.5418453,
+    "lon": 127.0773847
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "광진구",
+    "addr:housenumber": "120",
+    "addr:postcode": "05029",
+    "addr:street": "능동로",
+    "addr:subdistrict": "화양동",
+    "amenity": "university",
+    "name": "건국대학교 서울캠퍼스",
+    "name:en": "Konkuk University Seoul Campus",
+    "name:ja": "建国大学校ソウルキャンパス",
+    "name:ko": "건국대학교 서울캠퍼스",
+    "name:zh": "建国大学首尔校区",
+    "short_name": "건대;건국대",
+    "short_name:en": "KU",
+    "short_name:ko": "건대;건국대",
+    "website": "http://www.konkuk.ac.kr/",
+    "wikidata": "Q41765"
+  }
+},
+{
+  "type": "way",
+  "id": 26323743,
+  "center": {
+    "lat": 37.5914865,
+    "lon": 127.0224449
+  },
+  "tags": {
+    "alt_name:ko": "성신여대",
+    "amenity": "university",
+    "name": "성신여자대학교",
+    "name:en": "Sungshin Women's University",
+    "name:ja": "誠信女子大学校",
+    "name:ko": "성신여자대학교",
+    "name:zh": "誠信女子大學",
+    "wikidata": "Q7640246"
+  }
+},
+{
+  "type": "way",
+  "id": 75546222,
+  "center": {
+    "lat": 37.5870463,
+    "lon": 126.9931498
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:housenumber": "25-2",
+    "addr:postcode": "03063",
+    "addr:street": "성균관로",
+    "addr:subdistrict": "명륜3가",
+    "amenity": "university",
+    "name": "성균관대학교 인문사회과학캠퍼스",
+    "name:en": "Sungkyunkwan University Humanities and Social Sciences Campus",
+    "name:ja": "成均館大学校 人文社会キャンパス",
+    "name:ko": "성균관대학교 인문사회과학캠퍼스",
+    "name:zh": "成均馆大学人文社会校区",
+    "short_name": "성균관대",
+    "short_name:en": "SKKU",
+    "short_name:ko": "성균관대",
+    "shortest_name": "성대",
+    "shortest_name:ko": "성대",
+    "wikidata": "Q41085"
+  }
+},
+{
+  "type": "way",
+  "id": 101170960,
+  "center": {
+    "lat": 37.5535425,
+    "lon": 127.0727983
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "세종사이버대학교",
+    "name:en": "Sejong Cyber University",
+    "name:ja": "世宗サイバー大学校",
+    "name:zh": "世宗网络大学"
+  }
+},
+{
+  "type": "way",
+  "id": 167659979,
+  "center": {
+    "lat": 37.4577577,
+    "lon": 126.9538806
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "관악구",
+    "addr:housename": "교수회관",
+    "addr:housenumber": "1",
+    "addr:postcode": "08826",
+    "addr:street": "관악로",
+    "addr:subdistrict": "신림동",
+    "amenity": "university",
+    "building": "school",
+    "ele": "160",
+    "level": "5",
+    "name": "교수회관",
+    "name:en": "SNU Faculty Club",
+    "name:ja": "教授会館",
+    "name:ko": "교수회관",
+    "name:ko-Hani": "教授會館"
+  }
+},
+{
+  "type": "way",
+  "id": 167663455,
+  "center": {
+    "lat": 37.4635193,
+    "lon": 126.9515942
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "관악구",
+    "addr:housename": "멀티미디어 강의동 (83)",
+    "addr:housenumber": "1",
+    "addr:postcode": "08826",
+    "addr:street": "관악로",
+    "addr:subdistrict": "신림동",
+    "amenity": "university",
+    "building": "school",
+    "ele": "90",
+    "level": "5",
+    "name": "멀티미디어강의동 (인문사회계)",
+    "name:en": "Multimedia Lecture Building Ⅱ",
+    "name:ja": "マルチメディア講義棟",
+    "name:zh": "多媒体教学楼（人文社会科学）"
+  }
+},
+{
+  "type": "way",
+  "id": 173018858,
+  "center": {
+    "lat": 37.6115705,
+    "lon": 126.9959730
+  },
+  "tags": {
+    "alt_name:ko": "국민대",
+    "alt_name:ru": "Университет Кукмин",
+    "amenity": "university",
+    "education": "university",
+    "name": "국민대학교",
+    "name:en": "Kookmin University",
+    "name:ja": "国民大学校",
+    "name:ko": "국민대학교",
+    "name:ko-Latn": "gukmin daehakyo",
+    "name:ru": "Университет Кунмин",
+    "name:zh": "国民大学",
+    "wikidata": "Q487177",
+    "wikipedia": "ko:국민대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 173167199,
+  "center": {
+    "lat": 37.6485313,
+    "lon": 127.0641399
+  },
+  "tags": {
+    "alt_name:ko": "한국성서대",
+    "amenity": "university",
+    "name": "한국성서대학교",
+    "name:ja": "韓国聖書大学校",
+    "name:ko": "한국성서대학교",
+    "wikidata": "Q30294686"
+  }
+},
+{
+  "type": "way",
+  "id": 183847196,
+  "center": {
+    "lat": 37.4874640,
+    "lon": 126.8256860
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:country": "KR",
+    "addr:district": "구로구",
+    "addr:subdistrict": "항동",
+    "alt_name:ko": "성공회대",
+    "amenity": "university",
+    "name": "성공회대학교",
+    "name:ja": "聖公会大学校",
+    "name:ko": "성공회대학교",
+    "name:zh": "圣公会大学",
+    "wikidata": "Q482716"
+  }
+},
+{
+  "type": "way",
+  "id": 187354397,
+  "center": {
+    "lat": 37.5584871,
+    "lon": 127.0493864
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "성동구",
+    "addr:housenumber": "200",
+    "addr:postcode": "04763",
+    "addr:street": "살곶이길",
+    "addr:subdistrict": "사근동",
+    "amenity": "university",
+    "name": "한양여자대학교",
+    "name:en": "Hanyang Women's University",
+    "name:ja": "漢陽女子大学校",
+    "name:ko": "한양여자대학교",
+    "name:zh": "汉阳女子大学",
+    "wikidata": "Q624831"
+  }
+},
+{
+  "type": "way",
+  "id": 187354401,
+  "center": {
+    "lat": 37.5597434,
+    "lon": 127.0497836
+  },
+  "tags": {
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 187645257,
+  "center": {
+    "lat": 37.5569445,
+    "lon": 127.0461928
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "성동구",
+    "addr:housenumber": "222",
+    "addr:postcode": "04763",
+    "addr:street": "왕십리로",
+    "addr:subdistrict": "사근동",
+    "amenity": "university",
+    "internet_access": "wlan",
+    "internet_access:ssid": "HYU-wlan",
+    "name": "한양대학교 서울캠퍼스",
+    "name:en": "Hanyang University Seoul Campus",
+    "name:ja": "漢陽大学校ソウルキャンパス",
+    "name:ko": "한양대학교 서울캠퍼스",
+    "name:zh": "汉阳大学首尔校区",
+    "operator": "학교법인 한양학원",
+    "short_name": "한양대",
+    "short_name:en": "HYU",
+    "short_name:ko": "한양대",
+    "website": "https://www.hanyang.ac.kr/",
+    "wikidata": "Q40006"
+  }
+},
+{
+  "type": "way",
+  "id": 191231491,
+  "center": {
+    "lat": 37.5647994,
+    "lon": 126.9620337
+  },
+  "tags": {
+    "alt_name:ko": "경기대",
+    "amenity": "university",
+    "int_name": "Kyonggi University Seoul",
+    "name": "경기대학교 서울캠퍼스",
+    "name:en": "Gyeonggi University (Seoul Campus)",
+    "name:ja": "京畿大学校 ソウルキャンパス",
+    "name:ko": "경기대학교 서울캠퍼스",
+    "name:zh": "京畿大学(首尔校区)"
+  }
+},
+{
+  "type": "way",
+  "id": 216908773,
+  "center": {
+    "lat": 37.5503756,
+    "lon": 126.9257693
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "마포구",
+    "addr:housenumber": "94",
+    "addr:postcode": "04066",
+    "addr:street": "와우산로",
+    "addr:subdistrict": "상수동",
+    "amenity": "university",
+    "int_name": "Hongik University",
+    "name": "홍익대학교 서울캠퍼스",
+    "name:en": "Hongik University Seoul Campus",
+    "name:ja": "弘益大学校ソウルキャンパス",
+    "name:ko": "홍익대학교 서울캠퍼스",
+    "short_name": "홍익대;홍대",
+    "website": "https://www.hongik.ac.kr/",
+    "wikidata": "Q491511"
+  }
+},
+{
+  "type": "way",
+  "id": 221502708,
+  "center": {
+    "lat": 37.6025372,
+    "lon": 126.9553367
+  },
+  "tags": {
+    "alt_name:ko": "상명대",
+    "amenity": "university",
+    "name": "상명대학교",
+    "name:en": "Sangmyung University",
+    "name:ja": "祥明大学校",
+    "name:ko": "상명대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 223434837,
+  "center": {
+    "lat": 37.5793003,
+    "lon": 126.9993123
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "서울대학교 연건캠퍼스",
+    "name:en": "Seoul National University Yeongeon Campus",
+    "name:ja": "ソウル大学校ヨンゴンキャンパス",
+    "name:ko": "서울대학교 연건캠퍼스",
+    "name:zh": "首尔大学蓮建校区",
+    "phone": "+82 02-740-8114",
+    "website": "https://www.snu.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 223434838,
+  "center": {
+    "lat": 37.5784045,
+    "lon": 127.0034617
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:housenumber": "86",
+    "addr:postcode": "03087",
+    "addr:street": "대학로",
+    "addr:subdistrict": "동숭동",
+    "alt_name:ko": "한국방송통신대",
+    "amenity": "university",
+    "name": "한국방송통신대학교",
+    "name:en": "Korea National Open University",
+    "name:ja": "韓国放送通信大学校",
+    "name:ko": "한국방송통신대학교",
+    "name:ko-Latn": "Hangukbangsongtongsindaehakgyo",
+    "name:zh": "韩国放送通讯大学",
+    "opening_hours": "Mo-Su 09:00-18:00",
+    "website": "https://www.knou.ac.kr/",
+    "wheelchair": "yes",
+    "wikidata": "Q491597",
+    "wikipedia": "ko:한국방송통신대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 223434839,
+  "center": {
+    "lat": 37.5822134,
+    "lon": 127.0103453
+  },
+  "tags": {
+    "alt_name:ko": "한성대",
+    "amenity": "university",
+    "name": "한성대학교",
+    "name:en": "Hansung University",
+    "name:ja": "漢城大学校",
+    "name:ko": "한성대학교",
+    "name:ko-Latn": "Hansungdaehakgyo",
+    "name:zh": "汉城大学",
+    "source": "http://www.hansung.ac.kr/",
+    "wikidata": "Q482765"
+  }
+},
+{
+  "type": "way",
+  "id": 223434841,
+  "center": {
+    "lat": 37.5853087,
+    "lon": 127.0051307
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:housenumber": "296-12",
+    "addr:postcode": "03083",
+    "addr:street": "창경궁로",
+    "addr:subdistrict": "혜화동",
+    "amenity": "university",
+    "landuse": "gas",
+    "name": "가톨릭대학교 성신교정",
+    "name:en": "The Catholic University of Korea Songsin Campus",
+    "name:ja": "カトリック大学校ソンシン校庭",
+    "name:zh": "韩国天主教大学圣神教庭",
+    "phone": "+82 02-740-9714",
+    "short_name": "가톨릭대",
+    "website": "https://songsin.catholic.ac.kr/site/songsin/main.do",
+    "wikidata": "Q41738",
+    "wikipedia": "ko:가톨릭대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 224132976,
+  "center": {
+    "lat": 37.5521287,
+    "lon": 126.9409840
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "마포구",
+    "addr:housenumber": "35",
+    "addr:postcode": "04107",
+    "addr:street": "백범로",
+    "addr:subdistrict": "신수동",
+    "alt_name:ko": "서강대",
+    "amenity": "university",
+    "int_name": "Sogang University",
+    "landuse": "education",
+    "name": "서강대학교",
+    "name:en": "Sogang University",
+    "name:ja": "西江大学校",
+    "name:ko": "서강대학교",
+    "name:ko-Hani": "西江大學校",
+    "name:zh": "西江大学",
+    "website": "https://www.sogang.ac.kr/",
+    "wikidata": "Q374457",
+    "wikipedia": "ko:서강대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 228171769,
+  "center": {
+    "lat": 37.4900270,
+    "lon": 127.0165310
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "서초구",
+    "addr:housenumber": "96",
+    "addr:postcode": "06639",
+    "addr:street": "서초중앙로",
+    "addr:subdistrict": "서초동",
+    "alt_name:ko": "서울교대",
+    "amenity": "university",
+    "name": "서울교육대학교",
+    "name:en": "Seoul National University of Education",
+    "name:ja": "ソウル教育大学校",
+    "name:ko": "서울교육대학교",
+    "name:zh": "首尔教育大学",
+    "wikidata": "Q487613"
+  }
+},
+{
+  "type": "way",
+  "id": 238935654,
+  "center": {
+    "lat": 37.4627535,
+    "lon": 126.9509414
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "관악구",
+    "addr:housename": "Sinyang Social Sciences Hall (16-1)",
+    "addr:housenumber": "1",
+    "addr:postcode": "08826",
+    "addr:street": "관악로",
+    "addr:subdistrict": "신림동",
+    "amenity": "university",
+    "building": "public",
+    "ele": "80",
+    "level": "5",
+    "name": "신양학술정보관 Ⅲ",
+    "name:en": "SHINYANG Hall Ⅲ",
+    "name:zh": "新阳学术信息中心Ⅲ"
+  }
+},
+{
+  "type": "way",
+  "id": 238937058,
+  "center": {
+    "lat": 37.4601475,
+    "lon": 126.9539890
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:housename": "Doosan Humanities Hall",
+    "addr:housenumber": "8",
+    "addr:postcode": "151742",
+    "addr:street": "Gwanak-ro",
+    "amenity": "university",
+    "building": "public",
+    "name": "두산인문관",
+    "name:en": "DOOSAN Humanities Hall",
+    "name:ja": "斗山人文館"
+  }
+},
+{
+  "type": "way",
+  "id": 241449401,
+  "center": {
+    "lat": 37.5483351,
+    "lon": 126.8545364
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "강서대학교",
+    "name:en": "Gangseo University",
+    "name:ja": "江西大学校",
+    "name:ko": "강서대학교",
+    "name:ko-Latn": "Gangseodaehakgyo",
+    "old_name": "KC대학교",
+    "old_name:en": "KC University",
+    "old_name:ja": "KC大学校",
+    "old_name:ko": "KC대학교",
+    "old_name:ko-Latn": "Kaeishidaehakgyo",
+    "wikidata": "Q20944511"
+  }
+},
+{
+  "type": "way",
+  "id": 249854000,
+  "center": {
+    "lat": 37.4965075,
+    "lon": 126.8515291
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:country": "KR",
+    "addr:district": "구로구",
+    "addr:housenumber": "290-42",
+    "addr:postcode": "08274",
+    "addr:street": "경인로",
+    "addr:subdistrict": "개봉동",
+    "amenity": "university",
+    "name": "서울한영대학교",
+    "name:en": "Seoul Hanyoung University",
+    "name:ko": "서울한영대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 249854005,
+  "center": {
+    "lat": 37.5010776,
+    "lon": 126.8674976
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "동양미래대학교",
+    "name:en": "Dongyang Mirae University",
+    "name:ja": "東洋未来大学校",
+    "name:ko": "동양미래대학교",
+    "name:zh": "东阳未来大学",
+    "wikidata": "Q5296068"
+  }
+},
+{
+  "type": "way",
+  "id": 252990477,
+  "center": {
+    "lat": 37.4871171,
+    "lon": 126.8210976
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "유한대학교",
+    "name:en": "Yuhan University",
+    "name:ja": "ユハン大学",
+    "name:ko": "유한대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 268230784,
+  "center": {
+    "lat": 37.5582709,
+    "lon": 127.0006791
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "중구",
+    "addr:housenumber": "30",
+    "addr:postcode": "04620",
+    "addr:street": "필동로1길",
+    "addr:subdistrict": "필동3가",
+    "amenity": "university",
+    "name": "동국대학교 서울캠퍼스",
+    "name:en": "Dongguk University Seoul Campus",
+    "name:ja": "東国大学校 ソウルキャンパス",
+    "name:ko": "동국대학교 서울캠퍼스",
+    "name:zh": "东国大学首尔校区",
+    "phone": "+82 2 2260 3114",
+    "website": "https://www.dongguk.edu/",
+    "wikidata": "Q487804",
+    "wikipedia": "ko:동국대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 284355223,
+  "center": {
+    "lat": 37.5043853,
+    "lon": 126.9567551
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "amenity": "university",
+    "name": "중앙대학교 서울캠퍼스",
+    "name:en": "Chung-Ang University Seoul Campus",
+    "name:ja": "中央大学校ソウルキャンパス",
+    "name:ko": "중앙대학교 서울캠퍼스",
+    "name:ko-Hani": "中央大學校",
+    "name:zh": "中央大学",
+    "name:zh-Hans": "中央大学",
+    "name:zh-Hant": "中央大學",
+    "short_name": "중앙대",
+    "short_name:en": "CAU",
+    "short_name:ko": "중앙대",
+    "shortest_name": "중대",
+    "wikidata": "Q41790"
+  }
+},
+{
+  "type": "way",
+  "id": 326871536,
+  "center": {
+    "lat": 37.5971254,
+    "lon": 127.0518213
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "동대문구",
+    "addr:housenumber": "26",
+    "addr:postcode": "02447",
+    "addr:street": "경희대로",
+    "addr:subdistrict": "회기동",
+    "amenity": "university",
+    "name": "경희대학교 서울캠퍼스",
+    "name:en": "Kyung Hee University Seoul Campus",
+    "name:ja": "慶熙大学校 ソウルキャンパス",
+    "name:ko": "경희대학교 서울캠퍼스",
+    "name:ko-Hani": "慶熙大學校 서울캠퍼스",
+    "name:zh": "慶熙大學 首爾校區",
+    "operator": "경희재단",
+    "source": "khu.ac.kr",
+    "wikidata": "Q496536"
+  }
+},
+{
+  "type": "way",
+  "id": 330535350,
+  "center": {
+    "lat": 37.6049260,
+    "lon": 127.0571003
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "성북구",
+    "addr:housenumber": "146-20",
+    "addr:postcode": "02789",
+    "addr:street": "화랑로32길",
+    "addr:subdistrict": "석관동",
+    "alt_name:ko": "한예종",
+    "amenity": "university",
+    "education": "university",
+    "name": "한국예술종합학교",
+    "name:en": "Korea National University of Arts Seokgwan-dong Campus",
+    "name:ja": "韓国芸術総合学校ソックァン洞キャンパス",
+    "name:ko": "한국예술종합학교 석관동캠퍼스",
+    "name:zh": "韩国艺术综合大学石串洞校区",
+    "wikidata": "Q489696"
+  }
+},
+{
+  "type": "way",
+  "id": 330548322,
+  "center": {
+    "lat": 37.6012757,
+    "lon": 127.0457107
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한국과학기술연구원",
+    "name:en": "Korea Institute of Science and Technology",
+    "name:ja": "韓国科学技術研究院",
+    "website": "https://www.kist.re.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 367420004,
+  "center": {
+    "lat": 37.4890226,
+    "lon": 126.9676056
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "총신대학교",
+    "name:en": "Chongshin University",
+    "name:ja": "総神大学校",
+    "name:ko": "총신대학교",
+    "wikidata": "Q482654"
+  }
+},
+{
+  "type": "way",
+  "id": 380851207,
+  "center": {
+    "lat": 37.6149168,
+    "lon": 127.0127262
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "서경대학교",
+    "name:en": "Seokyeong University",
+    "name:ja": "西京大学校",
+    "wikidata": "Q624027"
+  }
+},
+{
+  "type": "way",
+  "id": 380910936,
+  "center": {
+    "lat": 37.6323669,
+    "lon": 127.0791860
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "서울과학기술대학교",
+    "name:en": "Seoul National University of Science and Technology",
+    "name:ja": "ソウル科学技術大学校",
+    "name:ko": "서울과학기술대학교",
+    "name:zh": "首尔科学技术大学",
+    "short_name": "Seoultech",
+    "university": "seoultech",
+    "website": "https://www.seoultech.ac.kr/",
+    "wikidata": "Q482678",
+    "wikipedia": "ko:서울과학기술대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 380920082,
+  "center": {
+    "lat": 37.6283012,
+    "lon": 127.0913274
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "서울여자대학교",
+    "name:en": "Seoul Women's University",
+    "name:ja": "ソウル女子大学校",
+    "name:ko": "서울여자대학교",
+    "name:ko-Latn": "Seoulyeojadaehakgyo",
+    "website": "https://www.swu.ac.kr/",
+    "wikidata": "Q484230",
+    "wikipedia": "ko:서울여자대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 381046508,
+  "center": {
+    "lat": 37.6233270,
+    "lon": 127.1002917
+  },
+  "tags": {
+    "amenity": "university",
+    "landuse": "military",
+    "name": "육군사관학교",
+    "name:en": "Korea Military Academy",
+    "name:ja": "陸軍士官学校",
+    "name:ko": "육군사관학교",
+    "name:zh": "陆军士官学校",
+    "wikidata": "Q482683"
+  }
+},
+{
+  "type": "way",
+  "id": 381119781,
+  "center": {
+    "lat": 37.6418032,
+    "lon": 127.1050223
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "노원구",
+    "addr:housenumber": "815",
+    "addr:postcode": "01795",
+    "addr:street": "화랑로",
+    "addr:subdistrict": "공릉동",
+    "alt_name:ko": "삼육대",
+    "amenity": "university",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "삼육대학교",
+    "name:en": "Sahmyook University",
+    "name:ja": "三育大学校",
+    "name:ko": "삼육대학교",
+    "name:ko-Hani": "三育大學校",
+    "name:zh-Hans": "三育大学",
+    "name:zh-Hant": "三育大學",
+    "website": "https://www.syu.ac.kr",
+    "wikidata": "Q624993",
+    "wikipedia": "ko:삼육대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 381500241,
+  "center": {
+    "lat": 37.6515164,
+    "lon": 127.0173966
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "덕성여자대학교",
+    "name:en": "Duksung Women's University",
+    "name:ja": "徳成女子大学校",
+    "name:ko": "덕성여자대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 414767746,
+  "center": {
+    "lat": 37.5869804,
+    "lon": 126.9871457
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:housenumber": "106",
+    "addr:postcode": "03051",
+    "addr:street": "북촌로",
+    "addr:subdistrict": "계동",
+    "amenity": "university",
+    "building": "yes",
+    "building:levels": "3",
+    "name": "고려사이버대학교",
+    "name:en": "Korea Cyber University",
+    "name:ja": "高麗サイバー大学校",
+    "name:ko": "고려사이버대학교",
+    "name:ko-Latn": "Hangukssaibeodaehakgyo",
+    "phone": "+82 02-6361-2000",
+    "website": "https://www.cuk.edu/",
+    "wikidata": "Q12584162"
+  }
+},
+{
+  "type": "way",
+  "id": 415026013,
+  "center": {
+    "lat": 37.5195002,
+    "lon": 127.1311376
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한국체육대학교",
+    "name:en": "Korea National Sport University",
+    "name:ja": "韓国体育大学校",
+    "name:ko": "한국체육대학교",
+    "name:ko-Latn": "Hangeukcheyukdaehakgyo",
+    "short_name": "한체대",
+    "short_name:en": "KNSU",
+    "short_name:ko": "한체대",
+    "wikidata": "Q483744"
+  }
+},
+{
+  "type": "way",
+  "id": 416468238,
+  "center": {
+    "lat": 37.5937528,
+    "lon": 127.0465964
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한국과학기술원 서울캠퍼스",
+    "name:en": "Korea Advanced Institute of Science and Technology Seoul Campus",
+    "name:ja": "韓国科学技術院ソウルキャンパス",
+    "name:ko": "한국과학기술원 서울캠퍼스",
+    "name:zh": "韩国科学技术院首尔校区",
+    "short_name": "카이스트 서울캠퍼스",
+    "short_name:en": "KAIST Seoul Campus",
+    "short_name:ko": "카이스트 서울캠퍼스"
+  }
+},
+{
+  "type": "way",
+  "id": 416586665,
+  "center": {
+    "lat": 37.5890794,
+    "lon": 127.0650944
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "동대문구",
+    "addr:housenumber": "82",
+    "addr:postcode": "02500",
+    "addr:street": "망우로",
+    "addr:subdistrict": "휘경동",
+    "amenity": "university",
+    "name": "삼육보건대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 416825608,
+  "center": {
+    "lat": 37.5866911,
+    "lon": 127.0976238
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "중랑구",
+    "addr:housenumber": "28",
+    "addr:postcode": "02192",
+    "addr:street": "용마산로90길",
+    "addr:subdistrict": "면목동",
+    "amenity": "university",
+    "name": "서일대학교",
+    "name:en": "Seoil University",
+    "name:ja": "瑞逸大学校",
+    "website": "https://hm.seoil.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 417140766,
+  "center": {
+    "lat": 37.5499256,
+    "lon": 127.1033941
+  },
+  "tags": {
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 462886441,
+  "center": {
+    "lat": 37.5799687,
+    "lon": 126.9229956
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "서대문구",
+    "addr:housenumber": "34",
+    "addr:postcode": "03674",
+    "addr:street": "거북골로",
+    "addr:subdistrict": "남가좌동",
+    "amenity": "university",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "internet_access:ssid": "MJU_WIFI",
+    "name": "명지대학교 인문캠퍼스",
+    "name:en": "Myongji University Social Science Campus",
+    "name:ja": "明知大学校 人文キャンパス",
+    "name:ko": "명지대학교 인문캠퍼스",
+    "name:zh": "明知大学(人文校区)",
+    "operator": "명지학원",
+    "operator:type": "private",
+    "website": "https://www.mju.ac.kr/sites/mjukr/intro/intro.html"
+  }
+},
+{
+  "type": "way",
+  "id": 463180987,
+  "center": {
+    "lat": 37.6007815,
+    "lon": 126.9122411
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "서울기독대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 463338211,
+  "center": {
+    "lat": 37.5974937,
+    "lon": 126.9474810
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "서대문구",
+    "addr:housenumber": "38",
+    "addr:postcode": "03617",
+    "addr:street": "간호대로",
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 464157081,
+  "center": {
+    "lat": 37.5787541,
+    "lon": 126.9666214
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:housenumber": "34",
+    "addr:postcode": "03039",
+    "addr:street": "필운대로1길",
+    "addr:subdistrict": "필운동",
+    "alt_name:ko": "배화여대",
+    "amenity": "university",
+    "name": "배화여자대학교",
+    "name:en": "Baewha women's university",
+    "name:ja": "培花女子大学校",
+    "name:ko": "배화여자대학교",
+    "name:zh": "培花女子大学",
+    "operator": "학교법인 배화학원",
+    "phone": "+82 02-399-0700",
+    "website": "https://www.baewha.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 464574738,
+  "center": {
+    "lat": 37.5291136,
+    "lon": 126.9959711
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한국폴리텍I대학 서울정수캠퍼스"
+  }
+},
+{
+  "type": "way",
+  "id": 468921041,
+  "center": {
+    "lat": 37.5600690,
+    "lon": 126.9848454
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "중구",
+    "addr:housenumber": "21",
+    "addr:postcode": "04631",
+    "addr:street": "퇴계로16길",
+    "addr:subdistrict": "남산동1가",
+    "amenity": "university",
+    "building:levels": "5",
+    "name": "정화예술대학교",
+    "name:en": "Jeonghwa Arts College",
+    "name:ja": "貞華芸術大学校",
+    "name:ko": "정화예술대학교",
+    "website": "https://www.jb.ac.kr/intro.html"
+  }
+},
+{
+  "type": "way",
+  "id": 469957593,
+  "center": {
+    "lat": 37.5496517,
+    "lon": 126.8423296
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "강서구",
+    "addr:housenumber": "112",
+    "addr:postcode": "07684",
+    "addr:street": "우장산로10길",
+    "addr:subdistrict": "화곡동",
+    "amenity": "university",
+    "name": "한국폴리텍1대학 서울강서캠퍼스"
+  }
+},
+{
+  "type": "way",
+  "id": 475332792,
+  "center": {
+    "lat": 37.6319970,
+    "lon": 127.0273925
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "성신여자대학교 운정그린캠퍼스",
+    "name:ja": "誠信女子大学校 雲庭グリーンキャンパス"
+  }
+},
+{
+  "type": "way",
+  "id": 503505212,
+  "center": {
+    "lat": 37.5253453,
+    "lon": 127.1101196
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "송파구",
+    "addr:housenumber": "88",
+    "addr:postcode": "05505",
+    "addr:street": "올림픽로43길",
+    "addr:subdistrict": "풍납동",
+    "amenity": "university",
+    "name": "울산대학교 의과대학",
+    "name:en": "University of Ulsan College of Medicine",
+    "name:ko": "울산대학교 의과대학",
+    "website": "https://www.medulsan.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 554305290,
+  "center": {
+    "lat": 37.5729520,
+    "lon": 126.9817676
+  },
+  "tags": {
+    "amenity": "university",
+    "building": "university",
+    "education": "university",
+    "name": "조계사불교대학"
+  }
+},
+{
+  "type": "way",
+  "id": 555212583,
+  "center": {
+    "lat": 37.5729057,
+    "lon": 126.9822718
+  },
+  "tags": {
+    "amenity": "university",
+    "building": "university",
+    "education": "university",
+    "name": "동산불교대학"
+  }
+},
+{
+  "type": "way",
+  "id": 612603165,
+  "center": {
+    "lat": 37.5862215,
+    "lon": 126.9835241
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "종로구",
+    "addr:housenumber": "2",
+    "addr:postcode": "03053",
+    "addr:street": "북촌로15길",
+    "addr:subdistrict": "삼청동",
+    "amenity": "university",
+    "name": "북한대학원대학교",
+    "name:en": "University of North Korea Studies",
+    "name:ja": "北韓大学院大学校",
+    "phone": "+82 02-3700-0800",
+    "website": "https://nk.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 649380298,
+  "center": {
+    "lat": 37.6064518,
+    "lon": 127.0423828
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "동덕여자대학교",
+    "name:en": "Dongduk Women's University",
+    "name:ja": "同徳女子大学校"
+  }
+},
+{
+  "type": "way",
+  "id": 666823057,
+  "center": {
+    "lat": 37.6312468,
+    "lon": 127.0546897
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "노원구",
+    "addr:housenumber": "12",
+    "addr:postcode": "01878",
+    "addr:street": "초안산로",
+    "addr:subdistrict": "월계동",
+    "amenity": "university",
+    "name": "인덕대학교",
+    "name:en": "Induk University",
+    "name:ja": "仁徳大学",
+    "name:ko": "인덕대학교",
+    "name:zh": "仁德大学",
+    "website": "https://www.induk.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 750669170,
+  "center": {
+    "lat": 37.5925589,
+    "lon": 127.0406112
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한국국방연구원",
+    "name:en": "Korea Defense Researchers",
+    "name:ja": "韓国国防研究院"
+  }
+},
+{
+  "type": "way",
+  "id": 768481829,
+  "center": {
+    "lat": 37.5674701,
+    "lon": 126.9623065
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "서대문구",
+    "addr:housenumber": "56",
+    "addr:postcode": "03745",
+    "addr:street": "독립문로",
+    "addr:subdistrict": "냉천동",
+    "amenity": "university",
+    "name": "감리교신학대학교",
+    "name:en": "Methodist Theological University",
+    "name:ko": "감리교신학대학교",
+    "name:ko-Latn": "Gamnigyosinhakdaehakgyo",
+    "website": "https://www.mtu.ac.kr/",
+    "wikidata": "Q12582630"
+  }
+},
+{
+  "type": "way",
+  "id": 772873183,
+  "center": {
+    "lat": 37.5577073,
+    "lon": 126.9862236
+  },
+  "tags": {
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 791577016,
+  "center": {
+    "lat": 37.6344482,
+    "lon": 127.0119152
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "강북구",
+    "addr:housenumber": "159",
+    "addr:postcode": "01025",
+    "addr:street": "인수봉로",
+    "addr:subdistrict": "수유동",
+    "amenity": "university",
+    "name": "한신대학교",
+    "name:en": "Hanshin University",
+    "name:ko": "한신대학교",
+    "website": "http://www.hs.ac.kr/",
+    "wikidata": "Q624561",
+    "wikipedia": "ko:한신대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 804478563,
+  "center": {
+    "lat": 37.6196765,
+    "lon": 127.0597503
+  },
+  "tags": {
+    "amenity": "university",
+    "check_date": "2025-11-08",
+    "name": "광운대학교",
+    "name:en": "Kwangwoon University",
+    "name:ja": "光云大学校",
+    "name:ko": "광운대학교",
+    "name:zh": "光云大学"
+  }
+},
+{
+  "type": "way",
+  "id": 804478564,
+  "center": {
+    "lat": 37.6203735,
+    "lon": 127.0549883
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "광운대학교",
+    "name:en": "Kwangwoon University",
+    "name:ja": "光云大学校",
+    "name:ko": "광운대학교",
+    "name:zh": "光云大学"
+  }
+},
+{
+  "type": "way",
+  "id": 804478565,
+  "center": {
+    "lat": 37.6206169,
+    "lon": 127.0570905
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "광운대학교",
+    "name:en": "Kwangwoon University",
+    "name:ja": "光云大学校",
+    "name:ko": "광운대학교",
+    "name:zh": "光云大学"
+  }
+},
+{
+  "type": "way",
+  "id": 804483798,
+  "center": {
+    "lat": 37.6221568,
+    "lon": 127.0564772
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "광운대학교",
+    "name:en": "Kwangwoon University",
+    "name:ja": "光云大学校",
+    "name:ko": "광운대학교",
+    "name:zh": "光云大学"
+  }
+},
+{
+  "type": "way",
+  "id": 965940829,
+  "center": {
+    "lat": 37.5508080,
+    "lon": 127.0742268
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "광진구",
+    "addr:housenumber": "209",
+    "addr:postcode": "05006",
+    "addr:street": "능동로",
+    "addr:subdistrict": "군자동",
+    "amenity": "university",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "세종대학교",
+    "name:en": "Sejong University",
+    "name:ja": "世宗大学校",
+    "operator": "세종대학교",
+    "operator:type": "university",
+    "website": "https://www.sejong.ac.kr/"
+  }
+},
+{
+  "type": "way",
+  "id": 1012785889,
+  "center": {
+    "lat": 37.5830735,
+    "lon": 127.0595141
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "동대문구",
+    "addr:housenumber": "163",
+    "addr:postcode": "02504",
+    "addr:street": "서울시립대로",
+    "addr:subdistrict": "전농동",
+    "alt_name:ko": "서울시립대",
+    "amenity": "university",
+    "area": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "서울시립대학교",
+    "name:en": "University of Seoul",
+    "name:ja": "ソウル市立大学",
+    "name:ko": "서울시립대학교",
+    "name:zh": "首尔市立大学",
+    "phone": "+82 2 6490 6114",
+    "website": "http://www.uos.ac.kr/",
+    "wheelchair": "yes",
+    "wikidata": "Q488334",
+    "wikipedia": "ko:서울시립대학교"
+  }
+},
+{
+  "type": "way",
+  "id": 1160652007,
+  "center": {
+    "lat": 37.5837210,
+    "lon": 127.0093239
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한성대학교",
+    "name:en": "Hansung University",
+    "name:ja": "漢城大学校"
+  }
+},
+{
+  "type": "way",
+  "id": 1160652009,
+  "center": {
+    "lat": 37.5840627,
+    "lon": 127.0094158
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한성대학교",
+    "name:en": "Hansung University"
+  }
+},
+{
+  "type": "way",
+  "id": 1160683105,
+  "center": {
+    "lat": 37.5877987,
+    "lon": 127.0128063
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "한성대학교",
+    "name:en": "Hansung University"
+  }
+},
+{
+  "type": "way",
+  "id": 1176843838,
+  "center": {
+    "lat": 37.5640257,
+    "lon": 126.9620222
+  },
+  "tags": {
+    "amenity": "university"
+  }
+},
+{
+  "type": "way",
+  "id": 1493084016,
+  "center": {
+    "lat": 37.5775149,
+    "lon": 126.9543992
+  },
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "독립문총신사회교육원 사회복지학과"
+  }
+},
+{
+  "type": "relation",
+  "id": 5477827,
+  "center": {
+    "lat": 37.5513596,
+    "lon": 126.9393004
+  },
+  "tags": {
+    "amenity": "university",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 6384813,
+  "center": {
+    "lat": 37.5643658,
+    "lon": 126.9466232
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "서대문구",
+    "addr:housenumber": "52",
+    "addr:postcode": "03760",
+    "addr:street": "이화여대길",
+    "addr:subdistrict": "대현동",
+    "alt_name:ko": "이화여대",
+    "amenity": "university",
+    "name": "이화여자대학교",
+    "name:en": "Ewha Womans University",
+    "name:ja": "梨花女子大学校",
+    "name:ja-Hira": "いふぁじょしだいがっこう",
+    "name:ko": "이화여자대학교",
+    "name:zh": "梨花女子大学",
+    "phone": "+82 2 3277 2114",
+    "short_name": "이대",
+    "type": "multipolygon",
+    "website": "http://www.ewha.ac.kr/",
+    "wikidata": "Q41114",
+    "wikipedia": "en:Ewha Womans University"
+  }
+},
+{
+  "type": "relation",
+  "id": 7027282,
+  "center": {
+    "lat": 37.5970224,
+    "lon": 127.0588519
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "동대문구",
+    "addr:housenumber": "107",
+    "addr:postcode": "02450",
+    "addr:street": "이문로",
+    "addr:subdistrict": "이문동",
+    "alt_name:ko": "외대",
+    "amenity": "university",
+    "education": "university",
+    "name": "한국외국어대학교 서울캠퍼스",
+    "name:en": "Hankuk University of Foreign Studies Seoul Campus",
+    "name:ja": "韓国外国語大学校ソウルキャンパス",
+    "name:ko": "한국외국어대학교 서울캠퍼스",
+    "name:zh": "韩国外国语大学首尔校区",
+    "short_name": "외대",
+    "short_name:en": "HUFS",
+    "short_name:ko": "외대",
+    "type": "multipolygon",
+    "wikidata": "Q208736"
+  }
+},
+{
+  "type": "relation",
+  "id": 11917142,
+  "center": {
+    "lat": 37.4581613,
+    "lon": 126.9543357
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "관악구",
+    "addr:housenumber": "1",
+    "addr:postcode": "08826",
+    "addr:street": "관악로",
+    "addr:subdistrict": "신림동",
+    "amenity": "university",
+    "education": "university",
+    "name": "서울대학교 관악캠퍼스",
+    "name:en": "Seoul National University Gwanak Campus",
+    "name:ja": "ソウル大学校クァナクキャンパス",
+    "name:ko": "서울대학교 관악캠퍼스",
+    "name:ko-Hani": "서울大學校 冠岳캠퍼스",
+    "name:zh": "首尔大学冠岳校区",
+    "operator": "국립대학법인 서울대학교",
+    "short_name": "서울대",
+    "short_name:en": "SNU",
+    "short_name:ko": "서울대",
+    "type": "multipolygon",
+    "wikidata": "Q39913",
+    "wikipedia": "ko:서울대학교"
+  }
+},
+{
+  "type": "relation",
+  "id": 18619603,
+  "center": {
+    "lat": 37.5677461,
+    "lon": 126.9388148
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:district": "서대문구",
+    "addr:housenumber": "50",
+    "addr:postcode": "03722",
+    "addr:street": "연세로",
+    "addr:subdistrict": "신촌동",
+    "amenity": "university",
+    "education": "university",
+    "mascot": "Eagles",
+    "name": "연세대학교 신촌캠퍼스",
+    "name:en": "Yonsei University Sinchon Campus",
+    "name:ja": "延世大学校 新村キャンパス",
+    "name:ko": "연세대학교 신촌캠퍼스",
+    "name:ko-Hani": "延世大學校 新村캠퍼스",
+    "name:ru": "Кампус университета Ёнсе в Синчхоне",
+    "name:zh": "延世大学新村校区",
+    "short_name": "연대",
+    "type": "multipolygon",
+    "website": "https://www.yonsei.ac.kr/",
+    "wikidata": "Q39988",
+    "wikipedia": "en:Yonsei University"
+  }
+},
+{
+  "type": "relation",
+  "id": 19035920,
+  "center": {
+    "lat": 37.4961117,
+    "lon": 126.9573379
+  },
+  "tags": {
+    "addr:city": "서울특별시",
+    "addr:country": "KR",
+    "addr:district": "동작구",
+    "addr:housenumber": "369",
+    "addr:postcode": "06978",
+    "addr:street": "상도로",
+    "addr:subdistrict": "상도동",
+    "amenity": "university",
+    "education": "university",
+    "name": "숭실대학교",
+    "name:en": "Soongsil University",
+    "name:ja": "崇実大学校",
+    "name:ko": "숭실대학교",
+    "name:zh": "崇实大学",
+    "operator": "학교법인 숭실대학교",
+    "type": "multipolygon",
+    "website": "https://ssu.ac.kr/",
+    "wheelchair": "yes",
+    "wikipedia": "en:Soongsil University"
+  }
+},
+{
+  "type": "relation",
+  "id": 20613615,
+  "center": {
+    "lat": 37.5453620,
+    "lon": 126.9650123
+  },
+  "tags": {
+    "alt_name:ko": "숙명여대",
+    "amenity": "university",
+    "name": "숙명여자대학교",
+    "name:en": "Sookmyung Women's University",
+    "name:ja": "淑明女子大学校",
+    "name:ko": "숙명여자대학교",
+    "name:ko-Hani": "淑明女子大學校",
+    "name:zh": "淑明女子大学",
+    "type": "multipolygon",
+    "wikidata": "Q482735"
+  }
+}
+
+  ]
+}
