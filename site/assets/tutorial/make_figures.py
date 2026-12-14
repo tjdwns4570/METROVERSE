@@ -1,6 +1,6 @@
 """튜토리얼(site/tutorial.html) 그림 만들기.
 
-원자료 없이 저장소에 있는 사이트 자료(site/data/map/metro.json)만 읽으므로,
+원자료 없이 저장소에 있는 사이트 자료(site/data/map/의 metro·k_select·test·context.json)만 읽으므로,
 git clone 직후에도 그대로 다시 만들 수 있다.
 
 실행: python site/assets/tutorial/make_figures.py   (저장소 루트에서)
@@ -19,7 +19,11 @@ from matplotlib import font_manager
 matplotlib.use("Agg")
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1]
-M = json.loads((SITE / "data" / "map" / "metro.json").read_text())
+DATA = SITE / "data" / "map"
+M = json.loads((DATA / "metro.json").read_text())                 # pipeline_map.py: 역·연도 하루 평균, 그룹 중심
+KS = json.loads((DATA / "k_select.json").read_text())             # pipeline_k.py: k마다 여러 기준
+HT = json.loads((DATA / "test.json").read_text())                 # pipeline_hypothesis.py: 가설 검정
+CX = json.loads((DATA / "context.json").read_text())              # pipeline_context.py: 지역 맥락
 
 # 한글 글꼴: 설치된 것 중 첫 번째 (macOS → Windows → Linux 순)
 have = {f.name for f in font_manager.fontManager.ttflist}
@@ -114,8 +118,95 @@ def station_totals():
     fig.savefig(HERE / "fig_3_1_station_totals.png", dpi=150)
 
 
+def group_centers():
+    """그림 4-1: 군집 6개의 중심 곡선 (하루 합 = 1인 비중)."""
+    x = np.arange(NH)
+    fig, axes = plt.subplots(2, 3, figsize=(10, 5.4), sharex=True, sharey=True)
+    n24 = M["years"]["2024"]["groups"]
+    for g, ax in zip(M["groups"], axes.flat):
+        ax.plot(x, np.array(g["on"]) * 100, color=ON, label="승차")
+        ax.plot(x, np.array(g["off"]) * 100, "--", color=OFF, label="하차")
+        ax.set_title(f"{g['letter']} {g['name']} ({n24[g['id']]}곳)", fontsize=9.5)
+        ax.set_xticks(x[::4], [f"{h:02d}" for h in HOURS[::4]])
+    axes[0, 0].legend(fontsize=8, frameon=False)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("하루 중 비중 (%)")
+    fig.suptitle("패턴 그룹 6개의 중심 곡선 — 괄호는 2024년 역 수, 가로축은 시", fontsize=12)
+    fig.tight_layout()
+    fig.savefig(HERE / "fig_4_1_group_centers.png", dpi=150)
+
+
+def k_choice():
+    """그림 4-2: k마다 실루엣(모양이 잘 나뉘는가)과 안정성(다시 뽑아도 같은가)."""
+    rows = KS["metrics"]
+    k = [r["k"] for r in rows]
+    fig, ax = plt.subplots(figsize=(10, 3.4))
+    ax.plot(k, [r["stability"] for r in rows], "o-", color="#0f766e", label="안정성 (역 단위 부트스트랩 ARI 평균)")
+    ax.plot(k, [r["silhouette"] for r in rows], "s--", color="#7b8790", label="실루엣 (전체 표본)")
+    ax.axhline(KS["meta"]["stab_min"], color="#0f766e", lw=0.8, ls=":")
+    ax.text(8.05, KS["meta"]["stab_min"], f" 기준 {KS['meta']['stab_min']}", va="center", fontsize=8)
+    for r in rows:
+        if r["distinct_names"] < r["k"]:          # 이름이 겹치는 k: 늘어난 그룹이 모양으로 구분되지 않음
+            ax.annotate(f"이름 {r['distinct_names']}종", (r["k"], r["stability"]), textcoords="offset points",
+                        xytext=(0, -16), ha="center", fontsize=8, color="#d1495b")
+    ax.axvline(6, color="#16202b", lw=0.8, alpha=0.4)
+    ax.set_xticks(k)
+    ax.set_xlabel("군집 수 k")
+    ax.set_ylim(0, 1.02)
+    ax.legend(fontsize=8, frameon=False, loc="lower left")
+    ax.set_title("k 고르기 — 안정성 0.8 이상인 가장 큰 k와, 그룹 이름이 모두 다른 가장 큰 k가 모두 6", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(HERE / "fig_4_2_k_choice.png", dpi=150)
+
+
+def group_effects():
+    """그림 5-1: 학기 중 주말 − 평일의 07–10시 하차 비중 차이, 그룹별 효과와 95% 신뢰구간."""
+    rows = [HT["overall"] | {"letter": "전체", "name": f"{HT['meta']['sample']['stations']}개 역"}] + HT["by_group"]
+    y = np.arange(len(rows))[::-1]
+    eff = np.array([r["effect"] for r in rows]) * 100
+    lo = np.array([r["ci"][0] for r in rows]) * 100
+    hi = np.array([r["ci"][1] for r in rows]) * 100
+    fig, ax = plt.subplots(figsize=(10, 3.6))
+    ax.errorbar(eff, y, xerr=[eff - lo, hi - eff], fmt="o", color=OFF, ecolor="#16202b", capsize=3)
+    ax.axvline(0, color="#7b8790", lw=0.8)
+    for yi, e, r in zip(y, eff, rows):
+        ax.text(e + 0.8, yi + 0.22, f"{e:.1f}%p", va="bottom", ha="left", fontsize=8)
+    ax.set_yticks(y, [f"{r['letter']} {r['name']}" for r in rows], fontsize=8.5)
+    ax.set_ylim(-0.5, len(rows) - 0.2)
+    ax.set_xlabel("주말 - 평일, 07–10시 하차 비중 (%p)")
+    ax.set_title("학기 중(2022–2024) 주말에는 아침 하차 비중이 모든 그룹에서 줄지만, 줄어드는 크기는 그룹마다 10배 넘게 다르다", fontsize=10)
+    fig.tight_layout()
+    fig.savefig(HERE / "fig_5_1_group_effects.png", dpi=150)
+
+
+def context_ratio():
+    """그림 6-1: 그룹별로 역이 있는 행정동의 '일자리 ÷ 주민' (종사자밀도비) 중앙값과 사분위 범위."""
+    G = CX["groups"]
+    y = np.arange(len(G))[::-1]
+    med = np.array([g["ratio"][1] for g in G])
+    q1 = np.array([g["ratio"][0] for g in G])
+    q3 = np.array([g["ratio"][2] for g in G])
+    fig, ax = plt.subplots(figsize=(10, 3.4))
+    ax.errorbar(med, y, xerr=[med - q1, q3 - med], fmt="o", color="#0f766e", ecolor="#9fb8bf", capsize=3, lw=2)
+    ax.axvline(100, color="#7b8790", lw=0.8, ls=":")
+    ax.text(100, -0.45, " 일자리 = 주민", fontsize=8, color="#7b8790")
+    ax.set_xscale("log")
+    ticks = [20, 50, 100, 200, 500, 1000]
+    ax.set_xticks(ticks, [str(t) for t in ticks])
+    ax.set_ylim(-0.7, len(G) - 0.5)
+    ax.set_yticks(y, [f"{g['letter']} {g['name']} ({g['n']}곳)" for g in G], fontsize=8.5)
+    ax.set_xlabel("종사자밀도비 = 종사자 수 ÷ 주민 수 × 100 (로그 눈금) · 점 = 중앙값, 막대 = 사분위 범위")
+    ax.set_title(f"{CX['meta']['year']}년 그룹별 '역이 있는 행정동'의 일자리와 주민 — 군집에는 넣지 않은 자료", fontsize=10.5)
+    fig.tight_layout()
+    fig.savefig(HERE / "fig_6_1_context_ratio.png", dpi=150)
+
+
 if __name__ == "__main__":
     scale_vs_shape()
     system_by_year()
     station_totals()
+    group_centers()
+    k_choice()
+    group_effects()
+    context_ratio()
     print("saved:", sorted(p.name for p in HERE.glob("fig_*.png")))
