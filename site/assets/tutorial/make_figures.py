@@ -119,7 +119,7 @@ def station_totals():
 
 
 def group_centers():
-    """그림 4-1: 군집 6개의 중심 곡선 (하루 합 = 1인 비중)."""
+    """그림 4-2: 군집 6개의 중심 곡선 (하루 합 = 1인 비중)."""
     x = np.arange(NH)
     fig, axes = plt.subplots(2, 3, figsize=(10, 5.4), sharex=True, sharey=True)
     n24 = M["years"]["2024"]["groups"]
@@ -133,11 +133,11 @@ def group_centers():
         ax.set_ylabel("하루 중 비중 (%)")
     fig.suptitle("패턴 그룹 6개의 중심 곡선 — 괄호는 2024년 역 수, 가로축은 시", fontsize=12)
     fig.tight_layout()
-    fig.savefig(HERE / "fig_4_1_group_centers.png", dpi=150)
+    fig.savefig(HERE / "fig_4_2_group_centers.png", dpi=150)
 
 
 def k_choice():
-    """그림 4-2: k마다 실루엣(모양이 잘 나뉘는가)과 안정성(다시 뽑아도 같은가)."""
+    """그림 4-1: k마다 실루엣(모양이 잘 나뉘는가)과 안정성(다시 뽑아도 같은가)."""
     rows = KS["metrics"]
     k = [r["k"] for r in rows]
     fig, ax = plt.subplots(figsize=(10, 3.4))
@@ -156,7 +156,7 @@ def k_choice():
     ax.legend(fontsize=8, frameon=False, loc="lower left")
     ax.set_title("k 고르기 — 안정성 0.8 이상인 가장 큰 k와, 그룹 이름이 모두 다른 가장 큰 k가 모두 6", fontsize=11)
     fig.tight_layout()
-    fig.savefig(HERE / "fig_4_2_k_choice.png", dpi=150)
+    fig.savefig(HERE / "fig_4_1_k_choice.png", dpi=150)
 
 
 def group_effects():
