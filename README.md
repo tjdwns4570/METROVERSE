@@ -31,7 +31,7 @@
 | 메인 | 핵심 질문, 분석 범위, 탐험/학습 시작 |
 | 데이터 탐험 | 지도에서 역 검색·호선 선택, 시간대별 승하차 곡선 |
 | 패턴 그룹 | 그룹별 중심 패턴, 소속 역, 대표·경계 사례 |
-| 패턴 비교 | 같은 역의 평일·주말 비교 (인원/비중 전환) |
+| 패턴 비교 | 같은 역의 평일·주말 비교 (인원/비중 전환), 가설 검정(학기 중 평일 vs 주말 07–10시 하차 비중) |
 | 발견한 이야기 | 발견 → 근거 → 지역 맥락 → 한계 → 다음 질문 |
 | └ 규칙 vs 데이터 | 처음 정한 성격 규칙(대학가·상권·회사가·주거·환승)과 패턴 그룹의 교차표, 어긋난 역 목록 |
 | 튜토리얼 | 6단계: 문제·수집 → 정제 → EDA → 군집분석 → 비교·검증 → 해석 |
@@ -63,6 +63,8 @@ METROVERSE/
 │   ├── pipeline_map.py        #   월 자료 → 군집·지도 자료 (site/data/map/metro.*)
 │   ├── pipeline_week.py       #   일별 자료 → 평일·주말 비교 (site/data/map/week.*)
 │   ├── pipeline_type.py       #   규칙 성격 분류 — 패턴 그룹과 대조용 (site/data/map/type.*)
+│   ├── pipeline_hypothesis.py #   가설 검정 — 블록 부호 뒤집기·bootstrap CI (site/data/map/test.*)
+│   ├── tests/                 #   통계 함수 테스트 (pytest)
 │   ├── pipeline.py            #   일별 자료 단일 파이프라인 (site/data/summary.json, stations/, 디자인 시안용)
 │   ├── export_data.py         #   자료 묶음 zip 만들기
 │   └── export_readme.md       #   자료 묶음 설명서
@@ -109,7 +111,10 @@ pip install -r requirements.txt
 python analysis/pipeline_map.py   # 1) 지도·군집
 python analysis/pipeline_week.py  # 2) 평일·주말 비교 (1 다음)
 python analysis/pipeline_type.py  # 3) 규칙 성격 대조 (1, 2 다음)
-python analysis/export_data.py    # 4) 공유용 자료 묶음 (선택)
+python analysis/pipeline_hypothesis.py  # 4) 가설 검정 (1 다음, 2022–2024 일별 자료 필요)
+python analysis/export_data.py    # 5) 공유용 자료 묶음 (선택)
+
+python -m pytest analysis/tests   # 통계 함수 점검
 ```
 
 원자료를 API로 새로 받을 때만 서울 열린데이터광장 API 키가 필요합니다.

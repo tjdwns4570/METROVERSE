@@ -432,6 +432,63 @@
       <li><b>시간대 모양 차이</b> ${pct(tvdOf(wd, we), 0)} <span class="muted">(0%면 같은 모양, 100%면 겹치는 시간이 없음)</span></li></ul>`;
   }
 
+  /* ---------------------------------------------------------------- 가설 검정 (data/map/test.js, analysis/pipeline_hypothesis.py) */
+  const HT = window.HTEST || null;
+  const pp = (x, d = 1) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%p";
+  const pv = (p) => (p == null ? "—" : p < 0.001 ? "< 0.001" : p.toFixed(3));
+  const ciTxt = (ci) => (ci ? `[${pp(ci[0])}, ${pp(ci[1])}]` : "—");
+  const yrs = () => `${HT.meta.years[0]}–${HT.meta.years[HT.meta.years.length - 1]}`;
+
+  /** 전체 보기: 서울 전체·그룹별·연도별 검정 결과 */
+  function testCard() {
+    if (!HT) return "";
+    const o = HT.overall, m = HT.meta, gs = HT.by_group;
+    const big = gs.reduce((a, b) => (b.effect < a.effect ? b : a)), small = gs.reduce((a, b) => (b.effect > a.effect ? b : a));
+    const allSig = gs.every((g) => g.p_holm != null && g.p_holm < 0.05);
+    const dot = (g) => `<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${GC[g]};margin-right:4px"></i>`;
+    const nw = "white-space:nowrap";
+    const n1 = (x) => (x * 100).toFixed(1).replace("-", "−");
+    const ciS = (ci) => (ci ? `${n1(ci[0])} ~ ${n1(ci[1])}` : "—");
+    const gRows = gs.map((g) => `<tr title="${g.letter} ${g.name}"><td style="${nw}">${dot(g.g)}${g.letter}</td><td>${g.n_stations}</td><td>${pct(g.wd, 0)}</td><td>${pct(g.we, 0)}</td><td style="${nw}"><b>${pp(g.effect)}</b></td><td style="${nw}">${ciS(g.ci)}</td><td style="${nw}">${pv(g.p_holm)}</td></tr>`).join("");
+    const yRows = Object.entries(HT.by_year).map(([y, r]) => `<tr><td>${y}</td><td>${r.n_stations}</td><td>${r.n_weeks}</td><td style="${nw}"><b>${pp(r.effect)}</b></td><td style="${nw}">${ciS(r.ci)}</td><td style="${nw}">${r.p == null ? r.reason : pv(r.p)}</td></tr>`).join("");
+    return `<h3>가설 검정 <small>학기 중 평일 vs 주말 · ${yrs()}</small></h3>
+      <div class="q">${m.question}<p><b>H0</b> ${m.h0}<br><b>H1</b> ${m.h1}<br>하차 비중 = ${m.measure}. 이용 규모가 아니라 ‘언제 내리는가’를 비교합니다.</p></div>
+      <div class="kpi"><div>평일 07–10시 하차 비중<b>${pct(o.wd, 1)}</b>학기 중 역·주 평균</div><div>주말 07–10시 하차 비중<b>${pct(o.we, 1)}</b>같은 주의 토·일</div>
+        <div>차이 (주말 − 평일)<b class="down">${pp(o.effect)}</b>95% 신뢰구간 ${ciTxt(o.ci)}</div><div>p값 (양측)<b>${pv(o.p)}</b>2주 블록 ${o.n_blocks}개 · 주 ${o.n_weeks}개 · 역 ${m.sample.stations}개</div></div>
+      <ul class="sum">
+        <li><b>판정</b>p값이 0.05보다 훨씬 작아 H0(차이 없음)를 기각합니다. 주말에는 아침 07–10시에 내리는 사람의 몫이 평일보다 뚜렷하게 작습니다.</li>
+        <li><b>크기가 더 중요합니다</b>${allSig ? "여섯 그룹 모두 유의하지만" : "그룹마다"} 줄어드는 폭은 ${big.letter} 그룹 <b>${pp(big.effect)}</b>에서 ${small.letter} 그룹 <b>${pp(small.effect)}</b>까지 ${Math.round(big.effect / small.effect)}배 넘게 다릅니다. 평일 아침에 내리는 사람이 많은 그룹일수록 주말에 그 몫이 크게 사라집니다.</li>
+        <li><b>조심할 점</b>평일 아침 하차가 출근·등교 같은 평일 이동과 함께 나타난다는 설명과 맞지만, 개찰구 기록에는 이동 목적이 없어 이 결과만으로 목적을 확인할 수는 없습니다(연관성 ≠ 인과).</li></ul>
+      ${(() => {
+        const ex = Object.entries(HT.st).filter(([id, r]) => r[0] > 0 && byId[id]).sort((a, b) => b[1][0] - a[1][0]);
+        if (!ex.length) return "";
+        return `<h3>거꾸로 가는 역 <small>주말 아침 하차 비중이 더 큰 역 · ${ex.length}곳 / ${Object.keys(HT.st).length}곳</small></h3>
+          <div class="members">${ex.map(([id, r]) => `<button data-sel="${id}">${badge(byId[id].line)}${byId[id].name}<small>${pp(r[0])}${r[3] != null && r[3] >= 0.05 ? " · p≥0.05" : ""}</small></button>`).join("")}</div>
+          <p class="note">대부분의 역과 반대로, 이 역들은 주말 아침에 내리는 사람의 몫이 더 큽니다. 위쪽 역들은 산 입구 가까이에 있다는 공통점이 있지만, 주말 등산객 때문인지는 지역 자료로 따로 확인해야 하는 다음 질문입니다(역별 검정은 보정하지 않은 탐색용).</p>`;
+      })()}
+      <details class="tblbox" open><summary>패턴 그룹별 (Holm 보정 p)</summary><table class="tbl"><thead><tr><th>그룹</th><th>역</th><th>평일</th><th>주말</th><th>차이</th><th>95% CI (%p)</th><th>p</th></tr></thead><tbody>${gRows}</tbody></table>
+        <p class="note">그룹은 해마다 지도 그룹을 따릅니다. 해에 따라 그룹이 바뀐 역은 두 그룹에 모두 세어 ‘역’ 수의 합이 전체보다 큽니다.</p></details>
+      <details class="tblbox"><summary>연도별</summary><table class="tbl"><thead><tr><th>연도</th><th>역</th><th>주</th><th>차이</th><th>95% CI (%p)</th><th>p</th></tr></thead><tbody>${yRows}</tbody></table>
+        <p class="note">한 해만 보면 블록이 9~10개라 부호 조합을 모두 따진 정확한 p값을 씁니다. 블록 9개일 때 나올 수 있는 가장 작은 p는 2/2⁹ ≈ 0.004이므로, 이 값들은 ‘이 표본 크기로 낼 수 있는 가장 강한 증거’입니다. 세 해 모두 차이의 크기(약 −14%p)가 거의 같습니다.</p></details>
+      <details class="tblbox"><summary>어떻게 검정했나</summary><ul class="sum" style="margin-top:6px">
+        <li><b>표본</b>학기(${m.semester_months.join("·")}월) 가운데 월~일 7일이 모두 학기 안이고 공휴일·근로자의 날·원자료 오류 날이 없는 ‘완전 주’만 씁니다. 그 해 모든 완전 주에 기록이 있는 역만 남겨, 주마다 같은 역들을 비교합니다.</li>
+        <li><b>단위</b>날마다 세면 표본이 수만 개지만 이웃한 날·주는 서로 닮아 독립이 아닙니다. 그래서 역마다 한 주의 Δ(주말 비중 − 평일 비중)를 구해 주별로 평균 내고, 연속한 2주를 한 블록으로 묶어 블록을 검정 단위로 씁니다. 공휴일 주가 사이에 끼어 1주짜리가 된 블록이 ${o.n_single}개 있습니다.</li>
+        <li><b>p값과 구간</b>판정은 p값으로 합니다. 신뢰구간은 블록 수가 적을 때 실제보다 좁게 나올 수 있는 근사로, 효과 크기의 범위를 가늠하는 데 씁니다.</li>
+        <li><b>부호 뒤집기 검정</b>차이가 없다면(H0) 블록 Δ의 부호는 +든 −든 똑같이 그럴듯합니다. 부호를 뒤집어 만든 평균들 가운데 실제 평균만큼 극단적인 경우의 비율이 p값입니다. 블록이 ${m.method.exact_max_blocks}개 이하면 가능한 부호 조합(2^블록 수)을 모두 따지고, 그보다 많으면 무작위로 ${m.method.resamples.toLocaleString("ko-KR")}번 뒤집습니다. 정규분포를 가정하지 않습니다. 전체 결과의 ‘&lt; 0.001’은 ${m.method.resamples.toLocaleString("ko-KR")}번 중 한 번도 실제만큼 극단적인 평균이 나오지 않았다는 뜻입니다.</li>
+        <li><b>신뢰구간</b>블록을 복원 추출해 평균을 다시 구하기를 ${m.method.resamples.toLocaleString("ko-KR")}번 하고 2.5%·97.5% 분위수를 씁니다(블록 bootstrap, seed ${m.method.seed}).</li>
+        <li><b>여러 번 검정</b>그룹 ${gs.length}개를 따로 검정하면 우연히 작은 p가 나오기 쉬워 Holm 방법으로 보정했습니다. 블록이 ${m.method.min_blocks}개보다 적으면 p값을 내지 않고 사유를 적습니다.</li>
+        <li><b>연도</b>${yrs()}년만 씁니다. 2020·2021년은 비대면 수업으로 학기 중 모습이 달랐습니다.</li></ul></details>`;
+  }
+  /** 역 하나: 이 역만의 검정 (역이 많아 보정하지 않은 탐색용) */
+  function testStation(id) {
+    const r = HT && HT.st[id];
+    if (!r) return "";
+    const [e, lo, hi, p, nw, nb] = r;
+    return `<h3>이 역의 가설 검정 <small>학기 중 07–10시 하차 비중 · ${yrs()}</small></h3>
+      <ul class="sum"><li><b>주말 − 평일</b><b class="${e < 0 ? "down" : "up"}" style="display:inline;font-size:15px">${pp(e)}</b> · 95% CI ${lo == null ? "—" : ciTxt([lo, hi])} · p ${p == null ? "미산출" : pv(p)} <span class="muted">(완전 주 ${nw}개 · 2주 블록 ${nb}개)</span></li></ul>
+      <p class="note">서울 전체 차이는 ${pp(HT.overall.effect)}입니다. 역 ${Object.keys(HT.st).length}개를 하나씩 검정한 탐색용 결과라 여러 번 검정에 따른 보정을 하지 않았습니다. 방법은 ‘전체 보기’의 가설 검정에 있습니다.</p>`;
+  }
+
   function renderWeek() {
     const box = $("#station");
     if (!WK) { box.innerHTML = cmodeSeg() + `<p class="empty">평일·주말 자료(data/map/week.js)를 읽지 못했습니다.</p>`; return; }
@@ -454,7 +511,7 @@
       box.innerHTML = head + `<p>같은 역의 평일과 주말 하루 평균을 같은 축에 놓았습니다. 날 수가 다르므로 합계가 아니라 <b>인원/일</b>로 비교합니다. 역을 고르면 그 역의 두 조건을 봅니다.</p>
         <div class="kpi"><div>평일 하루 평균 (서울 1~8호선)<b>${man(sum(sw))} 명</b>${Y.days[0]}일</div><div>주말 하루 평균<b>${man(sum(se))} 명</b>${Y.days[1]}일</div>
         <div>주말 ÷ 평일<b>${(sum(se) / sum(sw)).toFixed(2)}배</b></div><div>비교한 역<b>${all.length}개</b>9호선 ${rows9.length}개는 하루 합계</div></div>
-        ${charts}${weekSummary(sw, se)}
+        ${charts}${weekSummary(sw, se)}${testCard()}
         <h3>주말에 가장 많이 줄어드는 역 <small>주말 ÷ 평일</small></h3>${li(lo, (r) => r.q.toFixed(2) + "배")}
         <h3>주말 ÷ 평일이 가장 큰 역</h3>${li(hi, (r) => r.q.toFixed(2) + "배")}
         <h3>하루 모양이 가장 많이 달라지는 역 <small>시간대 모양 차이 · 1~8호선</small></h3>${li(sh, (r) => pct(r.d, 0))}
@@ -506,6 +563,7 @@
       <h3>변화 요약</h3>${weekSummary(r.wd, r.we)}
       <h3>가까운 그룹 <small>지도와 같은 기준 중심</small></h3>${gchip("wd", "평일")}${gchip("we", "주말")}
       <p class="note">${same ? "평일과 주말 모두 같은 그룹에 가장 가깝습니다." : "평일과 주말에 가장 가까운 그룹이 다릅니다."}${unsure ? " 한쪽이 두 그룹 경계에 가까워 이 판정은 불확실합니다." : ""} 그룹 중심(24시간)을 이 자료의 19칸에 맞춰 합친 뒤 비교했습니다. 그룹이 달라도 지역의 실제 성격이 바뀌었다는 뜻은 아닙니다.</p>
+      ${testStation(S.sid)}
       <h3>요일별 하루 평균 승차+하차 <small>${wy}년</small></h3><div class="chart" id="w-dow"></div>
       <h3>해마다 주말 ÷ 평일 <small>점을 누르면 그 해로 이동</small></h3><div class="chart" id="w-trend"></div>
       <div class="q">주말에도 아침(06–09시)에 내리는 사람이 많을까?
