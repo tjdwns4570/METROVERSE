@@ -1049,6 +1049,40 @@
         <li><b>평일만으로 해도 같을까</b>: 지도 군집은 평일·주말이 섞인 월 합계로 학습했습니다. 1~8호선 일별 자료에서 평일만(${Wd.years[0]}–${Wd.years[Wd.years.length - 1]}, 역·연도 ${fmt(Wd.station_years)}개) 따로 ${K}개 그룹으로 묶으면 ${pct(Wd.same_group_share, 1)}가 같은 그룹에 들어갑니다(ARI ${Wd.ari}). 다만 평일만의 k=${K} 안정성은 ${wk[K].stability}로 기준 ${smin}에 조금 못 미쳐, 안정성 규칙만 쓰면 그룹이 ${Wd.rule_pick}개가 됩니다. 그룹 구성은 견고하지만 k=${K}의 경계 몇 곳은 자료에 따라 흔들릴 수 있다는 뜻입니다.</li></ul>`;
   }
 
+  /* 데이터 품질 점검 표 — 파이프라인이 남긴 로그(meta.log)를 그대로 표로 보여 준다 */
+  function qualityHTML() {
+    const L0 = M.meta.log, minM = M.meta.min_months;
+    let sy = 0, part = 0, few = 0;
+    Object.values(M.years).forEach((Y) => Object.values(Y.st).forEach((s) => { sy++; if (s.m < Y.months.length) part++; if (s.m < minM) few++; }));
+    const monthly = `<table><thead><tr><th>점검</th><th>결과</th><th>처리</th></tr></thead><tbody>
+      <tr><td>원자료</td><td>${fmt(L0.raw_rows)}행 · ${L0.months}개월</td><td>—</td></tr>
+      <tr><td>중복</td><td>${L0.duplicate_months.map((m) => m.slice(0, 4) + "." + m.slice(4)).join("·")} 두 번 수록, ${fmt(L0.duplicate_rows)}행${L0.duplicates_identical ? " (값 같음)" : ""}</td><td>한 벌만 남김</td></tr>
+      <tr><td>서울 밖 역</td><td>${L0.outside_seoul.length}곳</td><td>제외</td></tr>
+      <tr><td>한쪽만 기록</td><td>${L0.one_sided.length}곳 (${L0.one_sided.map((i) => byId[i] ? byId[i].name : i).join("·")})</td><td>그룹 없음, 점선 원</td></tr>
+      <tr><td>관측 달 수</td><td>역·연도 ${fmt(sy)}개 중 ${fmt(part)}개는 그 해 일부 달만 관측 (모두 개통한 해)</td><td>${minM}개월 미만 ${few}개는 그룹 없음</td></tr>
+    </tbody></table>`;
+    if (!WK) return `<h3>데이터 품질 점검</h3><p class="note">월별 자료(지도·군집)</p>${monthly}`;
+    const WL = WK.meta.log, ex = WK.meta.excluded_days;
+    const rows = WY.map((y) => {
+      const l = WL[y], Y = WK.years[y], d = Y.days;
+      return `<tr><td>${y}</td><td>${fmt(l.raw_rows)}</td><td>${l.missing_cells ? fmt(l.missing_cells) + "*" : 0}</td><td>${l.negative_cells || 0}</td><td>${l.duplicates || 0}</td><td>${(l.fixes || []).length ? l.fixes.map((f) => +f.month.slice(5) + "월").join("·") : "—"}</td><td>${fmt(Y.zero)}</td><td>${d[0]}·${d[1]}·${d[2]}</td><td>${Object.keys(Y.st).length}</td></tr>`;
+    }).join("");
+    const filled = WY.filter((y) => WL[y].missing_cells);
+    const C = window.CTX, cst = C ? Object.values(C.st) : [], ci = C ? C.meta.cols : [];
+    const ctxMiss = C ? cst.filter((r) => r[ci.indexOf("dong")] == null || r[ci.indexOf("jobs_den")] == null).length : null;
+    return `<h3>데이터 품질 점검</h3>
+      <p>파이프라인이 자료를 읽으며 남긴 기록입니다. 고친 것과 뺀 것을 모두 적었습니다.</p>
+      <p class="note"><b>월별 자료</b> (서울시 OA-12252, 지도·군집)</p>${monthly}
+      <p class="note" style="margin-top:14px"><b>일별 자료</b> (서울교통공사 15048032, 평일·주말 비교·가설 검정)</p>
+      <div style="overflow-x:auto"><table style="white-space:nowrap;font-size:11.5px"><thead><tr><th>연도</th><th>원자료 행</th><th>빈 칸</th><th>음수</th><th>중복</th><th>밀림 보정</th><th>0인 역·일</th><th>평일·주말·공휴일</th><th>역</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <ul><li>빈 칸은 0으로 읽었습니다.${filled.length ? ` * ${filled.join("·")}년의 빈 칸은 모두 맨 끝 ‘24시 이후’ 칸입니다. 이 칸은 23시 이후로 합쳐 쓰므로 다른 시간대에는 영향이 없습니다.` : ""} 음수가 있는 역·날짜는 그날 승하차를 모두 뺐습니다.</li>
+        <li>밀림 보정: 소계 칸이 끼어 뒤 시간대가 한 칸씩 밀린 달을 찾아 소계 칸을 빼고 당겼습니다.</li>
+        <li>0인 역·일: 하루 승하차 합이 0인 날은 그 역의 집계가 없는 날로 보고 뺐습니다. 모든 날이 0인 역·연도(같은 역을 다른 호선 쪽에 모아 집계)는 비교하지 않습니다.</li>
+        <li>원자료 오류로 본 ${ex.length}일(${ex[0]} ~ ${ex[ex.length - 1]})은 모든 역에서 뺐습니다. 일수는 이렇게 뺀 뒤의 날 수이며, 평일에서는 근로자의 날도 빠져 있습니다.</li>
+        ${HT ? `<li>가설 검정은 7일이 모두 학기 달이고 공휴일 등 빼는 날이 없는 주만 썼습니다: ${HT.meta.years.map((y) => `${y}년 ${HT.meta.log[y].weeks_used}주`).join(", ")}. 세 해 모두 있는 역 ${HT.meta.sample.stations}곳, 역·주 ${fmt(HT.meta.sample.station_weeks)}개.</li>` : ""}
+        ${ctxMiss != null ? `<li>지역 맥락: ${cst.length}개 역을 모두 행정동에 넣었고, 동·사업체 값이 빠진 역은 ${ctxMiss}곳입니다.</li>` : ""}</ul>`;
+  }
+
   function aboutHTML() {
     const L0 = M.meta.log, mt = M.meta.metrics;
     return `<h3>데이터</h3><p>${M.meta.source}. 기간 ${M.meta.period[0].slice(0, 4)}.${M.meta.period[0].slice(4)} ~ ${M.meta.period[1].slice(0, 4)}.${M.meta.period[1].slice(4)} (${L0.months}개월). 1~9호선(9호선 2·3단계 포함) 가운데 <b>서울 소재 ${M.meta.n_stations}개 역</b>(호선별). 바탕 지도: 통계청 센서스용 행정구역경계(2013), 한강·하천과 역 좌표: © OpenStreetMap contributors.</p>
@@ -1056,6 +1090,7 @@
       <h3>방법</h3><p>역·연도마다 관측한 달의 합을 그 달들의 날 수로 나눠 시간대별 하루 평균(24시간 × 승차·하차)을 만들고, 하루 합이 1이 되도록 나눠 <b>규모를 뺀 모양</b>만 남겼습니다. 2016–2026년의 모든 역·연도(6개월 이상 관측)를 함께 k-평균으로 학습해 그룹 중심을 고정한 뒤, 해마다 가장 가까운 중심에 배정합니다.</p>
       ${kselHTML(mt)}
       ${WK ? weekAbout() : ""}
+      ${qualityHTML()}
       <h3>한계</h3><p>지도·탐험·하루 재생은 월 합계 자료라 <b>평일과 주말이 섞인 하루 평균</b>입니다. 평일·주말 비교는 날짜별 자료(${WY[0]}–${WY[WY.length - 1]})로 따로 했습니다. 1~8호선은 시간대까지, 9호선은 하루 합계만 비교하며 2025년 이후는 나누지 못했습니다. 교통카드 기준이며 역 개찰구의 승하차 기록이라 환승객과 열차 안 혼잡도는 담기지 않습니다. 개인의 이동 목적이나 지역의 확정적 유형을 뜻하지 않으며, 연관성은 원인을 입증하지 않습니다. 2026년은 ${yLabel(2026) || "1–12월"} 자료입니다. 개통한 해의 첫 달은 개통일 전 날짜까지 나눠 실제보다 낮게 나올 수 있습니다.</p>`;
   }
 
