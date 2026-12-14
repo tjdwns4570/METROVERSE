@@ -37,6 +37,14 @@ p code,li code{background:var(--soft);border-radius:4px;padding:1px 5px;font-siz
 .todo{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:14px}
 figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}
 figcaption{font-size:13px;color:var(--muted)}
+/* 코드 블록 위 출처 줄, 표, 더 읽을거리 */
+.src{font-size:12.5px;color:var(--muted);margin:18px 0 -4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;color:var(--ink2)}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.more{font-size:14px;border-top:1px solid var(--line);margin-top:22px;padding-top:8px}
+.more li{font-size:14px}
 </style>
 </head>
 <body>
@@ -51,18 +59,210 @@ figcaption{font-size:13px;color:var(--muted)}
   <h1>같은 지하철, 서로 다른 하루</h1>
   <div class="who">작성자 ○○○ · 팀원 ○○○ · 데이터사이언스 웹 튜토리얼</div>
 
-  <p class="todo">도입: 왜 이 질문인가 (Motivation) — "어떤 역들이 비슷한 하루를 보내고, 왜 그런가?"</p>
+  <p>서울 지하철에는 하루 평균 900만 번이 넘는 승하차가 찍힙니다. 개찰구를 지날 때마다 교통카드가 남기는 이 기록을 시간대별로 모으면, 역마다 고유한 <b>하루의 모양</b>이 드러납니다. 아침에 사람이 쏟아져 내리고 저녁에 다시 타고 떠나는 역이 있는가 하면, 아침에 타고 나갔다가 밤늦게 돌아오는 역도 있고, 하루 종일 고르게 오가는 역도 있습니다.</p>
+  <p>이 튜토리얼이 묻는 질문은 하나입니다. <b>"어떤 역들이 비슷한 하루를 보내고, 왜 그런가?"</b> 역을 미리 '회사가', '주거지' 같은 이름으로 나눠 두고 맞는지 확인하는 대신, 데이터가 스스로 비슷한 역끼리 묶게 한 뒤 그 묶음이 무엇을 공유하는지 나중에 확인합니다. 정답을 먼저 정하면 데이터는 그 정답을 확인하는 데에만 쓰입니다. 순서를 바꾸면 예상하지 못한 묶음과 예외가 보이고, 그것이 새로운 질문이 됩니다.</p>
+  <p>이 질문을 따라가다 보면 데이터 사이언스의 전체 과정을 한 번씩 거치게 됩니다. 공개 API로 자료를 받고(01), 해마다 형식이 다른 원자료를 같은 표로 맞추고(02), 그림으로 자료의 성격을 파악하고(03), 비지도 학습인 군집분석으로 역을 묶고(04), 평일과 주말의 차이를 가설 검정으로 확인하고(05), 마지막으로 지역 자료와 함께 해석합니다(06). 단계마다 <b>개념 설명 → 실제로 쓴 Python 코드 → 결과 → 지도에서 직접 해보기</b> 순서로 진행합니다. 코드는 모두 저장소의 <code>analysis/</code> 폴더에 있는 파이프라인과 노트북에서 그대로 가져왔습니다.</p>
 
   <section id="s1"><h2><small>STEP 01</small>문제와 데이터 수집</h2>
-    <p class="todo">작성 예정</p>
+    <h3>질문을 데이터로 바꾸기</h3>
+    <p>"하루의 모양"은 막연한 말이라서, 먼저 숫자로 정의해야 합니다. 이 튜토리얼에서 한 역의 하루는 <b>시간대 24칸 × 승차·하차 2가지 = 48개의 숫자</b>입니다. 예를 들어 "08–09시 하차"는 그 역에서 08시와 09시 사이에 개찰구를 나간 사람 수입니다. 이 48칸을 역마다 만들 수 있다면, 역끼리 비교하고 묶는 일은 48차원 벡터를 비교하는 일이 됩니다.</p>
+    <p>그러려면 역 × 시간대 단위로 승하차 인원을 기록한 자료가 필요합니다. 공개 자료를 찾아보면 조건이 조금씩 다른 세 가지가 있고, 단계마다 목적에 맞는 것을 씁니다.</p>
+    <table>
+      <tr><th>자료</th><th>단위·범위</th><th>쓰는 단계</th></tr>
+      <tr><td>서울 열린데이터광장 <a href="https://data.seoul.go.kr/dataList/OA-12252/S/1/datasetView.do">OA-12252</a> 지하철 호선별 역별 시간대별 승하차 인원 (교통카드)</td><td>역 × <b>월 합계</b> × 1시간, 1~9호선, 2016.01–2026.10 (130개월)</td><td>02·03·04 (지도, 군집)</td></tr>
+      <tr><td>공공데이터포털 <a href="https://www.data.go.kr/data/15048032/fileData.do">15048032</a> 서울교통공사 역별 일별 시간대별 승하차인원</td><td>역 × <b>날짜</b> × 시간대, 1~8호선, 2016–2024</td><td>02·05 (평일·주말, 가설 검정)</td></tr>
+      <tr><td>서울시 사업체·종사자 밀도(동별), 행정동 경계, OpenStreetMap 대학 위치</td><td>행정동·지점, 2024</td><td>06 (지역 맥락)</td></tr>
+    </table>
+    <p>1~9호선 전체를 10년 넘게 함께 담은 공개 자료는 OA-12252뿐이라 지도와 군집은 이 자료로 만듭니다. 대신 이 자료는 <b>한 달 합계</b>라서 평일과 주말이 섞여 있다는 한계가 있습니다. 그래서 평일·주말 비교는 날짜별 기록이 있는 서울교통공사 자료로 따로 합니다. 이처럼 <b>어떤 자료로 무엇을 말할 수 있고 무엇은 말할 수 없는지</b>를 수집 단계에서 정해 두는 것이 이후 모든 해석의 기준이 됩니다.</p>
+
+    <h3>API로 받기</h3>
+    <p>OA-12252는 Open API로 제공됩니다. 주소에 인증키, 응답 형식(json), 서비스 이름(<code>CardSubwayTime</code>), 가져올 행 범위(1~1000), 조회할 달(<code>YYYYMM</code>)을 차례로 넣으면 그 달의 역별 시간대별 승하차 인원이 돌아옵니다. 한 달은 약 620행이라 한 번 요청으로 다 받을 수 있습니다. 인증키는 열린데이터광장에서 무료로 신청할 수 있으며, 코드에 직접 적지 않고 환경변수나 별도 파일에서 읽습니다. 키가 저장소에 올라가면 누구나 내 이름으로 API를 쓸 수 있기 때문입니다.</p>
+    <p class="src">수집 함수 (OA-12252 → data/raw/seoul_hourly_monthly/YYYYMM.json)</p>
+<pre><code>import json, os, time
+from pathlib import Path
+import requests
+
+RAW = Path("data/raw")
+
+def api_key() -&gt; str:
+    """키는 코드에 적지 않는다: 환경변수 SEOUL_API_KEY 또는 키 파일에서 읽는다."""
+    return os.environ.get("SEOUL_API_KEY") or Path("../.seoul_api_key").read_text().strip()
+
+def fetch_month(ym: str) -&gt; Path:
+    """OA-12252(CardSubwayTime) 한 달 치를 받아 YYYYMM.json 으로 저장."""
+    out = RAW / "seoul_hourly_monthly" / f"{ym}.json"
+    if out.exists():                      # 이미 받은 달은 다시 받지 않는다
+        return out
+    url = f"http://openapi.seoul.go.kr:8088/{api_key()}/json/CardSubwayTime/1/1000/{ym}/"
+    body = requests.get(url, timeout=60).json()["CardSubwayTime"]
+    assert body["RESULT"]["CODE"] == "INFO-000", body["RESULT"]
+    rows = body["row"]
+    assert len(rows) == body["list_total_count"] &lt;= 1000   # 한 달 ≈ 620행 → 한 번에 다 받음
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"ym": ym, "total": len(rows), "row": rows}, ensure_ascii=False))
+    time.sleep(0.3)                      # 서버에 부담을 주지 않게 쉬어 간다
+    return out
+
+months = [f"{y}{m:02d}" for y in range(2016, 2027) for m in range(1, 13)][:130]   # 2016.01–2026.10
+for ym in months:
+    fetch_month(ym)</code></pre>
+    <p>코드에서 눈여겨볼 점은 세 가지입니다. 첫째, <b>이미 받은 달은 건너뜁니다.</b> 130번 요청하다 중간에 끊겨도 다시 실행하면 남은 달만 받습니다. 둘째, <code>assert</code>로 응답 코드와 행 수를 확인합니다. API가 오류 메시지를 정상 응답처럼 돌려주는 경우가 있어, 확인하지 않으면 빈 자료가 조용히 저장됩니다. 셋째, 요청 사이에 잠깐 쉽니다. 공공 API는 여러 사람이 함께 쓰는 자원입니다.</p>
+    <p>이 함수로 2024년 10월을 다시 받아 저장소의 원자료와 비교했더니 621행이 모두 같았습니다. 받은 한 행은 아래처럼 생겼습니다. 열 이름의 <code>HR_8_GET_OFF_NOPE</code>는 "8시대 하차 인원"이고, 이런 열이 04시부터 다음 날 03시까지 24시간 × 승하차 2가지로 48개 있습니다.</p>
+<pre><code>{"USE_MM": "202410", "SBWY_ROUT_LN_NM": "1호선", "STTN": "서울역",
+ "HR_4_GET_ON_NOPE": 573.0, "HR_4_GET_OFF_NOPE": 9.0,
+ "HR_5_GET_ON_NOPE": 8623.0, "HR_5_GET_OFF_NOPE": 9367.0, ...}</code></pre>
+    <p>130개월을 모두 받으면 79,444행이 됩니다. 서울교통공사 일별 자료는 공공데이터포털에서 연도별 CSV 파일로 내려받으며(2024년 한 해만 199,424행), 이 파일은 API가 아니라 내려받기 링크로 제공됩니다.</p>
+    <div class="try">직접 해보기 — <a href="index.html?v=explore">데이터 탐험</a>에서 역 이름을 검색하면, 이렇게 받은 자료로 만든 그 역의 시간대별 승하차 곡선을 볼 수 있습니다.</div>
+    <ul class="more"><li><a href="https://data.seoul.go.kr/dataList/OA-12252/S/1/datasetView.do">서울 열린데이터광장 OA-12252 (자료 설명, 인증키 신청)</a></li><li><a href="https://requests.readthedocs.io/en/latest/user/quickstart/">requests 빠른 시작 — GET 요청과 JSON 응답</a></li><li><a href="https://www.data.go.kr/data/15048032/fileData.do">공공데이터포털 15048032 서울교통공사 일별 시간대별 승하차인원</a></li></ul>
   </section>
 
   <section id="s2"><h2><small>STEP 02</small>정제와 관리</h2>
-    <p class="todo">작성 예정 (analysis/data_preparation.ipynb 0~7절)</p>
+    <p>공개 자료는 받은 그대로 분석할 수 있는 경우가 드뭅니다. 정제의 목표는 <b>"같은 것은 같게, 다른 것은 다르게"</b> 만드는 것입니다. 같은 역이 이름이 바뀌어 두 역으로 세어지면 안 되고, 같은 달이 두 번 들어가 두 배로 세어져도 안 됩니다. 반대로 실제로 이용이 달랐던 날을 오류로 보고 지워서도 안 됩니다. 이 단계의 코드는 <code>analysis/pipeline_map.py</code>(월 자료)와 <a href="https://github.com/tjdwns4570/METROVERSE/blob/main/analysis/data_preparation.ipynb">analysis/data_preparation.ipynb</a>(일별 자료)에 있습니다.</p>
+
+    <h3>월 자료: 중복, 이름 변경, 노선 합치기</h3>
+    <p>OA-12252에서 발견한 문제는 세 가지입니다. 2026년 3월과 7월 자료가 두 번씩 들어 있었고(628행), 그 사이 이름이 바뀐 역이 세 곳 있었으며(신천 → 잠실새내, 뚝섬유원지 → 자양, 당고개 → 불암산), 9호선은 시기에 따라 "9호선", "9호선2단계", "9호선2~3단계"로 나뉘어 기록되어 있었습니다. 중복 행은 지우기 전에 <b>값까지 같은지</b> 먼저 확인합니다. 값이 다르다면 어느 쪽이 맞는지 따로 판단해야 하기 때문입니다.</p>
+    <p class="src">analysis/pipeline_map.py · load() 일부</p>
+<pre><code>LINES = {f"{i}호선": f"{i}호선" for i in range(1, 10)} | {"9호선2~3단계": "9호선", "9호선2단계": "9호선"}
+RENAME = {"신천": "잠실새내", "뚝섬유원지": "자양", "당고개": "불암산"}  # 옛 이름 → 지금 이름
+
+def norm(name: str) -&gt; str:
+    n = name.split("(")[0].strip()          # '군자(능동)' → '군자' (괄호 속 부역명 제거)
+    return RENAME.get(n, n)
+
+df = df[df["SBWY_ROUT_LN_NM"].isin(LINES)].copy()
+key = ["USE_MM", "SBWY_ROUT_LN_NM", "STTN"]
+dup = df.duplicated(key, keep=False)
+log["duplicate_rows"] = int(df.duplicated(key).sum())
+log["duplicates_identical"] = bool(df[dup].groupby(key)[on + off].nunique().max().max() &lt;= 1)
+df = df.drop_duplicates(key)
+df["line"] = df["SBWY_ROUT_LN_NM"].map(LINES)     # 9호선 2·3단계 → 9호선
+df["name"] = df["STTN"].map(norm)</code></pre>
+    <p>그다음 서울 밖에 있는 역을 뺍니다. 역 좌표(OpenStreetMap)가 서울 자치구 경계 다각형 안에 있는지 <code>matplotlib.path.Path.contains_point</code>로 판정합니다. 지축·미사·하남검단산처럼 1~9호선이지만 서울 밖에 있는 역 24곳이 이렇게 빠졌고, 남은 서울 소재 역은 299곳입니다. 승차나 하차 한쪽이 하루 합의 5%도 안 되는 역(3호선 충무로, 6호선 연신내·신내)은 환승역을 다른 호선 쪽에 몰아서 집계한 것으로 보여 그룹을 매기지 않습니다.</p>
+
+    <h3>일별 자료: 해마다 바뀌는 형식</h3>
+    <p>서울교통공사 일별 자료는 더 까다롭습니다. 해마다 파일 형식이 다르기 때문입니다. 본격적으로 읽기 전에 <b>열 이름만</b> 읽어(<code>nrows=0</code>) 해마다 비교해 보면 문제가 한눈에 보입니다.</p>
+    <p class="src">analysis/data_preparation.ipynb · 0절</p>
+<pre><code>rows = []
+for y in YEARS:
+    cols = list(pd.read_csv(RAW / f"seoulmetro_daily_hourly_{y}.csv", encoding="cp949", nrows=0).columns)
+    hour_like = [c for c in cols if re.search(r"\d", c) and "번" not in c]
+    rows.append({"year": y, "n_cols": len(cols), "has_line_col": "호선" in cols,
+                 "date_col": next(c for c in cols if c in ("날짜", "수송일자")),
+                 "first_hour_col": hour_like[0], "last_col": cols[-1]})
+schema = pd.DataFrame(rows).set_index("year")</code></pre>
+    <table>
+      <tr><th>연도</th><th class="n">열 수</th><th>호선 열</th><th>날짜 열</th><th>첫 시간 열</th><th>마지막 열</th></tr>
+      <tr><td>2016</td><td class="n">25</td><td>없음</td><td>날짜</td><td>05~06</td><td>24~</td></tr>
+      <tr><td>2017</td><td class="n">24</td><td>없음</td><td>날짜</td><td>05~06</td><td>00 ~ 01</td></tr>
+      <tr><td>2018</td><td class="n">25</td><td>있음</td><td>날짜</td><td>05 ~ 06</td><td>00 ~ 01</td></tr>
+      <tr><td>2019</td><td class="n">25</td><td>있음</td><td>날짜</td><td>06시 이전</td><td>24시 이후</td></tr>
+      <tr><td>2020</td><td class="n">24</td><td>있음</td><td>날짜</td><td>6시이전</td><td>23시이후</td></tr>
+      <tr><td>2021</td><td class="n">26</td><td>있음</td><td>날짜</td><td>06시 이전</td><td>합 계</td></tr>
+      <tr><td>2022–2024</td><td class="n">26</td><td>있음</td><td>수송일자</td><td>06시이전</td><td>24시이후</td></tr>
+    </table>
+    <p>날짜 열 이름이 <code>날짜</code>였다가 <code>수송일자</code>로 바뀌고, 2016·2017년에는 호선 열이 없으며, 시간 구간의 시작과 끝이 해마다 다릅니다. 이렇게 형식이 바뀌는 자료(schema drift)는 해마다 따로 코드를 짜기보다, <b>모든 해가 공통으로 가진 가장 거친 구간</b>에 맞추는 편이 안전합니다. 여기서는 2020·2021년이 23시 이후를 한 칸으로 주기 때문에, 모든 해를 19칸(06시 이전, 06–07시 … 22–23시, 23시 이후)으로 맞췄습니다. 호선 열이 없는 해는 역번호에서 호선을 계산합니다(1xx~4xx는 1~4호선, 25xx~28xx는 5~8호선).</p>
+
+    <h3>숨어 있는 오류: 소계 칸</h3>
+    <p>열 이름이 맞아도 값이 밀려 있을 수 있습니다. 2024년 4월 파일은 13–14시 자리에 <b>앞 칸들의 합계(소계)</b>가 들어 있어 그 뒤 시간대가 모두 한 칸씩 밀려 있었습니다. 이런 오류는 열 이름으로는 보이지 않으므로 값의 성질로 찾습니다. "어떤 칸의 값이 바로 앞까지의 누적 합과 같은 행"이 한 달 안에서 절반을 넘으면 소계 칸으로 보고, 그 칸을 빼고 뒤 칸들을 당깁니다.</p>
+    <p class="src">analysis/data_preparation.ipynb · 4절 fix_subtotal()</p>
+<pre><code>def fix_subtotal(df, hour_cols):
+    V = df[hour_cols].to_numpy(float)
+    before = np.cumsum(V, axis=1)                    # 앞 칸들의 누적 합
+    month = df["date"].dt.to_period("M")
+    fixes = []
+    for k in range(2, len(hour_cols)):
+        is_sub = pd.Series((V[:, k] == before[:, k - 1]) &amp; (V[:, k] &gt; 0), index=df.index)
+        share = is_sub.groupby(month).mean()         # 달마다 '소계처럼 보이는 행'의 비율
+        for per in share[share &gt; 0.5].index:
+            m = month == per
+            df.loc[m, hour_cols[k:-1]] = df.loc[m, hour_cols[k + 1:]].to_numpy()   # 한 칸씩 당김
+            df.loc[m, hour_cols[-1]] = 0
+            fixes.append(f"{per} {hour_cols[k]} ({share[per]:.0%} 행)")
+    return df, fixes</code></pre>
+    <p>9년치 파일 가운데 이 규칙에 걸린 것은 2024년 4월 13–14시 칸 하나였고, 그 달 행의 99.99%(16,322행)가 해당했습니다. 우연히 누적 합과 같아지는 행은 극히 드물기 때문에 "절반 이상"이라는 기준은 실제 소계 칸만 골라냅니다.</p>
+
+    <h3>wide에서 long으로</h3>
+    <p>원자료는 한 행에 시간대 19칸이 옆으로 늘어선 <b>wide</b> 형식입니다. 사람이 읽기에는 편하지만, "시간대별 평균"처럼 시간대를 기준으로 묶는 계산에는 불편합니다. 그래서 한 행이 (날짜, 역, 승하차, 시간대, 인원) 하나의 관측이 되도록 <b>long</b> 형식(tidy data)으로 바꿉니다.</p>
+    <p class="src">analysis/data_preparation.ipynb · 5절 to_long()</p>
+<pre><code>def to_long(df, hour_cols):
+    long = df.melt(id_vars=["date", "code", "dir"], value_vars=hour_cols,
+                   var_name="hour_col", value_name="riders")
+    long["bin"] = long["hour_col"].map(hour_bin)     # 해마다 다른 열 이름 → 공통 19칸 번호
+    return long.groupby(["date", "code", "dir", "bin"], as_index=False)["riders"].sum()</code></pre>
+    <p>2024년 자료는 199,424행(wide)에서 3,789,056행(long)이 됩니다. 행이 19배 늘지만, 이제 어느 해 자료든 같은 다섯 열을 가지므로 9년치를 한 방식으로 다룰 수 있습니다.</p>
+
+    <h3>이상한 날 찾기</h3>
+    <p>마지막으로 날짜 단위의 이상값을 봅니다. 서울 전체의 07–09시 하차 비중은 평일 중앙값이 0.098, 주말 중앙값이 0.029로 크게 다릅니다. 그 중간(0.063)을 경계로 두고 "평일인데 주말처럼 보이는 날"을 찾았더니 2017·2018·2019·2020·2023·2024년의 <b>5월 1일</b>이 나왔습니다. 모두 근로자의 날이 평일이었던 해입니다. 공휴일은 아니지만 많은 회사가 쉬는 날이라, 평일 평균을 흐리지 않도록 평일에서 빼고 따로 셉니다.</p>
+    <p>한 시간대만 이상한 날도 찾습니다. 날마다 17–18시 비중을 구하고, 앞뒤 15일의 중앙값과의 차이를 <b>MAD(중앙값 절대 편차)</b>로 나눈 robust z 점수를 계산합니다. 평균과 표준편차 대신 중앙값과 MAD를 쓰는 이유는 이상값 자체가 기준을 끌어당기지 않게 하기 위해서입니다.</p>
+    <p class="src">analysis/data_preparation.ipynb · 6-2절</p>
+<pre><code>share17 = (sys_bin[("on", 12)] + sys_bin[("off", 12)]) / sys_total       # 12번 칸 = 17–18시
+z_parts = []
+for k in ("weekday", "weekend"):                                       # 평일·주말은 모양이 달라 따로
+    s = share17[kind == k]
+    resid = s - s.rolling(15, center=True, min_periods=5).median()
+    mad = (resid - resid.median()).abs().median()
+    z_parts.append((resid - resid.median()) / (1.4826 * mad))
+robust_z = pd.concat(z_parts).sort_index()
+flag = robust_z[robust_z.abs() &gt; 3.5]</code></pre>
+    <p>9년 동안 z가 가장 낮은 6일이 모두 <b>2020년 9월 24~29일</b>이었습니다(z = −3.4 ~ −12.2). 한 시간대만 일주일 내내 20% 낮고 일부 역에는 음수 값까지 있어, 실제 이용 변화보다 집계 오류로 보고 2020-09-24~30을 모든 역에서 뺐습니다. 반대로 z가 크게 높은 날(130일)은 95%가 다음 날이 주말이나 공휴일인 날이었습니다. 이런 날은 사람들이 실제로 다르게 움직인 날이므로 지우지 않습니다. 이상값을 찾는 것과 지우는 것은 다른 결정이며, 지울 때는 이유를 기록해 두어야 합니다.</p>
+
+    <h3>정제가 맞았는지 확인하기</h3>
+    <p>정제 결과는 다른 자료와 맞춰 보아야 믿을 수 있습니다. 같은 역·같은 달의 합계를 일별 자료와 월 자료(OA-12252)에서 각각 구해 비교하면, 비율이 1.0016~1.0084로 1% 안에서 일치합니다. 또 노트북으로 처음부터 다시 만든 결과를 사이트가 쓰는 자료와 비교했더니, 평일·주말 시간대 평균 4,620/4,620, 월별 시간대 평균 3,257/3,257이 모두 같았습니다.</p>
+    <table>
+      <tr><th>정제 항목</th><th>결과</th></tr>
+      <tr><td>월 자료 원본</td><td>130개월, 79,444행</td></tr>
+      <tr><td>중복 달 제거</td><td>2026-03, 2026-07 · 628행 (값이 같음 확인)</td></tr>
+      <tr><td>역 이름 통일</td><td>신천 → 잠실새내, 뚝섬유원지 → 자양, 당고개 → 불암산</td></tr>
+      <tr><td>서울 밖 역 제외</td><td>24곳 → 서울 소재 299곳</td></tr>
+      <tr><td>한쪽 기록만 있는 역</td><td>3호선 충무로, 6호선 연신내·신내 (그룹 없음)</td></tr>
+      <tr><td>일별 자료 시간 구간</td><td>해마다 다른 구간 → 공통 19칸</td></tr>
+      <tr><td>소계 칸 밀림</td><td>2024-04 13–14시 칸 (16,322행) 보정</td></tr>
+      <tr><td>평일에서 뺀 날</td><td>평일인 근로자의 날 (2017–2020, 2023, 2024)</td></tr>
+      <tr><td>모든 역에서 뺀 날</td><td>2020-09-24 ~ 09-30 (17–18시 집계 오류)</td></tr>
+      <tr><td>월 자료와 대조</td><td>같은 역·달 합계 비율 1.0016 ~ 1.0084</td></tr>
+    </table>
+    <div class="try">직접 해보기 — 지도 화면 오른쪽 위 <b>출처·방법·한계</b> 버튼을 누르면 정제 기록 전체를 볼 수 있습니다. <a href="index.html?v=compare">패턴 비교</a>에서 5월 1일이 들어간 달을 떠올리며 평일과 주말 곡선을 비교해 보세요.</div>
+    <ul class="more"><li><a href="https://www.jstatsoft.org/article/view/v059i10">Hadley Wickham, "Tidy Data" (Journal of Statistical Software, 2014)</a></li><li><a href="https://pandas.pydata.org/docs/reference/api/pandas.melt.html">pandas.melt 문서</a> · <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html">drop_duplicates 문서</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST/SEMATECH e-Handbook — 이상값 찾기와 MAD 기반 수정 z 점수</a></li><li><a href="https://matplotlib.org/stable/api/path_api.html#matplotlib.path.Path.contains_point">matplotlib.path.Path.contains_point (점이 다각형 안에 있는지)</a></li></ul>
   </section>
 
   <section id="s3"><h2><small>STEP 03</small>탐색적 분석(EDA): 인원과 비중</h2>
-    <p class="todo">작성 예정</p>
+    <p>정제한 자료로 바로 군집분석을 하고 싶겠지만, 그 전에 자료가 어떻게 생겼는지 그림으로 봐야 합니다. 탐색적 분석(EDA)은 모델이 무엇을 보게 될지 미리 확인하는 단계입니다. 여기서 확인할 것은 하나입니다. <b>역을 비교할 때 '몇 명'을 볼 것인가, '언제 많은가'를 볼 것인가?</b></p>
+
+    <h3>역 사이의 규모 차이</h3>
+    <p>먼저 역마다 하루에 몇 명이 오가는지 봅니다. 2024년 서울 소재 역 295곳의 하루 승하차 인원은 가장 적은 9호선 구반포가 약 2,400명, 가장 많은 2호선 잠실이 약 155,900명으로 60배 넘게 차이 납니다. 가운데 80%만 봐도 9,027명에서 58,219명까지 6배 넘게 벌어집니다. 분포가 오른쪽으로 길게 늘어져 있어 로그 눈금으로 그렸습니다.</p>
+    <figure><img src="assets/tutorial/fig_3_1_station_totals.png" alt="2024년 역별 하루 승하차 인원 히스토그램, 로그 눈금"><figcaption>그림 3-1. 2024년 역별 하루 승하차 인원 (12개월 합계 ÷ 날 수). 점선은 하위 10%, 50%, 90% 지점.</figcaption></figure>
+    <p>이 상태로 48칸을 비교하면 거리 계산이 규모에 끌려갑니다. 큰 역끼리는 모양이 달라도 가깝게, 작은 역과 큰 역은 모양이 같아도 멀게 나옵니다. 우리가 묻는 것은 "얼마나 붐비는가"가 아니라 "하루를 어떻게 보내는가"이므로, 규모를 빼고 모양만 남겨야 합니다.</p>
+
+    <h3>규모를 빼고 모양만 남기기</h3>
+    <p>방법은 간단합니다. 역·연도마다 48칸 값을 그 역의 하루 합으로 나눕니다. 그러면 48칸의 합이 1이 되고, 각 칸은 "그 역의 하루 이용 가운데 이 시간대·방향이 차지하는 비중"이 됩니다. 월 자료는 달마다 날 수가 다르므로, 먼저 관측한 달의 합계를 그 달들의 날 수로 나눠 하루 평균을 만든 뒤 비중을 구합니다.</p>
+    <p class="src">analysis/pipeline_map.py · main() 일부</p>
+<pre><code># 역·연도 집계: 관측한 달의 합 ÷ 그 달들의 날 수 = 하루 평균
+agg = {}
+for (i, y), g in df.groupby(["id", "year"]):
+    tot = V[g.index].sum(axis=0)                  # 48칸(승차 24 + 하차 24)의 월 합계를 더함
+    days = int(g["days"].sum())
+    agg[(i, y)] = {"v": tot / days, "months": int(len(g)), "first": g.ym.min(), "last": g.ym.max()}
+
+# 군집에 쓰는 역·연도: 서울 소재, 6개월 이상 관측, 한쪽 기록만 있는 역 제외
+keys = [k for k in agg if k[0] in seoul_ids and agg[k]["months"] &gt;= MIN_MONTHS and not agg[k]["partial"]]
+X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1 → 규모를 뺀 '모양'</code></pre>
+    <p>아래 그림은 이 변환이 무엇을 바꾸는지 보여 줍니다. 왼쪽의 쌍문(4호선)과 여의도(5호선)는 하루 이용 인원이 약 5만 5천 명으로 거의 같습니다. 그런데 여의도는 08–09시에 하루 하차의 큰 몫이 몰리고, 쌍문은 저녁 18–19시에 하차가 가장 많습니다. 출근하는 사람이 내리는 역과 퇴근하는 사람이 돌아오는 역입니다. 오른쪽의 수유(4호선)와 공항시장(9호선)은 규모가 10배 넘게 차이 나서 위쪽 인원 그림에서는 전혀 닮아 보이지 않지만, 아래쪽 비중 그림에서는 두 곡선이 거의 겹칩니다.</p>
+    <figure><img src="assets/tutorial/fig_3_2_scale_vs_shape.png" alt="쌍문과 여의도, 수유와 공항시장의 시간대별 하차 인원과 비중 비교"><figcaption>그림 3-2. 위는 하차 인원, 아래는 하루 승하차 합으로 나눈 비중. 인원이 비슷한 두 역(왼쪽)은 모양이 다르고, 인원이 10배 차이 나는 두 역(오른쪽)은 모양이 같다.</figcaption></figure>
+    <p>두 모양이 얼마나 다른지는 하나의 숫자로 잴 수 있습니다. 비중 벡터 두 개의 칸별 차이의 절댓값을 모두 더해 2로 나누면, "한 역의 하루 이용 중 몇 %를 다른 시간대로 옮겨야 다른 역과 같은 모양이 되는가"가 됩니다(total variation distance). 수유와 공항시장은 0.042, 즉 4.2%만 옮기면 같아지고, 쌍문과 여의도는 0.52로 절반 넘게 옮겨야 합니다. 같은 규모의 역끼리 비교한 쌍 가운데 이보다 큰 차이도 여럿 있습니다(시청·신대방 0.53, 회현·까치산 0.54).</p>
+    <p class="src">두 역의 모양 차이 (0 = 같음, 1 = 전혀 겹치지 않음)</p>
+<pre><code>def shape_distance(a, b):
+    """비중 벡터 두 개의 total variation distance = 옮겨야 하는 이용 비중."""
+    return 0.5 * np.abs(a / a.sum() - b / b.sum()).sum()</code></pre>
+
+    <h3>같은 비중, 다른 이야기: 2020년</h3>
+    <p>인원과 비중이 서로 다른 이야기를 한다는 것은 서울 전체에서도 보입니다. 아래 그림의 막대는 해마다 하루 하차 인원, 선은 그중 07–09시에 내린 사람의 비중입니다. 2020년 하루 이용은 2019년보다 약 28% 줄었습니다. 그런데 같은 해 아침 하차 비중은 15.6%에서 17.9%로 올랐습니다.</p>
+    <figure><img src="assets/tutorial/fig_3_3_system_by_year.png" alt="연도별 서울 지하철 하루 하차 인원과 07-09시 하차 비중"><figcaption>그림 3-3. 연도별 하루 하차 인원(막대)과 07–09시 하차 비중(선). 2026년은 1–10월만 있음. 오른쪽 축은 0이 아니라 15%대에서 시작하므로 선의 기울기가 실제보다 커 보인다.</figcaption></figure>
+    <p>인원만 보면 "모두가 지하철을 덜 탔다"로 읽히지만, 비중을 함께 보면 <b>줄어든 것은 주로 출근 외의 이동</b>이었다는 해석이 가능합니다. 출근은 상당 부분 이어졌고, 약속이나 여가처럼 미룰 수 있는 이동이 더 많이 줄면서 하루 중 아침이 차지하는 몫이 커진 것입니다. 이후 인원이 회복되면서 비중도 2019년 수준으로 천천히 돌아가고 있습니다. 다만 이것은 월 합계 자료에서 본 관찰이며, 재택근무나 학교 수업 방식 같은 다른 변화도 함께 있었으므로 원인을 하나로 단정할 수는 없습니다.</p>
+    <p>EDA에서 얻은 결론은 군집분석의 입력을 정합니다. <b>역을 묶을 때는 인원이 아니라 비중을 쓴다.</b> 규모는 지도에서 점 크기로 따로 보여 주고, 묶음은 하루의 모양만으로 만듭니다. 또 2020·2021년처럼 전체 모양이 크게 흔들린 해가 있으므로, 다음 단계에서는 해마다 따로 묶지 않고 모든 해를 함께 학습해 같은 기준으로 비교합니다.</p>
+    <p class="src">그림 다시 만들기 — 원자료 없이 저장소의 사이트 자료만으로 실행됩니다</p>
+<pre><code>python site/assets/tutorial/make_figures.py   # → site/assets/tutorial/fig_3_*.png</code></pre>
+    <div class="try">직접 해보기 — <a href="index.html?v=explore&amp;y=2024&amp;st=4-%EC%8C%8D%EB%AC%B8">데이터 탐험에서 2024년 쌍문역 열기</a>. 이어서 검색창에 여의도를 넣어 두 역의 곡선을 비교해 보세요. 아래 연도 막대를 2019와 2020으로 바꿔 보면 같은 역의 모양이 어떻게 달라졌는지도 볼 수 있습니다.</div>
+    <ul class="more"><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm">NIST/SEMATECH e-Handbook — 탐색적 자료 분석(EDA)이란</a></li><li><a href="https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures">Total variation distance (위키백과)</a></li><li><a href="https://matplotlib.org/stable/gallery/subplots_axes_and_figures/two_scales.html">matplotlib — 축 두 개로 그리기(twinx)</a></li></ul>
   </section>
 
   <section id="s4"><h2><small>STEP 04</small>군집분석: 비슷한 하루를 보내는 역</h2>
