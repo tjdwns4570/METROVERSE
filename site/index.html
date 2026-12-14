@@ -53,7 +53,7 @@ button,input,select{font:inherit;color:inherit}
 .find{border-top:1px solid #edf0f2;padding:10px 0;font-size:13px;line-height:1.5}
 .find b{color:var(--ac);font-size:16px;margin-right:6px}
 .find button{border:0;background:none;color:var(--ac);font-weight:700;cursor:pointer;padding:0;font-size:12.5px}
-.who{font-size:12px;color:var(--muted);margin-top:10px}
+.who{font-size:12.5px;color:var(--muted);margin:-4px 0 10px;font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
 .seg button{border:0;background:none;padding:3px 10px;border-radius:999px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
 .seg button.on{background:var(--ink);color:#fff}
@@ -239,11 +239,11 @@ body.playing .legend{display:none}
   <section class="view" data-view="main">
     <div class="ey">지하철 데이터로 읽는 서울의 생활 패턴</div>
     <h1>같은 지하철,<br><span>서로 다른 하루</span></h1>
-    <p>서울의 역들은 어떤 하루의 리듬을 공유할까? 지도 위 점 하나가 역 하나입니다. 색은 시간대별 승하차 모양이 비슷한 역끼리 같고, 아래에서 연도를 바꾸면 그해의 모습으로 다시 그립니다.</p>
+    <div class="who">박성준 · 이민재 · 데이터사이언스 웹 튜토리얼</div>
+    <p>이 사이트가 묻는 질문은 하나입니다. <b>어떤 역들이 비슷한 하루를 보내고, 왜 그런가?</b> 지도 위 점 하나가 역 하나입니다. 색은 시간대별 승하차 모양이 비슷한 역끼리 같고, 아래에서 연도를 바꾸면 그해의 모습으로 다시 그립니다.</p>
     <button class="btn p" data-go="explore">역 탐험하기 →</button><button class="btn" data-go="tutorial">분석 과정 배우기</button><button class="btn" data-play>▶ 하루 재생</button>
     <div class="kpi" id="kpi"></div>
     <div id="finds"></div>
-    <div class="who">작성자 ○○○ · 팀원 ○○○ · 데이터사이언스 웹 튜토리얼</div>
   </section>
 
   <!-- 데이터 탐험 / 패턴 비교 -->
