@@ -1,0 +1,8 @@
+# 줄바꿈을 저장소에서는 LF 하나로 통일한다.
+# 두 사람의 git 설정(core.autocrlf)이 달라도 파일 전체가 바뀐 것처럼 보여 충돌 나는 일을 막는다.
+* text=auto eol=lf
+
+*.zip binary
+*.parquet binary
+*.png binary
+*.jpg binary
