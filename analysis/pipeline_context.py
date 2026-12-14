@@ -20,6 +20,9 @@
   3) 2024년 패턴 그룹마다 사분위(25·50·75%)와 그룹 중심에 가장 가까운 대표 역
 
 한계: 역이 '들어 있는' 동 하나만 본다(역 이용권은 동 경계를 넘는다). 2024년 한 해 값이다.
+      상업시설(상가·점포) 자료는 이번 범위에서 뺐다. 상가 자료는 대부분 API 키가 필요해 누구나 같은 값으로
+      다시 만들기 어렵고, 마감 안에 출처·기준 시점을 검증하기 어렵다. 대신 사업체·종사자 밀도(일자리)로
+      '일하는 사람이 많은 동네'만 보여 주며, 상권·소비 활동은 설명하지 못한다고 한계에 적는다.
 실행: python analysis/pipeline_context.py   (metroverse 폴더에서, pipeline_map.py 다음)
 결과: site/data/map/context.json, context.js (window.CTX)
 """
@@ -152,7 +155,7 @@ def main():
                              "university": "© OpenStreetMap contributors (ODbL) — amenity=university"},
                  "campuses": sorted(U.name), "missing": {"dong": miss_dong, "business": miss_biz},
                  "cols": ["gu", "dong", "jobs_den", "pop_den", "ratio", "univ", "univ_m", "univ_n1k"],
-                 "limits": "역이 들어 있는 행정동 하나의 값입니다. 역 이용권은 동 경계를 넘으며, 2024년 한 해 기준입니다."},
+                 "limits": "역이 들어 있는 행정동 하나의 값입니다. 역 이용권은 동 경계를 넘으며, 2024년 한 해 기준입니다. 상가·점포 같은 상업시설 자료는 넣지 않아 상권·소비 활동은 설명하지 못합니다."},
         "groups": groups,
         "st": {r.id: [r.gu, r.dong, r1(r.jobs_den), r1(r.pop_den), r1(r.ratio), r.univ, round(r.univ_m), r.univ_n1k]
                for r in S.itertuples()},
