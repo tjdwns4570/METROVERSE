@@ -1,7 +1,9 @@
 pandas
 numpy
+scipy
 scikit-learn
 matplotlib
+requests
 seaborn
 jupyter
 openpyxl
