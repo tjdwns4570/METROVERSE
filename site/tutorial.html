@@ -51,7 +51,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 <header>
   <a class="brand" href="index.html">METROVERSE</a>
   <nav>
-    <a href="#s1">01 문제·수집</a><a href="#s2">02 정제</a><a href="#s3">03 EDA</a><a href="#s4">04 군집</a><a href="#s5">05 비교·가설 검정</a><a href="#s6">06 해석</a><a href="index.html">지도로 돌아가기</a>
+    <a href="#s1">01 문제·수집</a><a href="#s2">02 정제</a><a href="#s3">03 EDA</a><a href="#s4">04 군집</a><a href="#s5">05 비교·가설 검정</a><a href="#s6">06 해석</a><a href="#code">코드·재실행</a><a href="index.html">지도로 돌아가기</a>
   </nav>
 </header>
 
@@ -266,15 +266,240 @@ X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1
   </section>
 
   <section id="s4"><h2><small>STEP 04</small>군집분석: 비슷한 하루를 보내는 역</h2>
-    <p class="todo">작성 예정 (k 선정 근거, 월 합계라 요일이 섞였다는 점 명시)</p>
+    <p>이제 역마다 48개 비중으로 된 "하루의 모양"이 있습니다. 비슷한 모양끼리 묶는 일은 정답(라벨)이 없는 상태에서 구조를 찾는 <b>비지도 학습</b>입니다. 여기서는 가장 기본적인 군집 방법인 <b>K-means</b>를 씁니다. K-means는 k개의 중심점을 놓고, 각 역을 가장 가까운 중심에 배정한 뒤 중심을 그 역들의 평균으로 옮기는 일을 더 이상 바뀌지 않을 때까지 반복합니다. 그러면 각 중심은 그 그룹의 "평균적인 하루"가 됩니다.</p>
+    <p>군집에 넣는 값은 <b>48개 비중뿐</b>입니다. 역 이름, 좌표, 호선, 구, 이용 인원은 넣지 않습니다. 그래야 나중에 "같은 그룹 역들이 실제로 비슷한 동네에 있는가"를 물었을 때 그 답이 군집 과정에서 미리 정해진 것이 아니게 됩니다. 앞 단계 코드의 <code>X</code>를 만드는 줄에서 볼 수 있듯이, 입력 행렬에는 시간대 값만 들어 있습니다.</p>
+
+    <h3>모든 해를 함께 학습하기</h3>
+    <p>해마다 따로 군집하면 2019년의 그룹 A와 2021년의 그룹 A가 같은 모양이라는 보장이 없습니다. 그래서 2016년부터 2026년까지 <b>모든 역·연도(3,218개)를 한꺼번에</b> 학습해 중심을 고정하고, 각 해의 역을 이 고정 중심 가운데 가장 가까운 곳에 배정합니다. 이렇게 하면 "이 역이 2019년과 2021년에 다른 그룹에 있다"는 말이 같은 기준 위에서 의미를 갖습니다. 6개월 이상 관측한 역·연도만 학습에 쓰고, 한쪽 기록만 있는 역은 뺍니다.</p>
+    <p class="src">analysis/pipeline_map.py · cluster()</p>
+<pre><code>def cluster(X, sids, rng):
+    """X: 역·연도 비중 벡터. 부트스트랩은 '역' 단위로 뽑는다(같은 역의 여러 해가 함께 움직이게)."""
+    uniq = np.array(sorted(set(sids)))
+    idx_by = {s: np.where(np.array(sids) == s)[0] for s in uniq}
+    rows, fits = [], {}
+    for k in K_RANGE:                                     # k = 2 … 8
+        km = KMeans(k, n_init=30, random_state=SEED).fit(X)
+        fits[k] = km
+        aris = []
+        for b in range(N_BOOT):                           # 100번: 역을 복원 추출해 다시 학습
+            pick = rng.choice(uniq, size=len(uniq), replace=True)
+            ii = np.concatenate([idx_by[s] for s in pick])
+            kb = KMeans(k, n_init=5, random_state=b).fit(X[ii])
+            aris.append(adjusted_rand_score(km.labels_, kb.predict(X)))   # 원래 결과와 얼마나 같은가
+        sub = rng.choice(len(X), size=min(1500, len(X)), replace=False)
+        rows.append({"k": k, "silhouette": round(float(silhouette_score(X[sub], km.labels_[sub])), 3),
+                     "stability": round(float(np.mean(aris)), 3), "stability_sd": round(float(np.std(aris)), 3),
+                     "min_size": int(np.bincount(km.labels_).min())})
+    metrics = pd.DataFrame(rows)
+    K = int(metrics[metrics.stability &gt;= STAB_MIN].k.max())   # 안정성 0.8 이상인 가장 큰 k
+    C = fits[K].cluster_centers_
+    order = np.argsort([-describe(c)["morning_off"] for c in C])   # 아침 하차가 큰 순서로 A, B, C …
+    return K, C[order], metrics</code></pre>
+    <p><code>n_init=30</code>은 시작 중심을 30번 다르게 놓고 가장 좋은 결과를 고른다는 뜻입니다. K-means는 시작점에 따라 결과가 달라질 수 있어서 한 번만 돌리면 운이 나쁜 결과를 받을 수 있습니다. <code>random_state</code>를 고정해 두었기 때문에 누가 다시 실행해도 같은 그룹이 나옵니다. 실제로 저장소의 정리된 자료로 처음부터 다시 학습했을 때 3,218개 역·연도 모두 사이트의 그룹과 같았습니다.</p>
+
+    <h3>k를 몇으로 할까</h3>
+    <p>K-means의 가장 어려운 결정은 그룹 수 k입니다. 흔히 쓰는 <b>실루엣 점수</b>는 "같은 그룹 안은 가깝고 다른 그룹과는 먼 정도"를 −1~1로 잽니다. 그런데 이 자료에서 실루엣은 k=2일 때 가장 높습니다(0.454). Davies–Bouldin, Calinski–Harabasz 같은 다른 점수도 모두 k=2를 고릅니다. k=2는 "아침에 내리는 역"과 "아침에 타는 역" 두 덩어리뿐입니다. 하루 곡선처럼 모양이 연속적으로 변하는 자료에서는 이런 점수들이 작은 k를 고르는 경향이 있어서, 점수 하나만으로는 판단하기 어렵습니다.</p>
+    <p>그래서 두 가지 기준을 함께 봤습니다. 첫째는 <b>안정성</b>입니다. 역을 복원 추출해 다시 학습해도 같은 묶음이 나오는지를 ARI(조정 랜드 지수, 1이면 완전히 같음)로 잽니다. 안정성이 0.8 이상인 가장 큰 k는 6입니다. 둘째는 <b>해석 가능성</b>입니다. 그룹 중심 곡선에 "아침 하차·낮 활동형"처럼 모양을 그대로 묘사하는 이름을 규칙으로 붙였을 때, 모든 그룹 이름이 서로 다른 가장 큰 k도 6입니다. k=5, 7, 8에서는 같은 이름이 둘씩 생기는데, 이는 늘어난 그룹이 모양으로는 구분되지 않는다는 뜻입니다. 서로 다른 두 기준이 같은 답을 가리킨다는 점이 k=6의 근거입니다.</p>
+    <figure><img src="assets/tutorial/fig_4_2_k_choice.png" alt="k에 따른 안정성과 실루엣 점수"><figcaption>그림 4-1. k마다 안정성(실선)과 실루엣(점선). 빨간 글씨는 그룹 이름이 겹치는 k. 세로선이 선택한 k=6. 아래 표의 DB는 Davies–Bouldin(작을수록 잘 나뉨), 최소 그룹은 가장 작은 그룹이 전체에서 차지하는 비율, 이름 수는 서로 다른 그룹 이름의 수.</figcaption></figure>
+    <table>
+      <tr><th class="n">k</th><th class="n">실루엣 ↑</th><th class="n">DB ↓</th><th class="n">안정성 ↑</th><th class="n">최소 그룹</th><th class="n">이름 수</th></tr>
+      <tr><td class="n">2</td><td class="n"><b>0.454</b></td><td class="n"><b>0.867</b></td><td class="n">0.950</td><td class="n">40%</td><td class="n">2</td></tr>
+      <tr><td class="n">3</td><td class="n">0.360</td><td class="n">1.055</td><td class="n">0.913</td><td class="n">21%</td><td class="n">3</td></tr>
+      <tr><td class="n">4</td><td class="n">0.280</td><td class="n">1.198</td><td class="n">0.769</td><td class="n">13%</td><td class="n">4</td></tr>
+      <tr><td class="n">5</td><td class="n">0.282</td><td class="n">1.207</td><td class="n">0.828</td><td class="n">12%</td><td class="n">4</td></tr>
+      <tr><td class="n"><b>6</b></td><td class="n">0.269</td><td class="n">1.228</td><td class="n"><b>0.855</b></td><td class="n">10%</td><td class="n"><b>6</b></td></tr>
+      <tr><td class="n">7</td><td class="n">0.264</td><td class="n">1.317</td><td class="n">0.762</td><td class="n">7%</td><td class="n">6</td></tr>
+      <tr><td class="n">8</td><td class="n">0.211</td><td class="n">1.400</td><td class="n">0.713</td><td class="n">7%</td><td class="n">6</td></tr>
+    </table>
+
+    <h3>그룹에 이름 붙이기</h3>
+    <p>그룹 이름은 "회사가", "주거지"처럼 지역을 단정하는 말 대신, <b>중심 곡선에서 눈으로 확인할 수 있는 모양</b>만으로 붙였습니다. 아침 승차와 하차 가운데 어느 쪽이 몇 배 큰지, 낮 시간 비중이 큰지를 규칙으로 판단합니다.</p>
+    <p class="src">analysis/pipeline_map.py · label()</p>
+<pre><code>def label(c):
+    """중심 곡선에서 '관찰 가능한' 이름을 만든다 (지역 유형 이름은 쓰지 않음)."""
+    f = describe(c)                                   # 06–09시 승·하차, 10–17시 비중 등
+    mon, moff, mid = f["morning_on"], f["morning_off"], f["midday"]
+    a, b = ("하차", "승차") if moff &gt; mon else ("승차", "하차")
+    r = max(mon, moff) / max(min(mon, moff), 1e-9)   # 아침에 많은 쪽이 몇 배인가
+    if r &gt;= 3:
+        return f"아침 {a}·낮 활동형" if mid &gt;= MIDDAY_HIGH else f"아침 {a}·저녁 {b} 집중형"
+    if r &gt;= 1.25:
+        return f"아침 {a} 우세·낮 분산형"
+    return "낮 활동·균형형" if mid &gt;= MIDDAY_HIGH else "아침·저녁 균형형"</code></pre>
+    <figure><img src="assets/tutorial/fig_4_1_group_centers.png" alt="패턴 그룹 6개의 중심 곡선"><figcaption>그림 4-2. 여섯 그룹의 중심 곡선. 실선은 승차, 점선은 하차의 하루 중 비중.</figcaption></figure>
+    <p>여섯 곡선은 "아침에 내리는 역"에서 "아침에 타는 역"까지 이어지는 스펙트럼처럼 보입니다. A는 하루 승하차 전체의 약 19%가 06–09시 하차 한 가지에 몰리고 저녁에는 승차가 몰리는, 가장 극단적인 "들어오는" 역입니다. F는 정반대로 아침에 승차가 몰리고 저녁에 하차가 몰립니다. D는 아침과 저녁의 차이가 작고 낮 시간 비중이 가장 큽니다. 2024년에는 F(78곳)와 E(78곳)가 가장 많고 A(27곳)가 가장 적습니다. 서울에는 아침에 사람을 내보내는 역이 받아들이는 역보다 훨씬 많다는 뜻입니다.</p>
+
+    <h3>이 군집의 한계</h3>
+    <p>이 군집은 월 합계 자료로 만들었으므로 <b>평일과 주말이 섞인 하루</b>를 묶은 것입니다. 이것이 결과를 크게 바꾸는지 확인하려고, 1~8호선 일별 자료에서 <b>평일만</b> 뽑아 따로 6개 그룹으로 묶어 봤습니다. 그룹 번호를 가장 잘 맞는 짝끼리 맞춘 뒤 비교하면 역·연도의 92.5%가 같은 그룹에 들어갔습니다(ARI 0.83). 그룹 구성은 요일이 섞여도 크게 흔들리지 않습니다. 다만 평일만 쓴 경우 k=6의 안정성은 0.77로 기준 0.8에 조금 못 미칩니다. 그룹 경계에 있는 몇몇 역은 자료에 따라 다른 그룹으로 갈 수 있다는 뜻이고, 그래서 지도에서는 각 역이 중심과 얼마나 잘 맞는지(일치도)를 함께 보여 줍니다.</p>
+    <p class="src">analysis/pipeline_map.py · main() 안의 assign() — 고정 중심에 배정하고 일치도 계산</p>
+<pre><code>def assign(v):
+    s = v / v.sum()                                   # 이 역·연도의 비중
+    d = np.linalg.norm(C - s, axis=1)                 # 여섯 중심까지의 거리
+    o = np.argsort(d)
+    # (가장 가까운 그룹, 일치도 = 1 − 옮겨야 하는 비중, 1등 거리 ÷ 2등 거리 — 1에 가까우면 경계)
+    return int(o[0]), float(1 - 0.5 * np.abs(s - C[o[0]]).sum()), float(d[o[0]] / d[o[1]])</code></pre>
+    <div class="try">직접 해보기 — <a href="index.html?v=groups">패턴 그룹</a>에서 그룹을 하나씩 눌러 지도에 어떤 역이 켜지는지 보세요. 같은 그룹이 지도 위에서 어떻게 모여 있는지가 06단계의 질문이 됩니다.</div>
+    <ul class="more"><li><a href="https://scikit-learn.org/stable/modules/clustering.html#k-means">scikit-learn 사용자 안내 — K-means</a></li><li><a href="https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation">scikit-learn — 군집 평가 지표(실루엣, ARI, Davies–Bouldin)</a></li><li><a href="https://doi.org/10.1016/0377-0427(87)90125-7">Rousseeuw (1987), 실루엣 원 논문</a></li><li><a href="https://doi.org/10.1162/089976604773717621">Lange 외 (2004), 군집 안정성으로 k 고르기</a></li></ul>
   </section>
 
   <section id="s5"><h2><small>STEP 05</small>비교와 가설 검정</h2>
-    <p class="todo">작성 예정 (analysis/pipeline_hypothesis.py)</p>
+    <p>04단계의 그룹은 평일과 주말이 섞인 자료로 만들었습니다. 그렇다면 같은 역의 평일과 주말은 얼마나 다를까요? 그림으로 보면 주말 아침이 한산해 보이는 것은 분명하지만, "보인다"와 "우연으로 설명하기 어렵다"는 다른 주장입니다. 이 단계에서는 하나의 질문을 정해 <b>가설 검정</b>으로 확인합니다.</p>
+    <table>
+      <tr><th>항목</th><th>내용</th></tr>
+      <tr><td>질문</td><td>학기 중 평일과 주말의 아침(07–10시) 하차 비중은 다른가?</td></tr>
+      <tr><td>측정값</td><td>07–10시 하차 ÷ 그날 하루 하차 (규모가 아니라 "언제 내리는가")</td></tr>
+      <tr><td>귀무가설 H0</td><td>학기 중 주말 − 평일의 07–10시 하차 비중 차이 = 0</td></tr>
+      <tr><td>대립가설 H1</td><td>차이 ≠ 0 (양측)</td></tr>
+      <tr><td>자료</td><td>서울교통공사 일별 자료, 2022–2024년 학기(3·4·5·9·10·11월), 1~8호선 257개 역</td></tr>
+    </table>
+    <p>학기 달만 쓰는 이유는 방학이 섞이면 평일 자체의 모양이 바뀌기 때문입니다. 2020·2021년은 비대면 수업으로 학기 중 모습이 달라 뺐습니다.</p>
+
+    <h3>표본의 단위를 정하기</h3>
+    <p>날마다 한 값씩 세면 표본이 수만 개가 되어 어떤 차이든 p값이 0에 가깝게 나옵니다. 하지만 같은 역의 이웃한 날은 서로 닮아 있어(자기상관) 독립된 관측이 아닙니다. 독립이 아닌 표본을 독립으로 세면 실제보다 확신이 과장됩니다. 그래서 단위를 점점 크게 묶습니다.</p>
+    <ol>
+      <li><b>완전 주만 쓴다.</b> 월~일 7일이 모두 학기 달이고 공휴일·근로자의 날·오류로 뺀 날이 하나도 없는 주입니다. 평일 5일과 그 주말 2일을 짝지어 같은 주 안에서 비교하면, 계절이나 날씨 같은 주 단위 변화가 상쇄됩니다.</li>
+      <li><b>역·주마다 Δ = 주말 비중 − 평일 비중</b>을 구하고, 주마다 모든 역의 평균을 냅니다.</li>
+      <li><b>연속한 2주를 한 블록</b>으로 묶고, 블록을 검정의 단위로 씁니다. 이웃한 주끼리도 닮았을 수 있기 때문입니다.</li>
+    </ol>
+    <p class="src">analysis/pipeline_hypothesis.py · complete_weeks(), station_week_delta()</p>
+<pre><code>def complete_weeks(y: int, holidays: set) -&gt; set:
+    """y년의 '완전 주' 시작일(월요일): 7일이 모두 학기 달이고 빼는 날이 없는 주."""
+    out = set()
+    for mon in pd.date_range(f"{y}-01-01", f"{y}-12-31", freq="W-MON"):
+        days = pd.date_range(mon, periods=7)
+        if all(d.year == y and d.month in SEMESTER and d not in holidays for d in days):
+            out.add(mon)
+    return out
+
+
+def station_week_delta(df: pd.DataFrame, weeks: set) -&gt; pd.DataFrame:
+    """역·날짜별 하차(off_am = 07–10시, off_all = 하루) → 역·주별 평일·주말 비중과 Δ."""
+    d = df[df.off_all &gt; 0].copy()
+    d["week"] = d.date - pd.to_timedelta(d.date.dt.day_of_week, unit="D")
+    d = d[d.week.isin(weeks)].copy()
+    d["we"] = d.date.dt.day_of_week &gt;= 5
+    full = d.groupby(["id", "week"]).date.transform("size") == 7      # 7일 모두 기록된 역·주만
+    g = d[full].groupby(["id", "week", "we"])[["off_am", "off_all"]].sum()
+    share = (g.off_am / g.off_all).unstack("we").reindex(columns=[False, True])   # 합의 비
+    out = pd.DataFrame({"wd": share[False], "we": share[True]}).reset_index()
+    out["delta"] = out.we - out.wd
+    return out</code></pre>
+    <p>세 해를 합치면 완전 주 53개, 블록 29개, 역·주 13,621개가 됩니다. 검정에 들어가는 표본 수는 13,621이 아니라 <b>29</b>라는 점이 중요합니다.</p>
+
+    <h3>부호 뒤집기 검정</h3>
+    <p>블록이 29개뿐이고 분포 모양도 알 수 없으므로, 정규분포를 가정하는 t검정 대신 <b>부호 뒤집기 순열 검정(sign-flip permutation test)</b>을 씁니다. 생각은 단순합니다. H0가 맞다면 주말과 평일은 바꿔 불러도 상관없으므로, 각 블록의 Δ가 +이든 −이든 똑같이 그럴듯해야 합니다. 그래서 블록 Δ의 부호를 무작위로 뒤집어 평균을 수없이 다시 계산하고, 실제 평균보다 극단적인 평균이 얼마나 자주 나오는지를 p값으로 씁니다. 블록이 16개 이하면 2<sup>B</sup>가지 부호 조합을 모두 따진 정확한 p값을 구하고, 그보다 많으면 10,000번 무작위로 뒤집습니다.</p>
+    <p class="src">analysis/pipeline_hypothesis.py · sign_flip_test(), block_bootstrap_ci()</p>
+<pre><code>def sign_flip_test(x: np.ndarray, n_perm: int = N_RESAMPLE, seed: int = SEED) -&gt; float:
+    """블록 값 x의 평균이 0인지 보는 양측 부호 뒤집기 검정의 p값."""
+    x = np.asarray(x, float)
+    obs = abs(x.mean())
+    tol = 1e-9 * np.abs(x).max()          # 부동소수점 오차로 '실제와 같은 평균'을 놓치지 않게
+    if len(x) &lt;= EXACT_MAX:
+        bits = (np.arange(2 ** len(x))[:, None] &gt;&gt; np.arange(len(x))) &amp; 1
+        signs = 1.0 - 2.0 * bits          # 2^B가지 부호 조합 (+1/−1)
+        return float(np.mean(np.abs(signs @ x / len(x)) &gt;= obs - tol))
+    rng = np.random.default_rng(seed)
+    signs = rng.choice((1.0, -1.0), size=(n_perm, len(x)))
+    hits = int(np.sum(np.abs(signs @ x / len(x)) &gt;= obs - tol))
+    return (1 + hits) / (1 + n_perm)
+
+
+def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
+    """블록 값 x를 복원 추출해 평균의 백분위수 신뢰구간을 구한다."""
+    x = np.asarray(x, float)
+    rng = np.random.default_rng(seed)
+    means = x[rng.integers(0, len(x), size=(n_boot, len(x)))].mean(axis=1)
+    a = (1 - level) / 2
+    return float(np.quantile(means, a)), float(np.quantile(means, 1 - a))</code></pre>
+    <p>무작위 검정의 p값을 <code>(1 + hits) / (1 + n_perm)</code>로 계산하는 이유는, 10,000번 뒤집어 극단값이 한 번도 안 나와도 p값을 0이라고 하지 않기 위해서입니다. 실제 결과도 가능한 경우 중 하나이므로 최소 1/10,001입니다. 같은 이유로 블록이 너무 적으면 검정 자체가 의미가 없습니다. 블록이 5개면 부호 조합이 32가지뿐이라 가장 작은 p값이 2/32 = 0.0625여서 0.05를 넘을 수 없습니다. 그래서 블록이 6개보다 적으면 p값 대신 그 이유를 표시합니다.</p>
+
+    <h3>결과</h3>
+    <p>학기 중 평일에는 하루 하차의 25.7%가 07–10시에 일어나고, 주말에는 11.4%입니다. 주말 − 평일 차이는 <b>−14.3%p</b>이고, 블록 bootstrap 95% 신뢰구간은 −14.5 ~ −14.2%p, 부호 뒤집기 검정의 p값은 10,000번 가운데 극단값이 한 번도 나오지 않아 가능한 최솟값(약 0.0001)입니다. H0를 기각합니다. 해마다 따로 봐도 2022년 −14.7, 2023년 −14.2, 2024년 −14.0%p로 거의 같습니다. 해마다 따로 볼 때는 블록이 9~10개라 모든 부호 조합을 따진 정확한 p값을 계산했고, 세 해 모두 가능한 최솟값(블록 9개면 2/512 ≈ 0.0039, 10개면 2/1024 ≈ 0.0020)이 나왔습니다.</p>
+    <p>사실 주말 아침이 한산하다는 것은 누구나 예상할 수 있습니다. 더 흥미로운 것은 <b>크기</b>입니다. 04단계의 그룹별로 같은 검정을 하면 여섯 그룹 모두 유의하지만, 차이의 크기는 A그룹 −39.4%p(평일 55.0% → 주말 15.6%)에서 F그룹 −3.4%p(12.7% → 9.3%)까지 10배 넘게 벌어집니다. 여섯 번 검정했으므로 우연히 작은 p가 나올 가능성을 고려해 <b>Holm 방법</b>으로 p값을 보정했고, 보정 후에도 모두 0.001보다 작습니다.</p>
+    <figure><img src="assets/tutorial/fig_5_1_group_effects.png" alt="그룹별 주말과 평일의 아침 하차 비중 차이"><figcaption>그림 5-1. 학기 중 주말 − 평일의 07–10시 하차 비중 차이. 95% 신뢰구간은 점보다 좁아 거의 보이지 않는다.</figcaption></figure>
+    <p class="src">analysis/pipeline_hypothesis.py · holm() — 여러 번 검정할 때 p값 보정</p>
+<pre><code>def holm(p, m=None):
+    """Holm 보정 p값 (원래 순서대로). m = 전체 가설 수."""
+    p = np.asarray(p, float)
+    m = len(p) if m is None else m
+    order = np.argsort(p)                              # 작은 p부터
+    adj = np.empty_like(p)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * p[i]))   # 남은 가설 수만큼 곱하고, 순서를 지킴
+        adj[i] = running
+    return adj.tolist()</code></pre>
+    <p>이 결과는 04단계의 그룹이 단지 평균 곡선의 차이가 아니라, <b>평일과 주말 사이에 다르게 반응하는 역들</b>이라는 것을 보여 줍니다. A그룹 역은 주말이 되면 아침 하차가 거의 사라지고, F그룹 역은 주말에도 아침 모양이 크게 변하지 않습니다.</p>
+    <p>역마다 따로 보면 반대 방향인 역도 있습니다. 257개 역 가운데 <b>독바위(+4.8%p), 도봉산(+3.3), 불암산(+2.4), 수락산(+1.9), 구파발(+1.0)</b>은 주말 아침 하차 비중이 오히려 평일보다 높았고, 95% 신뢰구간이 모두 0보다 위에 있습니다. 257번 검정했으므로 여러 번 검정 문제가 있지만, 이 다섯 곳은 가장 엄격한 Bonferroni 보정(0.0001 × 257 ≈ 0.026)으로도 0.05 아래입니다. 다섯 곳 모두 북한산·도봉산·수락산·불암산 같은 산 입구에 있는 역입니다. 주말 아침에 등산하러 온 사람들이 내리는 역이라는 설명이 자연스럽지만, 이것은 데이터가 직접 보여 주는 사실이 아니라 해석입니다.</p>
+    <div class="try">직접 해보기 — <a href="index.html?v=compare">패턴 비교</a>의 가설 검정 카드에서 그룹별 결과를 보고, 지도에서 도봉산역이나 독바위역을 눌러 평일과 주말 곡선을 비교해 보세요.</div>
+    <ul class="more"><li><a href="https://en.wikipedia.org/wiki/Permutation_test">순열 검정(Permutation test) 개요</a></li><li><a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)#Block_bootstrap">블록 bootstrap — 자기상관이 있는 자료의 bootstrap</a></li><li><a href="https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method">Holm–Bonferroni 방법</a></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html">NumPy 난수 생성기(Generator)와 seed</a></li></ul>
   </section>
 
   <section id="s6"><h2><small>STEP 06</small>해석과 인사이트</h2>
-    <p class="todo">작성 예정 (지역 맥락, 한계, 다음 질문)</p>
+    <p>지금까지 데이터는 "어떤 역들이 비슷한 하루를 보내는가"에 답했습니다. 남은 질문은 "<b>왜</b> 그런가"입니다. 이 질문에는 승하차 자료만으로 답할 수 없으므로, 군집에 넣지 않았던 <b>지역 자료</b>를 묶음이 끝난 뒤에 붙여 봅니다. 순서가 중요합니다. 지역 자료를 군집에 넣었다면 "같은 그룹 역이 비슷한 동네에 있다"는 결과는 당연한 것이 되어 아무것도 확인하지 못합니다.</p>
+
+    <h3>역이 있는 동네 붙이기</h3>
+    <p>각 역의 좌표가 어느 행정동 경계 안에 있는지 찾고(02단계와 같은 점-다각형 판정), 그 동의 2024년 사업체조사 값(종사자 밀도, 인구 밀도)을 붙입니다. 핵심 지표는 <b>종사자밀도비</b> = 그 동에서 일하는 사람 수 ÷ 사는 사람 수 × 100입니다. 100보다 크면 주민보다 일하러 오는 사람이 많은 동입니다. 가장 가까운 대학 캠퍼스(OpenStreetMap)까지의 거리도 함께 구합니다.</p>
+    <p class="src">analysis/pipeline_context.py · station_context()</p>
+<pre><code>def station_context(stations, dongs, B, U):
+    rows = []
+    biz = {k: r for k, r in zip(B.index, B.to_dict("records"))}   # (구, 동) → 사업체조사 행
+    for s in stations:
+        hit = next(((gu, dong) for gu, dong, P in dongs if P.contains_point((s["lon"], s["lat"]))), None)
+        rec = {"id": s["id"], "gu": hit[0] if hit else None, "dong": hit[1] if hit else None,
+               "jobs_den": np.nan, "pop_den": np.nan, "ratio": np.nan}
+        key = (hit[0], norm_dong(hit[1])) if hit else None      # '종로1.2.3.4가동' 같은 표기 차이 맞춤
+        if key in biz:
+            b = biz[key]
+            rec.update(jobs_den=float(b["종사자밀도"]), pop_den=float(b["인구밀도"]), ratio=float(b["종사자밀도비"]))
+        d = haversine_m(s["lat"], s["lon"], U.lat.to_numpy(), U.lon.to_numpy())   # 모든 캠퍼스까지 거리(m)
+        rec.update(univ=U.name.iloc[int(d.argmin())], univ_m=float(d.min()), univ_n1k=int((d &lt;= UNIV_NEAR_M).sum()))
+        rows.append(rec)
+    return pd.DataFrame(rows)</code></pre>
+    <p>역 299곳이 모두 행정동과 사업체 자료에 연결되었습니다.</p>
+    <figure><img src="assets/tutorial/fig_6_1_context_ratio.png" alt="그룹별 종사자밀도비 중앙값과 사분위 범위"><figcaption>그림 6-1. 그룹별로 역이 있는 행정동의 종사자밀도비(로그 눈금). 점선 오른쪽은 일하는 사람이 사는 사람보다 많은 동.</figcaption></figure>
+    <table>
+      <tr><th>그룹</th><th class="n">역</th><th class="n">일자리 ÷ 주민 (중앙값)</th><th class="n">종사자/㎢</th><th class="n">인구/㎢</th><th class="n">대학 1km 안</th></tr>
+      <tr><td>A 아침 하차·저녁 승차 집중형</td><td class="n">27</td><td class="n"><b>516</b></td><td class="n">45,114</td><td class="n">7,486</td><td class="n">33%</td></tr>
+      <tr><td>B 아침 하차 우세·낮 분산형</td><td class="n">32</td><td class="n">95</td><td class="n">19,875</td><td class="n">24,244</td><td class="n">9%</td></tr>
+      <tr><td>C 아침 하차·낮 활동형</td><td class="n">34</td><td class="n">336</td><td class="n">31,294</td><td class="n">7,647</td><td class="n"><b>44%</b></td></tr>
+      <tr><td>D 낮 활동·균형형</td><td class="n">46</td><td class="n">60</td><td class="n">13,142</td><td class="n">17,323</td><td class="n">35%</td></tr>
+      <tr><td>E 아침 승차 우세·낮 분산형</td><td class="n">78</td><td class="n">42</td><td class="n">9,855</td><td class="n">23,087</td><td class="n">23%</td></tr>
+      <tr><td>F 아침 승차·저녁 하차 집중형</td><td class="n">79</td><td class="n"><b>26</b></td><td class="n">5,792</td><td class="n">23,371</td><td class="n">19%</td></tr>
+    </table>
+
+    <h3>관찰한 것</h3>
+    <p>아침에 <b>내리는</b> 그룹(A·C)의 역은 일하는 사람이 사는 사람보다 3~5배 많은 동에 있고, 아침에 <b>타는</b> 그룹(E·F)의 역은 주민이 일하는 사람보다 2~4배 많은 동에 있습니다. A그룹의 대표 역은 을지로입구, 청담, 선릉이고, F그룹은 신방화, 중화, 길음입니다. 승하차 모양만으로 묶은 그룹이 동네의 일자리·주거 구성과 같은 순서로 늘어서 있다는 것은, 군집이 단순히 수학적인 덩어리가 아니라 <b>사람들이 사는 곳과 일하는 곳 사이의 이동</b>을 반영한다는 근거입니다. C그룹은 A만큼 일자리가 많은 동에 있으면서 대학 1km 안 비율이 44%로 가장 높고, 낮 시간 비중도 큽니다. 출근 시간 이후에도 학생이나 방문객의 이동이 이어지는 역들로 볼 수 있습니다.</p>
+    <p>처음에 사람이 정한 규칙과 비교해도 같은 메시지가 나옵니다. 프로젝트 초기에 우리는 역을 대학가·상권·회사가·주거·환승으로 나누는 규칙을 먼저 만들었습니다. 2024년에 이 규칙으로 분류된 201곳 가운데 <b>80곳(40%)</b>이 같은 성격의 다른 역들과 다른 그룹에 묶였습니다. 예를 들어 강남과 서울역은 규칙상 회사가인데 A가 아니라 C그룹이고, 신도림은 환승역 규칙에 걸렸지만 E그룹입니다. 반면 주거지역 규칙에 걸린 69곳 가운데 59곳은 F그룹에 모였습니다. 규칙이 잘 맞는 성격도 있고, 하나의 이름으로는 담기지 않는 역도 많다는 것입니다. 정답을 먼저 정하지 않은 덕분에 이런 어긋남을 볼 수 있었습니다.</p>
+
+    <h3>한계와 다른 설명</h3>
+    <ul>
+      <li><b>개찰구 이용량은 열차 혼잡도가 아닙니다.</b> 이 자료는 역에서 타고 내린 사람 수이며, 열차 안이 얼마나 붐비는지나 환승 통로를 지나는 사람은 담지 않습니다.</li>
+      <li><b>연관성은 원인이 아닙니다.</b> 일자리가 많은 동에 A그룹 역이 있다는 것은 함께 나타난다는 뜻이지, 일자리가 그 모양을 만들었다는 증명이 아닙니다. 교통 연결성(환승, 버스), 역 출구 위치, 큰 시설 하나(병원, 경기장)가 모양을 바꿀 수도 있습니다.</li>
+      <li><b>동 경계의 한계.</b> 역을 이용하는 사람은 동 경계를 넘어 옵니다. 역이 동 경계 근처에 있으면 그 동의 값이 실제 이용권을 잘 대표하지 못합니다. 지역 자료는 2024년 한 해 기준입니다.</li>
+      <li><b>자료의 범위.</b> 지도와 군집은 요일이 섞인 월 합계이고, 평일·주말 비교는 1~8호선만 가능합니다. 9호선은 날짜별 시간대 자료가 공개되지 않습니다. 신분당선 등 다른 운영사 노선은 빠져 있습니다.</li>
+      <li><b>운영사 자료끼리의 차이.</b> 월 자료(교통카드 기준)와 서울교통공사 일별 자료는 집계 방식이 조금 달라, 같은 역·달 합계가 0.2~0.8% 차이 납니다(02단계).</li>
+    </ul>
+
+    <h3>메시지와 다음 질문</h3>
+    <p>정리하면, 서울 지하철 역들은 하루를 보내는 방식에 따라 <b>아침에 사람을 받아들이는 역에서 내보내는 역까지 이어지는 여섯 가지 모양</b>으로 묶이고, 이 모양은 역이 있는 동네의 일자리와 주거 구성을 잘 따라갑니다. 평일과 주말의 차이는 모든 그룹에 있지만 그 크기는 그룹마다 10배 넘게 다르며, 산 입구 역처럼 주말에 오히려 아침이 붐비는 예외도 있습니다. 숫자 하나(이용 인원)로 보면 보이지 않던 차이가, 규모를 빼고 모양을 보면 드러났습니다.</p>
+    <p>이 결과는 새로운 질문으로 이어집니다. 2020년 전후로 그룹을 옮긴 역은 어디이고, 그 동네에는 무슨 변화가 있었을까요? 같은 이름의 환승역이 호선마다 다른 그룹에 속하는 이유는 무엇일까요? 상업시설이나 버스 노선 자료를 더하면 C·D그룹의 낮 시간 활동을 더 잘 설명할 수 있을까요? <a href="index.html?v=stories">발견한 이야기</a>에서 이런 예외 사례를 하나씩 따라가 봅니다.</p>
+    <div class="try">직접 해보기 — <a href="index.html?v=groups">패턴 그룹</a>에서 그룹을 누르면 "관찰한 패턴"과 "지역 설명" 카드가 나뉘어 나옵니다. <a href="index.html?v=types">규칙 vs 데이터 대조표</a>에서 숫자를 누르면 규칙과 어긋난 역 목록을 볼 수 있습니다.</div>
+    <ul class="more"><li><a href="https://data.seoul.go.kr/dataList/DT201004C010014/S/2/datasetView.do">서울 열린데이터광장 — 사업체 및 종사자 밀도(동별)</a></li><li><a href="https://github.com/vuski/admdongkor">vuski/admdongkor — 행정동 경계 자료</a></li><li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap 저작권과 라이선스(ODbL)</a></li><li><a href="https://en.wikipedia.org/wiki/Ecological_fallacy">생태학적 오류 — 지역 평균으로 개인을 해석할 때의 함정</a></li></ul>
+  </section>
+
+  <section id="code"><h2><small>APPENDIX</small>코드와 다시 실행하기</h2>
+    <p>이 튜토리얼의 모든 결과는 저장소 <a href="https://github.com/tjdwns4570/METROVERSE">tjdwns4570/METROVERSE</a>의 코드로 다시 만들 수 있습니다. 정제 과정 전체는 실행 결과가 들어 있는 노트북으로 볼 수 있습니다: <a href="https://github.com/tjdwns4570/METROVERSE/blob/main/analysis/data_preparation.ipynb">data_preparation.ipynb (원본)</a> · <a href="assets/tutorial/data_preparation.html">HTML로 보기</a>.</p>
+<pre><code>python -m venv .venv &amp;&amp; source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python analysis/pipeline_map.py          # 02–04 정제·군집 → site/data/map/metro.json
+python analysis/pipeline_week.py         # 02·05 평일·주말 → week.json
+jupyter nbconvert --to notebook --execute --inplace analysis/data_preparation.ipynb   # 02 정제 노트북 → data/processed/lecture_version/
+python analysis/pipeline_k.py            # 04 k 선정 근거 → k_select.json (노트북 결과 필요)
+python analysis/pipeline_hypothesis.py   # 05 가설 검정 → test.json
+python analysis/pipeline_context.py      # 06 지역 맥락 → context.json
+python site/assets/tutorial/make_figures.py   # 튜토리얼 그림 (원자료 없이 실행 가능)</code></pre>
+    <p>원자료는 용량과 이용 조건 때문에 저장소에 넣지 않았습니다. 01단계의 수집 코드와 각 자료의 공개 주소로 받을 수 있습니다.</p>
   </section>
 </main>
 </body>
