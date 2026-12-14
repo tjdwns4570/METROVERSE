@@ -45,6 +45,21 @@ docs/tutorial-step3      # 튜토리얼 3단계 문서
 - 작업이 길어지면 `git pull --rebase origin main` 으로 `main`의 변경을 자주 받아 충돌을 줄입니다.
 - 원자료·대용량 파일(100MB 이상)과 API 키(`.env`)는 커밋하지 않습니다.
 
+## 동시에 작업할 때 충돌 피하기
+
+충돌은 브랜치가 달라도 **두 사람이 같은 파일의 같은 줄을 고치면** 납니다. 그래서 파일을 나눠 맡습니다.
+
+| 작업 영역 | 고치는 파일 | 건드리지 않는 파일 |
+|-----------|-------------|--------------------|
+| 분석·지역 맥락·발견한 이야기 | `analysis/`, `data/reference/`, `site/data/`, `site/assets/map-app.js`, `site/index.html`의 stories 섹션 | `site/tutorial.html` |
+| 튜토리얼 본문 | `site/tutorial.html`, 필요하면 `site/assets/tutorial/` 아래 새 파일 | `site/index.html`, `site/assets/map-app.js` |
+
+- **스크립트 버전(`?v=`)은 손으로 올리지 않습니다.** `site/index.html` 맨 아래 목록이 모든 파일에 같은 버전을 자동으로 붙입니다. 새 자료 파일을 만들 때만 그 목록에 한 줄 추가합니다(`map-app.js` 위).
+- 다른 영역 파일을 꼭 고쳐야 하면, 시작 전에 상대에게 알리고 작게 고쳐 먼저 머지합니다.
+- `todo.md`는 자기 영역의 체크 표시만 고칩니다.
+- 줄바꿈은 `.gitattributes`로 LF 하나로 통일되어 있습니다. 파일 전체가 바뀐 것처럼 보이면 git 설정을 확인합니다.
+- 오래 묵힌 브랜치일수록 충돌이 큽니다. 하루 한 번은 `git fetch origin` → `git rebase origin/main` 합니다.
+
 ## 커밋 메시지
 
 [Conventional Commits](https://www.conventionalcommits.org/ko/v1.0.0/) 형식을 따릅니다.
