@@ -1006,12 +1006,28 @@
   document.addEventListener("click", (e) => { if (!e.target.closest(".search")) res.classList.remove("on"); });
 
   /* ---------------------------------------------------------------- 출처·방법·한계 */
+  /** 군집 수 k를 고른 근거 (data/map/k_select.js, analysis/pipeline_k.py). 자료가 없으면 예전 표만 보인다 */
+  function kselHTML(mt) {
+    const KS = window.KSEL;
+    if (!KS) return `<table><thead><tr><th>k</th><th>실루엣</th><th>안정성(ARI)</th></tr></thead><tbody>${mt.map((r) => `<tr class="${r.k === K ? "sel" : ""}"><td>${r.k}${r.k === K ? " ✓" : ""}</td><td>${r.silhouette}</td><td>${r.stability} ± ${r.stability_sd}</td></tr>`).join("")}</tbody></table>`;
+    const R = KS.reproduce, Wd = KS.weekday, smin = KS.meta.stab_min;
+    const wk = Object.fromEntries(Wd.metrics.map((r) => [r.k, r]));
+    const rows = KS.metrics.map((r) => `<tr class="${r.k === K ? "sel" : ""}"><td>${r.k}${r.k === K ? " ✓" : ""}</td><td>${r.silhouette}</td><td>${r.db}</td><td${r.stability < smin ? ' class="muted"' : ""}>${r.stability}</td><td>${pct(r.min_share, 0)}</td><td${r.distinct_names < r.k ? ' class="muted"' : ""}>${r.distinct_names}</td><td${wk[r.k].stability < smin ? ' class="muted"' : ""}>${wk[r.k].stability}</td></tr>`).join("");
+    return `<p><b>k는 어떻게 골랐나</b> 한 가지 점수로 정하지 않고 아래 기준을 함께 봤습니다.</p>
+      <table><thead><tr><th>k</th><th>실루엣↑</th><th>DB↓</th><th>안정성↑</th><th>가장 작은 그룹</th><th>다른 이름 수</th><th>평일만 안정성</th></tr></thead><tbody>${rows}</tbody></table>
+      <ul><li><b>모양을 나누는 점수</b>(실루엣·Davies–Bouldin·Calinski–Harabasz)는 모두 k=2가 가장 좋습니다. 다만 k=2는 ‘아침에 내리는 역 / 아침에 타는 역’ 두 덩어리뿐이라 낮 활동형·균형형 같은 차이를 담지 못합니다. 하루 곡선처럼 연속적으로 변하는 자료에서는 이 점수들이 작은 k를 고르는 경향이 있습니다.</li>
+        <li><b>안정성</b>: 역을 다시 뽑아(${KS.meta.n_boot}번) 학습해도 같은 그룹이 나오는 정도(ARI)입니다. ${smin} 이상인 가장 큰 k가 ${KS.picks["rule_stability_0.8_max_k"]}입니다.</li>
+        <li><b>해석 가능성</b>: 중심 곡선에 관찰형 이름(예: ‘아침 하차·낮 활동형’)을 붙였을 때 그룹마다 이름이 다른 가장 큰 k도 ${KS.picks.max_k_all_names_distinct}입니다. k=5·7·8에서는 같은 이름의 그룹이 생겨, 늘어난 그룹이 모양으로 구분되지 않습니다.</li>
+        <li><b>재현</b>: 정리된 자료로 처음부터 다시 학습해도 사이트 그룹과 ${pct(R.same_as_site_refit, 1)} 같습니다(역·연도 ${fmt(R.station_years)}개).</li>
+        <li><b>평일만으로 해도 같을까</b>: 지도 군집은 평일·주말이 섞인 월 합계로 학습했습니다. 1~8호선 일별 자료에서 평일만(${Wd.years[0]}–${Wd.years[Wd.years.length - 1]}, 역·연도 ${fmt(Wd.station_years)}개) 따로 ${K}개 그룹으로 묶으면 ${pct(Wd.same_group_share, 1)}가 같은 그룹에 들어갑니다(ARI ${Wd.ari}). 다만 평일만의 k=${K} 안정성은 ${wk[K].stability}로 기준 ${smin}에 조금 못 미쳐, 안정성 규칙만 쓰면 그룹이 ${Wd.rule_pick}개가 됩니다. 그룹 구성은 견고하지만 k=${K}의 경계 몇 곳은 자료에 따라 흔들릴 수 있다는 뜻입니다.</li></ul>`;
+  }
+
   function aboutHTML() {
     const L0 = M.meta.log, mt = M.meta.metrics;
     return `<h3>데이터</h3><p>${M.meta.source}. 기간 ${M.meta.period[0].slice(0, 4)}.${M.meta.period[0].slice(4)} ~ ${M.meta.period[1].slice(0, 4)}.${M.meta.period[1].slice(4)} (${L0.months}개월). 1~9호선(9호선 2·3단계 포함) 가운데 <b>서울 소재 ${M.meta.n_stations}개 역</b>(호선별). 바탕 지도: 통계청 센서스용 행정구역경계(2013), 한강·하천과 역 좌표: © OpenStreetMap contributors.</p>
       <h3>정제</h3><ul><li>같은 달이 두 번 들어 있던 ${L0.duplicate_months.join(", ")} 자료 ${fmt(L0.duplicate_rows)}행 제거 (값이 같음 확인).</li><li>역 이름 변경 통일: ${L0.renamed.join(", ")}. 괄호 속 부역명은 뺐습니다.</li><li>'9호선2단계'(2016–2018)와 '9호선2~3단계'(2018.12~)는 9호선으로 합쳤습니다.</li><li>서울 밖 역 제외: ${L0.outside_seoul.join(", ")}.</li><li>승차 또는 하차 한쪽만 기록된 역(${L0.one_sided.join(", ")})은 그룹을 매기지 않고 점선 원으로 표시합니다.</li></ul>
       <h3>방법</h3><p>역·연도마다 관측한 달의 합을 그 달들의 날 수로 나눠 시간대별 하루 평균(24시간 × 승차·하차)을 만들고, 하루 합이 1이 되도록 나눠 <b>규모를 뺀 모양</b>만 남겼습니다. 2016–2026년의 모든 역·연도(6개월 이상 관측)를 함께 k-평균으로 학습해 그룹 중심을 고정한 뒤, 해마다 가장 가까운 중심에 배정합니다.</p>
-      <table><thead><tr><th>k</th><th>실루엣</th><th>안정성(ARI)</th></tr></thead><tbody>${mt.map((r) => `<tr class="${r.k === K ? "sel" : ""}"><td>${r.k}${r.k === K ? " ✓" : ""}</td><td>${r.silhouette}</td><td>${r.stability} ± ${r.stability_sd}</td></tr>`).join("")}</tbody></table>
+      ${kselHTML(mt)}
       ${WK ? weekAbout() : ""}
       <h3>한계</h3><p>지도·탐험·하루 재생은 월 합계 자료라 <b>평일과 주말이 섞인 하루 평균</b>입니다. 평일·주말 비교는 날짜별 자료(${WY[0]}–${WY[WY.length - 1]})로 따로 했습니다. 1~8호선은 시간대까지, 9호선은 하루 합계만 비교하며 2025년 이후는 나누지 못했습니다. 교통카드 기준이며 역 개찰구의 승하차 기록이라 환승객과 열차 안 혼잡도는 담기지 않습니다. 개인의 이동 목적이나 지역의 확정적 유형을 뜻하지 않으며, 연관성은 원인을 입증하지 않습니다. 2026년은 ${yLabel(2026) || "1–12월"} 자료입니다. 개통한 해의 첫 달은 개통일 전 날짜까지 나눠 실제보다 낮게 나올 수 있습니다.</p>`;
   }
