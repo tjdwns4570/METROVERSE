@@ -11,6 +11,12 @@
 
 ---
 
+- 웹사이트: <https://tjdwns4570.github.io/>
+- 분석 노트북: [`analysis/analysis.ipynb`](analysis/analysis.ipynb) (탐색 → 군집 → 가설 검정)
+- 자료 묶음: [Release data-v1](https://github.com/tjdwns4570/METROVERSE/releases/tag/data-v1)
+
+---
+
 ## 분석 질문
 
 | # | 질문 | 확인할 내용 |
