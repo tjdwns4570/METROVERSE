@@ -145,6 +145,36 @@ ul.sum li b:first-child{display:block;color:var(--ink);font-size:12px}
 .tbl th:first-child,.tbl td:first-child{text-align:left}
 .tbl tr.sum td{font-weight:800}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:0 6px;border-radius:4px;margin-left:6px;background:#fff4e5;color:#9a3412;vertical-align:1px}
+/* ---- 화면 읽기 편하게: 튜토리얼과 같은 색·모서리·강조 상자 ---- */
+/* 설명 글(.note)이 본문(.panel p)에 눌려 큰 줄글로 보이던 것을 작은 강조 상자로 */
+.panel .note{font-size:12.5px;line-height:1.7;color:var(--ink2);background:var(--soft);border-left:3px solid #bfe3de;border-radius:0 10px 10px 0;padding:9px 12px;margin:12px 0 6px}
+.panel .note b{color:var(--ink)}
+.panel .note.warn{background:#fff7ed;border-left-color:#f3c47a;color:#9a3412}
+.panel .note.warn b{color:#7c2d12}
+/* 소제목: 튜토리얼처럼 왼쪽 막대로 구획 */
+.panel h3{border-left:3px solid var(--ac);padding-left:9px;margin:22px 0 10px;line-height:1.35}
+.panel h3{flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.panel h3 small{margin-left:0}
+.search{margin-bottom:14px}
+.search + .ey,.search + div > .ey{margin-top:2px}
+/* 접기 항목(표·검정 방법·기준 조정): 눌러 볼 수 있는 카드로 */
+.panel .tblbox,.panel .tune{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 13px;margin:10px 0}
+.panel .tblbox[open],.panel .tune[open]{padding-bottom:12px;background:#fbfdfd}
+.panel .tblbox>summary,.panel .tune>summary{cursor:pointer;color:var(--ac);font-weight:700;font-size:13px;padding:10px 0;list-style:none;display:flex;align-items:center;gap:6px}
+.panel .tblbox>summary::-webkit-details-marker,.panel .tune>summary::-webkit-details-marker{display:none}
+.panel .tblbox>summary::after,.panel .tune>summary::after{content:"▾";margin-left:auto;font-size:12px}
+.panel .tblbox[open]>summary::after,.panel .tune[open]>summary::after{content:"▴"}
+.panel .tblbox>summary:hover,.panel .tune>summary:hover{color:#0b5e57}
+/* 숫자 카드·발견 줄: 카드 모서리를 키워 묶음이 한눈에 */
+.kpi{gap:10px}
+.kpi div{border-radius:14px;padding:11px 13px;border:1px solid #e6eeee}
+.find{border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:8px 0;background:#fff}
+.find b{font-size:18px}
+/* 지표 목록 */
+.members{gap:0 14px}
+.members button{padding:6px 2px}
+.gcard{border-radius:14px}
+.q{border-radius:0 12px 12px 0}
 /* 역 성격 */
 .tchip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--g) 14%,#fff);color:color-mix(in srgb,var(--g) 78%,#000);border:0;cursor:pointer;white-space:nowrap}
 .tchip i{width:8px;height:8px;border-radius:50%;background:var(--g)}
