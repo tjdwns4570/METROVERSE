@@ -195,6 +195,21 @@ ul.sum li b:first-child{display:block;color:var(--ink);font-size:12px}
 .members button{padding:6px 2px}
 .gcard{border-radius:14px}
 .q{border-radius:0 12px 12px 0}
+/* 메인: 질문 한 줄 + 읽는 법 */
+.panel p.ask{font-size:16px;line-height:1.5;color:var(--ink);margin:6px 0 12px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.how div{border:1px solid var(--line);border-radius:14px;padding:11px 10px 10px;font-size:12px;color:var(--ink2);line-height:1.4;text-align:center;background:#fff}
+.how b{display:block;font-size:13.5px;color:var(--ink);margin:6px 0 2px}
+.how i{display:block;margin:0 auto;border-radius:50%;background:var(--ac)}
+.how .d1{width:14px;height:14px;margin:4px auto}
+.how .d2{width:14px;height:14px;background:linear-gradient(90deg,#283593 33%,#8a5cc7 33% 66%,#d4a017 66%);border-radius:7px;width:30px;height:14px;margin:4px auto}
+.how .d3{width:22px;height:22px;background:#bfe3de;border:3px solid var(--ac)}
+a.btn{color:var(--ink)}
+a.btn.p{color:#fff}
+.panel p.hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+/* 접어 둔 소개 글 */
+.panel .lead-more{margin:6px 0 12px}
+.panel .lead-more>p{margin:0 0 10px;font-size:13px}
 /* 역 성격 */
 .tchip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--g) 14%,#fff);color:color-mix(in srgb,var(--g) 78%,#000);border:0;cursor:pointer;white-space:nowrap}
 .tchip i{width:8px;height:8px;border-radius:50%;background:var(--g)}
@@ -322,7 +337,13 @@ body.playing .legend{display:none}
     <div class="ey">지하철 데이터로 읽는 서울의 생활 패턴</div>
     <h1>같은 지하철,<br><span>서로 다른 하루</span></h1>
     <div class="who">박성준 · 이민재 · 데이터사이언스 웹 튜토리얼</div>
-    <p>이 사이트가 묻는 질문은 하나입니다. <b>어떤 역들이 비슷한 하루를 보내고, 왜 그런가?</b> 지도 위 점 하나가 역 하나입니다. 색은 시간대별 승하차 모양이 비슷한 역끼리 같고, 아래에서 연도를 바꾸면 그해의 모습으로 다시 그립니다.</p>
+    <p class="ask"><b>어떤 역들이 비슷한 하루를 보내고, 왜 그런가?</b></p>
+    <div class="how">
+      <div><i class="d1"></i><b>점 하나</b>역 하나</div>
+      <div><i class="d2"></i><b>같은 색</b>비슷한 하루 모양</div>
+      <div><i class="d3"></i><b>점 크기</b>하루 이용량</div>
+    </div>
+    <p class="hint">아래 연도 막대를 누르면 그해 모습으로 바뀝니다.</p>
     <button class="btn p" data-go="explore">역 탐험하기 →</button><a class="btn" href="tutorial.html" style="text-decoration:none">분석 과정 배우기</a><button class="btn" data-play>▶ 하루 재생</button>
     <div class="kpi" id="kpi"></div>
     <div id="finds"></div>
@@ -495,6 +516,7 @@ body.playing .legend{display:none}
     "data/map/k_select.js",
     "data/map/test.js",
     "data/map/context.js",
+    "assets/panel-polish.js",   // 긴 설명 글 접기 (패널 DOM만 다룸)
     "assets/map-app.js"   // 앱은 항상 마지막 (위 자료를 모두 읽은 뒤 실행)
   ].forEach(function (f) { document.write('<script src="' + f + "?v=" + v + '"><\/script>'); });
 })();
