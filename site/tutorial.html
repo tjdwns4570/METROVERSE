@@ -102,9 +102,10 @@ p code,li code,td code{background:var(--soft);border:1px solid var(--line);borde
 pre{background:#f7f7f7;color:#1f1f1f;border:1px solid #dadce0;border-left:3px solid #9aa0a6;border-radius:10px;padding:14px 18px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0 0 22px;font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}
 pre code{font-family:inherit}
 .src+pre{border-radius:0 0 10px 10px}
-pre.cell-shell{background:#fbfbfb;border-left-color:#1a73e8}
-.t-kw{color:#af00db}.t-kd{color:#0000ff}.t-str{color:#a31515}.t-com{color:#008000}.t-num{color:#098658}
-.t-fn,.t-bi,.t-call{color:#795e26}.t-cls{color:#267f99}.t-dec{color:#af00db}.t-self{color:#001080}
+pre.cell-shell{background:#fbfbfb}
+/* 색은 세 가지만: 키워드(사이트 강조색) · 문자열 · 주석(회색). 나머지는 기본 글자색 */
+.t-kw,.t-kd,.t-dec{color:#0f766e;font-weight:600}.t-str{color:#9a5b13}.t-com{color:#8a949c;font-style:italic}
+.t-num,.t-fn,.t-bi,.t-call,.t-cls,.t-self{color:inherit}
 
 /* 그림·표 */
 figure{margin:26px 0;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
