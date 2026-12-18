@@ -134,5 +134,5 @@ python -m pytest analysis/tests   # 통계 함수 점검
 
 | 이름 | 역할 |
 |------|------|
-| 박성준 ([@tjdwns4570](https://github.com/tjdwns4570)) | |
-| 이민재 ([@Dove5518](https://github.com/Dove5518)) | |
+| 박성준 ([@tjdwns4570](https://github.com/tjdwns4570)) | 구현 |
+| 이민재 ([@Dove5518](https://github.com/Dove5518)) | 구현 |
