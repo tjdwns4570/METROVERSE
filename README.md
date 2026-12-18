@@ -71,7 +71,7 @@ METROVERSE/
 │   ├── pipeline_type.py       #   규칙 성격 분류 — 패턴 그룹과 대조용 (site/data/map/type.*)
 │   ├── pipeline_hypothesis.py #   가설 검정 — 블록 부호 뒤집기·bootstrap CI (site/data/map/test.*)
 │   ├── tests/                 #   통계 함수 테스트 (pytest)
-│   ├── pipeline.py            #   일별 자료 단일 파이프라인 (site/data/summary.json, stations/, 디자인 시안용)
+│   ├── analysis.ipynb         #   탐색·군집·가설 검정 노트북
 │   ├── export_data.py         #   자료 묶음 zip 만들기
 │   └── export_readme.md       #   자료 묶음 설명서
 ├── data/
@@ -81,8 +81,7 @@ METROVERSE/
 ├── site/                      # 웹사이트 (HTML/CSS/JS + Leaflet)
 │   ├── index.html             #   메인 사이트
 │   ├── assets/                #   스크립트·스타일·바탕 지도
-│   ├── data/                  #   사이트가 읽는 결과 파일 (map/, stations/)
-│   └── designs/               #   화면 디자인 시안 (A 에디토리얼, B 대시보드, 지도)
+│   └── data/                  #   사이트가 읽는 결과 파일 (map/)
 ├── requirements.txt
 └── README.md
 ```
@@ -100,7 +99,6 @@ cd METROVERSE
 ```
 
 **웹사이트 보기** — `site/index.html`을 브라우저로 바로 열면 됩니다(지도 라이브러리를 CDN에서 받으므로 인터넷 필요).
-디자인 시안(`site/designs/`)은 `fetch`로 자료를 읽으므로 로컬 서버로 엽니다.
 
 ```bash
 cd site
