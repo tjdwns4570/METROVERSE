@@ -89,7 +89,7 @@
 
 ## 정리 (여유 있을 때)
 
-- [ ] 디자인 시안용 `analysis/pipeline.py`, `site/data/stations/`, `site/designs/`, `site/designs.zip` 정리 여부 결정
+- [x] 디자인 시안용 `analysis/pipeline.py`, `site/data/stations/`, `site/designs/`와 옛 `mv-*` 파일 삭제 (사이트에서 쓰지 않음을 확인)
 - [ ] `.venv` 다시 만들기 (현재 폴더 없음): `python -m venv .venv` → `pip install -r requirements.txt`
 - [ ] ⚠️ 지도·하루 재생 기능은 더 늘리지 않기 (기획안상 확장 범위)
 
