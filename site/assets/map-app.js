@@ -1085,13 +1085,15 @@
 
   function aboutHTML() {
     const L0 = M.meta.log, mt = M.meta.metrics;
-    return `<h3>데이터</h3><p>${M.meta.source}. 기간 ${M.meta.period[0].slice(0, 4)}.${M.meta.period[0].slice(4)} ~ ${M.meta.period[1].slice(0, 4)}.${M.meta.period[1].slice(4)} (${L0.months}개월). 1~9호선(9호선 2·3단계 포함) 가운데 <b>서울 소재 ${M.meta.n_stations}개 역</b>(호선별). 바탕 지도: 통계청 센서스용 행정구역경계(2013), 한강·하천과 역 좌표: © OpenStreetMap contributors.</p>
-      <h3>정제</h3><ul><li>같은 달이 두 번 들어 있던 ${L0.duplicate_months.join(", ")} 자료 ${fmt(L0.duplicate_rows)}행 제거 (값이 같음 확인).</li><li>역 이름 변경 통일: ${L0.renamed.join(", ")}. 괄호 속 부역명은 뺐습니다.</li><li>'9호선2단계'(2016–2018)와 '9호선2~3단계'(2018.12~)는 9호선으로 합쳤습니다.</li><li>서울 밖 역 제외: ${L0.outside_seoul.join(", ")}.</li><li>승차 또는 하차 한쪽만 기록된 역(${L0.one_sided.join(", ")})은 그룹을 매기지 않고 점선 원으로 표시합니다.</li></ul>
-      <h3>방법</h3><p>역·연도마다 관측한 달의 합을 그 달들의 날 수로 나눠 시간대별 하루 평균(24시간 × 승차·하차)을 만들고, 하루 합이 1이 되도록 나눠 <b>규모를 뺀 모양</b>만 남겼습니다. 2016–2026년의 모든 역·연도(6개월 이상 관측)를 함께 k-평균으로 학습해 그룹 중심을 고정한 뒤, 해마다 가장 가까운 중심에 배정합니다.</p>
+    return `<div class="kpis"><div><b>${L0.months}개월</b><span>${M.meta.period[0].slice(0, 4)}.${M.meta.period[0].slice(4)} ~ ${M.meta.period[1].slice(0, 4)}.${M.meta.period[1].slice(4)}</span></div><div><b>${M.meta.n_stations}개</b><span>서울 소재 역(호선별)</span></div><div><b>k = ${K}</b><span>패턴 그룹 수</span></div><div><b>${fmt(L0.raw_rows)}행</b><span>월 자료 원본</span></div></div>
+      <div class="toc" id="aboutToc"></div>
+      <h3>데이터</h3><ul><li><b>출처</b> ${M.meta.source}</li><li><b>기간</b> ${M.meta.period[0].slice(0, 4)}.${M.meta.period[0].slice(4)} ~ ${M.meta.period[1].slice(0, 4)}.${M.meta.period[1].slice(4)} (${L0.months}개월)</li><li><b>범위</b> 1~9호선(9호선 2·3단계 포함) 가운데 <b>서울 소재 ${M.meta.n_stations}개 역</b>(호선별)</li><li><b>바탕 지도</b> 통계청 센서스용 행정구역경계(2013), 한강·하천과 역 좌표: © OpenStreetMap contributors</li></ul>
+      <h3>정제</h3><ul><li>같은 달이 두 번 들어 있던 ${L0.duplicate_months.join(", ")} 자료 ${fmt(L0.duplicate_rows)}행 제거 (값이 같음 확인).</li><li>역 이름 변경 통일: ${L0.renamed.join(", ")}. 괄호 속 부역명은 뺐습니다.</li><li>'9호선2단계'(2016–2018)와 '9호선2~3단계'(2018.12~)는 9호선으로 합쳤습니다.</li><li>서울 밖 역 ${L0.outside_seoul.length}곳 제외 <details class="tblbox"><summary>목록 보기</summary>${L0.outside_seoul.join(", ")}</details></li><li>승차 또는 하차 한쪽만 기록된 역(${L0.one_sided.join(", ")})은 그룹을 매기지 않고 점선 원으로 표시합니다.</li></ul>
+      <h3>방법</h3><ol><li>역·연도마다 관측한 달의 합을 그 달들의 날 수로 나눠 시간대별 하루 평균(24시간 × 승차·하차)을 만듭니다.</li><li>하루 합이 1이 되도록 나눠 <b>규모를 뺀 모양</b>만 남깁니다.</li><li>2016–2026년의 모든 역·연도(6개월 이상 관측)를 함께 k-평균으로 학습해 그룹 중심을 고정합니다.</li><li>해마다 가장 가까운 중심에 배정합니다.</li></ol>
       ${kselHTML(mt)}
       ${WK ? weekAbout() : ""}
       ${qualityHTML()}
-      <h3>한계</h3><p>지도·탐험·하루 재생은 월 합계 자료라 <b>평일과 주말이 섞인 하루 평균</b>입니다. 평일·주말 비교는 날짜별 자료(${WY[0]}–${WY[WY.length - 1]})로 따로 했습니다. 1~8호선은 시간대까지, 9호선은 하루 합계만 비교하며 2025년 이후는 나누지 못했습니다. 교통카드 기준이며 역 개찰구의 승하차 기록이라 환승객과 열차 안 혼잡도는 담기지 않습니다. 개인의 이동 목적이나 지역의 확정적 유형을 뜻하지 않으며, 연관성은 원인을 입증하지 않습니다. 2026년은 ${yLabel(2026) || "1–12월"} 자료입니다. 개통한 해의 첫 달은 개통일 전 날짜까지 나눠 실제보다 낮게 나올 수 있습니다.</p>`;
+      <h3>한계</h3><ul><li>지도·탐험·하루 재생은 월 합계 자료라 <b>평일과 주말이 섞인 하루 평균</b>입니다. 평일·주말 비교는 날짜별 자료(${WY[0]}–${WY[WY.length - 1]})로 따로 했습니다.</li><li>1~8호선은 시간대까지, 9호선은 하루 합계만 비교하며 2025년 이후는 나누지 못했습니다.</li><li>교통카드 기준이며 역 개찰구의 승하차 기록이라 <b>환승객과 열차 안 혼잡도는 담기지 않습니다.</b></li><li>개인의 이동 목적이나 지역의 확정적 유형을 뜻하지 않으며, <b>연관성은 원인을 입증하지 않습니다.</b></li><li>2026년은 ${yLabel(2026) || "1–12월"} 자료입니다. 개통한 해의 첫 달은 개통일 전 날짜까지 나눠 실제보다 낮게 나올 수 있습니다.</li></ul>`;
   }
 
   function weekAbout() {
@@ -1152,7 +1154,13 @@
     if (e.key === "ArrowLeft") { S.hour = (S.hour + NH - 1) % NH; renderPlay(); }
     if (e.key === "Escape") stopPlay();
   });
-  $("#openAbout").onclick = () => { $("#aboutBody").innerHTML = aboutHTML(); $("#about").classList.add("open"); };
+  $("#openAbout").onclick = () => {
+    $("#aboutBody").innerHTML = aboutHTML();
+    // 맨 위 목차: 소제목마다 바로가기 칩을 만든다
+    const toc = $("#aboutToc");
+    if (toc) toc.innerHTML = [...$("#aboutBody").querySelectorAll("h3")].map((h, i) => { h.id = "ab" + i; return `<a href="#ab${i}">${h.textContent}</a>`; }).join("");
+    $("#about").classList.add("open");
+  };
   $("#closeAbout").onclick = () => $("#about").classList.remove("open");
   map.on("zoomend", () => renderMap());
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { map.invalidateSize(); if (S.playing) drawTimeline(); renderPanel(); }, 150); });
