@@ -29,6 +29,8 @@ button,input,select{font:inherit;color:inherit}
 .menu{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
 .menu button{border:0;background:none;padding:6px 11px;border-radius:8px;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
 .menu button:hover{background:var(--soft)}
+.menu a{padding:6px 11px;border-radius:8px;font-size:13.5px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.menu a:hover{background:var(--soft)}
 .menu button.on{background:var(--acs);color:var(--ac);font-weight:700}
 .auxbtn{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
 .auxbtn:hover{border-color:var(--ac);color:var(--ac)}
@@ -109,7 +111,7 @@ select{font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radi
 .story summary::-webkit-details-marker{display:none}
 .story summary::after{content:"▾";margin-left:auto;color:var(--ac);flex:none}
 .story[open] summary::after{content:"▴"}
-.story .tl{background:var(--acs);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 10px}
+.story .tl{background:var(--acs);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 10px;height:auto;position:static}
 .story .steps{gap:10px;margin-top:0}
 .story .steps div{border:0;border-left:3px solid #bfe3de;border-radius:0 10px 10px 0;background:#f7fafa;padding:10px 13px 11px;line-height:1.7;font-size:13.5px;color:var(--ink2)}
 .story .steps div b{display:inline;font-size:inherit;color:var(--ink)}
@@ -129,6 +131,24 @@ select{font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radi
 .story-intro{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 12px;font-size:12.5px}
 .story-intro span{background:var(--soft,#f5f8f8);border:1px solid var(--line);border-radius:99px;padding:2px 11px;font-weight:700;color:var(--ink)}
 .story-intro i{font-style:normal;color:var(--muted)}
+/* 이야기 안의 막대 비교 */
+.vz{margin:12px 0 8px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.vz .cap{font-size:11.5px;font-weight:800;color:var(--muted);margin:2px 0 8px}
+.vz .cap:not(:first-child){margin-top:14px}
+.vz .r{display:grid;grid-template-columns:92px 1fr 58px;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.vz .r .l{font-weight:700;color:var(--ink)}
+.vz .r a{color:var(--ac);text-decoration:underline;text-underline-offset:2px}
+.vz .r i{display:block;height:12px;border-radius:6px;width:var(--w);background:#cdd5db}
+.vz .r.hi i{background:var(--ac)}
+.vz .r.dn i{background:#e0975a}
+.vz .r.dn b{color:#b45309}
+.vz .r b{text-align:right;font-variant-numeric:tabular-nums}
+/* 한계·다음 질문은 한 번 더 눌러야 열린다 */
+.story .more{margin-top:10px;border-top:1px dashed var(--line);padding:0}
+.story .more>summary{font-size:13px;font-weight:700;color:var(--ac);padding:10px 0 4px}
+.story .more:not([open])>summary::after{content:"▾"}
+.story .more[open]>summary::after{content:"▴"}
+.story .more>.steps{margin-top:8px}
 .legend .lrow{display:flex;align-items:center;gap:7px;padding:2.5px 2px;font-size:12px}
 .legend .lrow span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .legend-line .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -261,7 +281,7 @@ body.playing .legend{display:none}
   <button class="brand" data-go="main">METROVERSE</button>
   <nav class="menu" id="menu">
     <button data-go="main">메인</button><button data-go="explore">데이터 탐험</button><button data-go="groups">패턴 그룹</button>
-    <button data-go="compare">패턴 비교</button><button data-go="stories">발견한 이야기</button><button data-go="tutorial">튜토리얼</button>
+    <button data-go="compare">패턴 비교</button><button data-go="stories">발견한 이야기</button><a href="tutorial.html">튜토리얼</a>
   </nav>
   <button class="auxbtn" id="openAbout">출처·방법·한계</button>
 </header>
@@ -273,7 +293,7 @@ body.playing .legend{display:none}
     <h1>같은 지하철,<br><span>서로 다른 하루</span></h1>
     <div class="who">박성준 · 이민재 · 데이터사이언스 웹 튜토리얼</div>
     <p>이 사이트가 묻는 질문은 하나입니다. <b>어떤 역들이 비슷한 하루를 보내고, 왜 그런가?</b> 지도 위 점 하나가 역 하나입니다. 색은 시간대별 승하차 모양이 비슷한 역끼리 같고, 아래에서 연도를 바꾸면 그해의 모습으로 다시 그립니다.</p>
-    <button class="btn p" data-go="explore">역 탐험하기 →</button><button class="btn" data-go="tutorial">분석 과정 배우기</button><button class="btn" data-play>▶ 하루 재생</button>
+    <button class="btn p" data-go="explore">역 탐험하기 →</button><a class="btn" href="tutorial.html" style="text-decoration:none">분석 과정 배우기</a><button class="btn" data-play>▶ 하루 재생</button>
     <div class="kpi" id="kpi"></div>
     <div id="finds"></div>
   </section>
@@ -301,63 +321,88 @@ body.playing .legend{display:none}
   <section class="view" data-view="stories">
     <div class="ey">05 · 발견한 이야기</div>
     <h2>예상과 다른 역은 왜?</h2>
-    <p>분석 결과에서 예상과 어긋난 사례를 세 가지 골랐습니다. 숫자는 모두 이 사이트의 자료에서 계산했고, 링크를 누르면 그 해·그 역으로 지도가 열립니다.</p>
-    <div class="story-intro"><span>발견</span><i>→</i><span>근거 확인</span><i>→</i><span>지역 맥락</span><i>→</i><span>다른 설명·한계</span><i>→</i><span>다음 질문</span></div>
+    <p>분석 결과와 어긋난 사례 세 가지입니다. 이름이나 숫자를 누르면 그 해·그 역으로 지도가 열립니다.</p>
+    <div class="story-intro"><span>발견</span><i>→</i><span>근거</span><i>→</i><span>지역 맥락</span><i>→</i><span>한계·다음 질문</span></div>
 
     <details class="story" open><summary>① 평일엔 주거지, 주말엔 목적지 — 산 입구 역</summary>
       <div class="tl">서울 전체는 주말 아침 하차가 14.3%p 줄지만, 산 입구 역 5곳은 거꾸로 늘어납니다.</div>
-      <div class="steps">
-        <div><b>01 발견</b>학기 중(2022–2024) 서울 전체는 주말 아침(07–10시) 하차 비중이 평일보다 <b>14.3%p 낮습니다</b>. 그런데 1~8호선 257곳 가운데 8곳은 거꾸로 주말 쪽이 높습니다.
-          <ul><li>257곳을 한꺼번에 검정한 것을 감안해 Bonferroni 보정(p × 257)을 해도 0.05 아래인 역은 <b>5곳</b>이고, 다섯 곳 모두 산 입구 역입니다.</li></ul>
-          <span class="kv"><span><b>+4.8%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=6-독바위">독바위</a></span><span><b>+3.3%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=7-도봉산">도봉산</a></span><span><b>+2.4%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=4-불암산">불암산</a></span><span><b>+1.9%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=7-수락산">수락산</a></span><span><b>+1.0%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=3-구파발">구파발</a></span></span></div>
-        <div><b>02 근거 확인</b>다섯 곳 모두 2024년 <b>F그룹(아침 승차·저녁 하차 집중형)</b>입니다. 평일에는 아침에 타고 나가는 역인데, 주말에는 아침에 내리는 사람의 몫이 커집니다.
-          <ul><li>2024년 전체 하루 평균으로 봐도 07–10시 하차 비중이 독바위 8.7% → 12.2%, 도봉산 11.2% → 15.3%로 오릅니다.</li><li>다만 주말 이용 인원이 평일보다 많은 것은 아닙니다(평일의 65~74%).</li></ul>
-          바뀐 것은 양이 아니라 <b>언제 내리는가</b>입니다.</div>
-        <div><b>03 지역 맥락</b>
-          <ul><li>역이 있는 행정동의 일자리는 주민의 20~29%에 그칩니다(종사자밀도비 20.0~29.2).</li><li>1km 안에 대학 캠퍼스도 없습니다.</li><li>다섯 역은 모두 북한산·도봉산·수락산·불암산의 등산로 입구와 가깝습니다.</li></ul>
-          그래서 주말 아침에 이 역에 내리는 사람은 일하러 오는 사람일 가능성이 낮습니다.</div>
-        <div class="warn"><b>04 다른 설명·한계</b>
-          <ul><li>교통카드 자료에는 이동 목적이 없으므로 "등산객"은 <b>해석</b>입니다.</li><li>검정은 봄·가을 학기 달만 썼는데 이때가 등산철이기도 해서, 계절의 영향이 섞였을 수 있습니다.</li><li>주말 쪽이 높은 나머지 세 곳(신정네거리 +0.3%p, 마천 +0.2%p, 용마산 +0.2%p)은 차이가 작고 보정하면 유의하지 않아, 산 입구 다섯 곳과는 크기가 다른 현상입니다.</li></ul></div>
-        <div class="next"><b>05 다음 질문</b>
-          <ul><li>방학 달(여름·겨울)에도 주말 아침이 거꾸로일까?</li><li>비슷한 역이 다른 산 근처에도 있을까? (북한산우이 등 경전철역은 자료에 없습니다.)</li></ul></div>
+      <div class="vz"><div class="cap">주말 − 평일, 아침(07–10시) 하차 비중 (%p)</div>
+        <div class="r dn"><span class="l">서울 전체</span><i style="--w:95.3%"></i><b>−14.3</b></div>
+        <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=6-독바위">독바위</a></span><i style="--w:32%"></i><b>+4.8</b></div>
+        <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=7-도봉산">도봉산</a></span><i style="--w:22%"></i><b>+3.3</b></div>
+        <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=4-불암산">불암산</a></span><i style="--w:16%"></i><b>+2.4</b></div>
+        <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=7-수락산">수락산</a></span><i style="--w:12.7%"></i><b>+1.9</b></div>
+        <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=3-구파발">구파발</a></span><i style="--w:6.7%"></i><b>+1.0</b></div>
       </div>
+      <div class="steps">
+        <div><b>01 발견</b>1~8호선 257곳 중 8곳은 주말 쪽이 높습니다. 여러 번 검정한 것을 보정(Bonferroni)해도 유의한 <b>5곳은 모두 산 입구 역</b>입니다.</div>
+        <div><b>02 근거 확인</b>다섯 곳 모두 2024년 <b>F그룹</b>(아침 승차·저녁 하차 집중형)입니다. 바뀐 것은 양이 아니라 <b>언제 내리는가</b>입니다.
+          <span class="kv"><span><b>8.7→12.2%</b>독바위</span><span><b>11.2→15.3%</b>도봉산</span><span><b>65~74%</b>평일 대비 주말 인원</span></span></div>
+        <div><b>03 지역 맥락</b>동네 일자리는 주민의 20~29%이고 1km 안에 대학도 없습니다. 모두 등산로 입구 가까이라, 주말 아침에 내리는 사람은 일하러 오는 사람일 가능성이 낮습니다.</div>
+      </div>
+      <details class="more"><summary>한계와 다음 질문 보기</summary>
+        <div class="steps">
+          <div class="warn"><b>04 다른 설명·한계</b>
+            <ul><li>교통카드 자료에는 이동 목적이 없으므로 "등산객"은 <b>해석</b>입니다.</li><li>검정은 봄·가을 학기 달만 썼는데 이때가 등산철이기도 해서 계절의 영향이 섞였을 수 있습니다.</li><li>주말 쪽이 높은 나머지 세 곳(신정네거리 +0.3%p, 마천 +0.2%p, 용마산 +0.2%p)은 차이가 작고 보정하면 유의하지 않습니다.</li></ul></div>
+          <div class="next"><b>05 다음 질문</b>
+            <ul><li>방학 달(여름·겨울)에도 주말 아침이 거꾸로일까?</li><li>비슷한 역이 다른 산 근처에도 있을까? (북한산우이 등 경전철역은 자료에 없습니다.)</li></ul></div>
+        </div>
+      </details>
     </details>
 
     <details class="story"><summary>② 회사가인데 왜 A가 아닐까 — 강남·서울역</summary>
       <div class="tl">규칙으로는 ‘회사가’인 강남·서울역이 A그룹이 아니라 C그룹입니다. 특히 서울역은 동네 일자리 수로도 설명되지 않습니다.</div>
-      <div class="steps">
-        <div><b>01 발견</b>처음에 정한 규칙으로 2024년 '회사가'인 역 45곳 가운데 22곳이 A그룹(아침 하차·저녁 승차 집중형)에, 17곳이 C그룹에 들어갔습니다.
-          <span class="kv"><span><b>45곳</b>회사가 규칙</span><span><b>22곳</b>A그룹</span><span><b>17곳</b>C그룹</span></span>
-          규칙과 그룹이 어긋난 80곳 가운데 평일 이용이 가장 많은 두 곳, <a href="index.html?v=explore&amp;y=2024&amp;st=2-강남">강남</a>과 <a href="index.html?v=explore&amp;y=2024&amp;st=1-서울역">서울역</a>은 <b>C그룹(아침 하차·낮 활동형)</b>입니다.</div>
-        <div><b>02 근거 확인</b>
-          <ul><li><b>06–09시 하차 몫</b>: 강남 11.3%, 서울역 12.6%로 A 중심(19.1%)보다 작고 C 중심(11.9%)과 비슷합니다.</li><li><b>10–17시 몫</b>: 강남 34.0%, 서울역 38.4%로 A 중심(30.3%)보다 큽니다.</li><li><b>곡선 전체</b>: C 중심과의 차이(강남 0.07, 서울역 0.07)가 A 중심과의 차이(0.12, 0.15)보다 작습니다.</li><li><b>주말 이용</b>: 서울역은 평일의 76%로 C그룹 중앙값(68%)에 가깝고 A그룹 중앙값(44%)과는 멉니다. 강남은 55%로 두 그룹 사이입니다.</li></ul></div>
-        <div><b>03 지역 맥락</b>역이 있는 동의 종사자밀도비(주민 100명당 일자리)는 2024년 그룹별 중앙값이 A 516, C 336입니다.
-          <ul><li><b>강남</b>(서초2동)은 331로 C그룹과 거의 같아, 동네 일자리 수로 봐도 C에 가까운 역입니다.</li><li><b>서울역</b>(회현동)은 1,163으로 A그룹 중앙값보다도 두 배 넘게 큽니다.</li></ul>
-          <b>서울역은 일자리 수만 보면 A에 들어갈 것 같은데 C</b>라서, 동네의 일자리 수만으로는 설명되지 않습니다.</div>
-        <div class="warn"><b>04 다른 설명·한계</b>
-          <ul><li>출근 말고도 낮과 주말에 찾아오는 사람이 많은 역일 수 있습니다. 서울역은 KTX·공항철도·광역버스로 갈아타는 사람이, 강남은 상가·학원을 찾는 사람이 낮 시간 몫을 키웠을 수 있습니다.</li><li>다만 이 자료에는 상업시설·환승 정보가 없어 확인하지 못했습니다.</li><li>강남역은 강남구·서초구 경계에 있어, 역 좌표가 놓인 동 하나로 이용권을 대표하기 어렵습니다.</li></ul></div>
-        <div class="next"><b>05 다음 질문</b>
-          <ul><li>상업시설이나 환승 인원 자료를 더하면 C그룹의 낮 활동을 설명할 수 있을까?</li><li>규칙과 그룹이 어긋난 나머지 78곳에도 같은 설명이 맞을까?</li></ul>
-          <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
+      <div class="vz"><div class="cap">06–09시 하차 몫 (%)</div>
+        <div class="r hi"><span class="l">강남</span><i style="--w:56.5%"></i><b>11.3</b></div>
+        <div class="r hi"><span class="l">서울역</span><i style="--w:63%"></i><b>12.6</b></div>
+        <div class="r neg"><span class="l">A 중심</span><i style="--w:95.5%"></i><b>19.1</b></div>
+        <div class="r neg"><span class="l">C 중심</span><i style="--w:59.5%"></i><b>11.9</b></div>
+        <div class="cap">10–17시 몫 (%)</div>
+        <div class="r hi"><span class="l">강남</span><i style="--w:88.5%"></i><b>34.0</b></div>
+        <div class="r hi"><span class="l">서울역</span><i style="--w:100%"></i><b>38.4</b></div>
+        <div class="r neg"><span class="l">A 중심</span><i style="--w:78.9%"></i><b>30.3</b></div>
       </div>
+      <div class="steps">
+        <div><b>01 발견</b>처음 정한 규칙으로 2024년 ‘회사가’인 45곳 중 22곳은 A그룹, 17곳은 C그룹입니다. 규칙과 어긋난 80곳 중 평일 이용이 가장 많은 <a href="index.html?v=explore&amp;y=2024&amp;st=2-강남">강남</a>과 <a href="index.html?v=explore&amp;y=2024&amp;st=1-서울역">서울역</a>은 <b>C그룹(아침 하차·낮 활동형)</b>입니다.
+          <span class="kv"><span><b>45곳</b>회사가 규칙</span><span><b>22곳</b>A그룹</span><span><b>17곳</b>C그룹</span></span></div>
+        <div><b>02 근거 확인</b>위 그래프처럼 아침 몫은 C 중심과 비슷하고 낮 몫은 A 중심보다 큽니다. 곡선 전체 차이도 C 중심과 더 가깝습니다(강남·서울역 모두 0.07, A 중심과는 0.12·0.15). 서울역의 주말 이용은 평일의 76%로 C그룹 중앙값(68%)에 가깝습니다.</div>
+        <div><b>03 지역 맥락</b>종사자밀도비(주민 100명당 일자리)의 2024년 중앙값은 A 516, C 336입니다. 강남(서초2동)은 331로 C와 같지만, 서울역(회현동)은 <b>1,163으로 A보다 두 배 넘게 커서</b> 동네 일자리 수만으로는 설명되지 않습니다.</div>
+      </div>
+      <details class="more"><summary>한계와 다음 질문 보기</summary>
+        <div class="steps">
+          <div class="warn"><b>04 다른 설명·한계</b>
+            <ul><li>출근 말고도 낮과 주말에 찾아오는 사람이 많은 역일 수 있습니다. 서울역은 KTX·공항철도·광역버스 환승이, 강남은 상가·학원 방문이 낮 시간 몫을 키웠을 수 있습니다.</li><li>이 자료에는 상업시설·환승 정보가 없어 확인하지 못했습니다.</li><li>강남역은 강남구·서초구 경계에 있어, 역 좌표가 놓인 동 하나로 이용권을 대표하기 어렵습니다.</li></ul></div>
+          <div class="next"><b>05 다음 질문</b>
+            <ul><li>상업시설이나 환승 인원 자료를 더하면 C그룹의 낮 활동을 설명할 수 있을까?</li><li>규칙과 어긋난 나머지 78곳에도 같은 설명이 맞을까?</li></ul>
+            <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
+        </div>
+      </details>
     </details>
 
     <details class="story"><summary>③ 코로나 2년, 잠시 다른 그룹이 된 역들</summary>
       <div class="tl">2019 → 2021년 사이 37곳이 그룹을 옮겼고, 그중 24곳은 2024년에 원래 그룹으로 돌아왔습니다.</div>
+      <div class="vz"><div class="cap">명동역 하루 평균 이용 (명)</div>
+        <div class="r neg"><span class="l"><a href="index.html?v=explore&amp;y=2019&amp;st=4-명동">2019 · C그룹</a></span><i style="--w:100%"></i><b>79,679</b></div>
+        <div class="r hi"><span class="l"><a href="index.html?v=explore&amp;y=2021&amp;st=4-명동">2021 · A그룹</a></span><i style="--w:37.3%"></i><b>29,709</b></div>
+        <div class="r neg"><span class="l"><a href="index.html?v=explore&amp;y=2024&amp;st=4-명동">2024 · C그룹</a></span><i style="--w:88.5%"></i><b>70,531</b></div>
+      </div>
       <div class="steps">
         <div><b>01 발견</b>2019년과 2021년 모두 그룹이 매겨진 294곳 가운데 <b>37곳</b>이 그룹을 옮겼습니다.
           <span class="kv"><span><b>37곳</b>그룹 이동 (294곳 중)</span><span><b>10곳</b>C → A (가장 많은 이동)</span><span><b>24곳</b>2024년에 복귀</span></span></div>
-        <div><b>02 근거 확인</b>
-          <ul><li><b>명동</b>은 <a href="index.html?v=explore&amp;y=2019&amp;st=4-명동">2019년</a> C그룹, 하루 79,679명이었다가 <a href="index.html?v=explore&amp;y=2021&amp;st=4-명동">2021년</a>에 A그룹, 29,709명(−63%)이 되었습니다. 이때 06–09시 하차 몫은 8.6% → 15.9%로 두 배 가까이 커졌습니다. <a href="index.html?v=explore&amp;y=2024&amp;st=4-명동">2024년</a>에는 70,531명, 9.4%로 다시 C그룹입니다.</li><li>안국·서초·봉은사도 C → A → C를 거쳤습니다.</li><li>대학과 가까운 숭실대입구(숭실대 287m)·상도·월곡은 E → F → E로 움직였습니다.</li></ul></div>
-        <div><b>03 지역 맥락</b>명동이 있는 동은 일자리가 주민의 약 34배(종사자밀도비 3,357)인 곳입니다. 2021년에도 일하러 오는 사람은 계속 왔지만, 쇼핑·관광처럼 미룰 수 있는 방문이 크게 줄면서 출근 모양만 두드러진 것으로 볼 수 있습니다. 튜토리얼 03단계에서 본 "서울 전체의 아침 하차 비중이 2020년에 올랐다"는 관찰과 같은 방향입니다.</div>
-        <div class="warn"><b>04 다른 설명·한계</b>
-          <ul><li>그룹은 고정된 중심 가운데 가장 가까운 곳으로 정하므로, 원래 경계에 가까웠던 역은 작은 변화로도 그룹이 바뀝니다.</li><li>옮긴 37곳의 2019년 경계 지표(가장 가까운 중심까지 거리 ÷ 두 번째 중심까지 거리, 1에 가까울수록 경계)는 중앙값 0.78로, 옮기지 않은 역(0.59)보다 경계에 가까웠습니다. 예를 들어 <a href="index.html?v=explore&amp;y=2019&amp;st=2-삼성">삼성</a>은 2019년 0.95로 거의 경계였고, 2020년부터 A그룹에 머물러 있습니다.</li><li>월 합계 자료라 한 해 안에서 언제 바뀌었는지는 볼 수 없습니다.</li></ul></div>
-        <div class="next"><b>05 다음 질문</b>
-          <ul><li>돌아오지 않은 13곳(삼성·언주·상봉·망원 등)에서는 무엇이 바뀌었을까?</li><li>재택근무가 자리 잡은 뒤 아침 하차 몫이 2019년보다 높게 남은 역은 어디일까?</li><li>지도 아래 연도 막대를 2019 → 2021 → 2024로 바꿔 보세요.</li></ul></div>
+        <div><b>02 근거 확인</b>명동은 이용이 −63% 줄었고, 06–09시 하차 몫은 8.6% → 15.9%로 두 배 가까이 커졌다가 2024년 9.4%로 돌아왔습니다. 안국·서초·봉은사도 C → A → C, 숭실대입구·상도·월곡은 E → F → E였습니다.</div>
+        <div><b>03 지역 맥락</b>명동이 있는 동은 일자리가 주민의 약 34배(종사자밀도비 3,357)입니다. 쇼핑·관광처럼 미룰 수 있는 방문이 줄면서 출근 모양만 두드러진 것으로 볼 수 있습니다. 튜토리얼 03단계의 "2020년에 아침 하차 비중이 올랐다"는 관찰과 같은 방향입니다.</div>
       </div>
+      <details class="more"><summary>한계와 다음 질문 보기</summary>
+        <div class="steps">
+          <div class="warn"><b>04 다른 설명·한계</b>
+            <ul><li>그룹은 고정된 중심 가운데 가장 가까운 곳으로 정하므로, 원래 경계에 가까웠던 역은 작은 변화로도 그룹이 바뀝니다.</li><li>옮긴 37곳의 2019년 경계 지표(1에 가까울수록 경계)는 중앙값 0.78로, 옮기지 않은 역(0.59)보다 경계에 가까웠습니다. 예를 들어 <a href="index.html?v=explore&amp;y=2019&amp;st=2-삼성">삼성</a>은 2019년 0.95로 거의 경계였고, 2020년부터 A그룹에 머물러 있습니다.</li><li>월 합계 자료라 한 해 안에서 언제 바뀌었는지는 볼 수 없습니다.</li></ul></div>
+          <div class="next"><b>05 다음 질문</b>
+            <ul><li>돌아오지 않은 13곳(삼성·언주·상봉·망원 등)에서는 무엇이 바뀌었을까?</li><li>재택근무가 자리 잡은 뒤 아침 하차 몫이 2019년보다 높게 남은 역은 어디일까?</li><li>지도 아래 연도 막대를 2019 → 2021 → 2024로 바꿔 보세요.</li></ul></div>
+        </div>
+      </details>
     </details>
 
-    <div class="find"><b>대조</b>처음에 사람이 정한 ‘역 성격’ 규칙(대학가·상권·회사가·주거·환승)과 데이터가 묶은 패턴 그룹은 얼마나 겹칠까? 2024년 규칙 분류 201곳 중 80곳(40%)이 어긋납니다. <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
+    <div class="find"><b>대조</b>사람이 먼저 정한 ‘역 성격’ 규칙과 데이터가 묶은 그룹이 어긋나는 역은 2024년 201곳 중 80곳(40%)입니다. <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
     <p class="note">다른 후보: 같은 이름인데 호선마다 다른 그룹인 환승역, 주말에 오히려 더 붐비는 역(패턴 비교 화면의 목록), 평일인데 주말처럼 보인 근로자의 날(튜토리얼 02단계).</p>
   </section>
 
