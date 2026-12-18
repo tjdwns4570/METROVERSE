@@ -103,14 +103,32 @@ select{font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radi
 .steps div b{display:block;color:var(--ink);font-size:13.5px}
 .steps div.todo{border-style:dashed}
 /* 발견한 이야기 카드 */
-.story{border-top:1px solid var(--line);padding:10px 0 4px}
-.story summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--ink);line-height:1.45}
-.story summary::marker{color:var(--ac)}
-.story .steps div{line-height:1.6}
-.story .steps div b{display:inline;font-size:inherit}
-.story .steps div b:first-child{display:block;font-size:13.5px}
+.story{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0;background:#fff}
+.story[open]{padding-bottom:14px;box-shadow:0 2px 10px rgba(15,118,110,.06)}
+.story summary{cursor:pointer;font-weight:800;font-size:15px;color:var(--ink);line-height:1.5;padding:13px 0;list-style:none;display:flex;gap:10px;align-items:flex-start}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"▾";margin-left:auto;color:var(--ac);flex:none}
+.story[open] summary::after{content:"▴"}
+.story .tl{background:var(--acs);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.6;color:var(--ink);margin:0 0 10px}
+.story .steps{gap:10px;margin-top:0}
+.story .steps div{border:0;border-left:3px solid #bfe3de;border-radius:0 10px 10px 0;background:#f7fafa;padding:10px 13px 11px;line-height:1.7;font-size:13.5px;color:var(--ink2)}
+.story .steps div b{display:inline;font-size:inherit;color:var(--ink)}
+.story .steps div>b:first-child{display:block;font-size:11.5px;letter-spacing:.08em;color:var(--ac);margin-bottom:3px}
+.story .steps div.warn{border-left-color:#f3d9a4;background:#fff9ee}
+.story .steps div.warn>b:first-child{color:#92400e}
+.story .steps div.next{border-left-color:#c9daf8;background:#f4f8ff}
+.story .steps div.next>b:first-child{color:#1e40af}
+.story ul{margin:6px 0 4px;padding-left:1.15em}
+.story li{margin:.4em 0;font-size:13.5px;line-height:1.7}
+.story li::marker{color:var(--ac)}
+.story .kv{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.story .steps div .kv span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;font-size:12px;color:var(--muted);line-height:1.6}
+.story .steps div .kv b{display:inline;font-size:13.5px;letter-spacing:0;color:var(--ac);margin:0 4px 0 0}
 .story a{color:var(--ac);font-weight:700}
 .story button{border:0;background:none;color:var(--ac);font-weight:700;cursor:pointer;padding:0;font-size:12.5px}
+.story-intro{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 12px;font-size:12.5px}
+.story-intro span{background:var(--soft,#f5f8f8);border:1px solid var(--line);border-radius:99px;padding:2px 11px;font-weight:700;color:var(--ink)}
+.story-intro i{font-style:normal;color:var(--muted)}
 .legend .lrow{display:flex;align-items:center;gap:7px;padding:2.5px 2px;font-size:12px}
 .legend .lrow span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
 .legend-line .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -198,15 +216,29 @@ body.playing .legend{display:none}
 .pkey{display:flex;gap:12px;font-size:12px;color:var(--ink2);margin:8px 0}
 .pkey i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
 /* 출처 서랍 */
-.drawer{position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:26px 28px}
+.drawer{position:fixed;z-index:2000;top:0;right:0;bottom:0;width:min(600px,100%);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .25s;overflow:auto;padding:28px 30px 40px}
 .drawer.open{transform:none}
-.drawer h2{margin:0 0 6px}
-.drawer h3{font-size:14px;color:var(--ac);margin:20px 0 4px}
-.drawer p,.drawer li{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.drawer h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.drawer h3{font-size:15.5px;color:var(--ink);margin:32px 0 10px;padding-left:11px;border-left:4px solid var(--ac);line-height:1.35;scroll-margin-top:12px}
+.drawer p,.drawer li{font-size:14px;color:var(--ink2);line-height:1.8}
+.drawer p b,.drawer li b{color:var(--ink)}
+.drawer ul,.drawer ol{margin:6px 0 14px;padding-left:1.25em}
+.drawer li{margin:.5em 0}
+.drawer li::marker{color:var(--ac);font-weight:800}
 .drawer .x{position:absolute;right:18px;top:16px;border:0;background:none;font-size:22px;cursor:pointer}
-.drawer table{border-collapse:collapse;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
-.drawer td,.drawer th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.drawer td:first-child,.drawer th:first-child{text-align:left}
-.drawer tr.sel{background:var(--acs);font-weight:700}
+.drawer table{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0 14px}
+.drawer td,.drawer th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;line-height:1.5}.drawer td:first-child,.drawer th:first-child{text-align:left}
+.drawer th{background:#f5f8f8;color:var(--ink);font-size:11.5px;font-weight:800}
+.drawer tbody tr:nth-child(even){background:#fbfcfc}
+.drawer tr:last-child td{border-bottom:0}
+.drawer tbody tr.sel{background:var(--acs);font-weight:700}
+.drawer .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:14px 0 8px}
+.drawer .kpis div{border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:10px;padding:9px 11px 8px}
+.drawer .kpis b{display:block;color:var(--ac);font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.drawer .kpis span{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:3px}
+.drawer .toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.drawer .toc a{font-size:12px;padding:3px 11px;border-radius:99px;background:var(--acs);color:var(--ac);text-decoration:none;font-weight:700}
+.drawer .toc a:hover{background:#d4ebe7}
 @media (max-width:900px){
   :root{--panel-w:0px}
   .topnav{top:8px;left:8px;right:8px;padding:6px 8px;gap:8px}
@@ -269,35 +301,59 @@ body.playing .legend{display:none}
   <section class="view" data-view="stories">
     <div class="ey">05 · 발견한 이야기</div>
     <h2>예상과 다른 역은 왜?</h2>
-    <p>분석 결과에서 예상과 어긋난 사례를 세 가지 골랐습니다. 이야기마다 <b>발견 → 근거 확인 → 지역 맥락 → 다른 설명·한계 → 다음 질문</b> 순서로 씁니다. 숫자는 모두 이 사이트의 자료에서 계산했고, 링크를 누르면 그 해·그 역으로 지도가 열립니다.</p>
+    <p>분석 결과에서 예상과 어긋난 사례를 세 가지 골랐습니다. 숫자는 모두 이 사이트의 자료에서 계산했고, 링크를 누르면 그 해·그 역으로 지도가 열립니다.</p>
+    <div class="story-intro"><span>발견</span><i>→</i><span>근거 확인</span><i>→</i><span>지역 맥락</span><i>→</i><span>다른 설명·한계</span><i>→</i><span>다음 질문</span></div>
 
     <details class="story" open><summary>① 평일엔 주거지, 주말엔 목적지 — 산 입구 역</summary>
+      <div class="tl">서울 전체는 주말 아침 하차가 14.3%p 줄지만, 산 입구 역 5곳은 거꾸로 늘어납니다.</div>
       <div class="steps">
-        <div><b>01 발견</b>학기 중(2022–2024) 서울 전체는 주말 아침(07–10시) 하차 비중이 평일보다 <b>14.3%p 낮습니다</b>. 그런데 1~8호선 257곳 가운데 8곳은 거꾸로 주말 쪽이 높습니다. 그중 257곳을 한꺼번에 검정한 것을 감안해 Bonferroni 보정(p × 257)을 해도 0.05 아래인 역은 5곳이고, 다섯 곳 모두 산 입구 역입니다: <a href="index.html?v=compare&amp;y=2024&amp;st=6-독바위">독바위</a> +4.8%p, <a href="index.html?v=compare&amp;y=2024&amp;st=7-도봉산">도봉산</a> +3.3, <a href="index.html?v=compare&amp;y=2024&amp;st=4-불암산">불암산</a> +2.4, <a href="index.html?v=compare&amp;y=2024&amp;st=7-수락산">수락산</a> +1.9, <a href="index.html?v=compare&amp;y=2024&amp;st=3-구파발">구파발</a> +1.0.</div>
-        <div><b>02 근거 확인</b>다섯 곳 모두 2024년 <b>F그룹(아침 승차·저녁 하차 집중형)</b>입니다. 평일에는 아침에 타고 나가는 역인데, 주말에는 아침에 내리는 사람의 몫이 커집니다. 2024년 전체 하루 평균으로 봐도 07–10시 하차 비중이 독바위 8.7% → 12.2%, 도봉산 11.2% → 15.3%로 오릅니다. 다만 주말 이용 인원이 평일보다 많은 것은 아닙니다(평일의 65~74%). 바뀐 것은 양이 아니라 <b>언제 내리는가</b>입니다.</div>
-        <div><b>03 지역 맥락</b>역이 있는 행정동의 일자리는 주민의 20~29%에 그치고(종사자밀도비 20.0~29.2), 1km 안에 대학 캠퍼스도 없습니다. 주말 아침에 이 역에 내리는 사람은 일하러 오는 사람일 가능성이 낮습니다. 다섯 역은 모두 북한산·도봉산·수락산·불암산의 등산로 입구와 가까운 역입니다.</div>
-        <div><b>04 다른 설명·한계</b>교통카드 자료에는 이동 목적이 없으므로 "등산객"은 해석입니다. 검정은 봄·가을 학기 달만 썼는데 이때가 등산철이기도 해서, 계절의 영향이 섞였을 수 있습니다. 주말 쪽이 높은 나머지 세 곳(신정네거리 +0.3%p, 마천 +0.2%p, 용마산 +0.2%p)은 차이가 작고 보정하면 유의하지 않아, 산 입구 다섯 곳과는 크기가 다른 현상입니다.</div>
-        <div><b>05 다음 질문</b>방학 달(여름·겨울)에도 주말 아침이 거꾸로일까? 비슷한 역이 다른 산 근처에도 있을까? (북한산우이 등 경전철역은 자료에 없습니다.)</div>
+        <div><b>01 발견</b>학기 중(2022–2024) 서울 전체는 주말 아침(07–10시) 하차 비중이 평일보다 <b>14.3%p 낮습니다</b>. 그런데 1~8호선 257곳 가운데 8곳은 거꾸로 주말 쪽이 높습니다.
+          <ul><li>257곳을 한꺼번에 검정한 것을 감안해 Bonferroni 보정(p × 257)을 해도 0.05 아래인 역은 <b>5곳</b>이고, 다섯 곳 모두 산 입구 역입니다.</li></ul>
+          <span class="kv"><span><b>+4.8%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=6-독바위">독바위</a></span><span><b>+3.3%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=7-도봉산">도봉산</a></span><span><b>+2.4%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=4-불암산">불암산</a></span><span><b>+1.9%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=7-수락산">수락산</a></span><span><b>+1.0%p</b><a href="index.html?v=compare&amp;y=2024&amp;st=3-구파발">구파발</a></span></span></div>
+        <div><b>02 근거 확인</b>다섯 곳 모두 2024년 <b>F그룹(아침 승차·저녁 하차 집중형)</b>입니다. 평일에는 아침에 타고 나가는 역인데, 주말에는 아침에 내리는 사람의 몫이 커집니다.
+          <ul><li>2024년 전체 하루 평균으로 봐도 07–10시 하차 비중이 독바위 8.7% → 12.2%, 도봉산 11.2% → 15.3%로 오릅니다.</li><li>다만 주말 이용 인원이 평일보다 많은 것은 아닙니다(평일의 65~74%).</li></ul>
+          바뀐 것은 양이 아니라 <b>언제 내리는가</b>입니다.</div>
+        <div><b>03 지역 맥락</b>
+          <ul><li>역이 있는 행정동의 일자리는 주민의 20~29%에 그칩니다(종사자밀도비 20.0~29.2).</li><li>1km 안에 대학 캠퍼스도 없습니다.</li><li>다섯 역은 모두 북한산·도봉산·수락산·불암산의 등산로 입구와 가깝습니다.</li></ul>
+          그래서 주말 아침에 이 역에 내리는 사람은 일하러 오는 사람일 가능성이 낮습니다.</div>
+        <div class="warn"><b>04 다른 설명·한계</b>
+          <ul><li>교통카드 자료에는 이동 목적이 없으므로 "등산객"은 <b>해석</b>입니다.</li><li>검정은 봄·가을 학기 달만 썼는데 이때가 등산철이기도 해서, 계절의 영향이 섞였을 수 있습니다.</li><li>주말 쪽이 높은 나머지 세 곳(신정네거리 +0.3%p, 마천 +0.2%p, 용마산 +0.2%p)은 차이가 작고 보정하면 유의하지 않아, 산 입구 다섯 곳과는 크기가 다른 현상입니다.</li></ul></div>
+        <div class="next"><b>05 다음 질문</b>
+          <ul><li>방학 달(여름·겨울)에도 주말 아침이 거꾸로일까?</li><li>비슷한 역이 다른 산 근처에도 있을까? (북한산우이 등 경전철역은 자료에 없습니다.)</li></ul></div>
       </div>
     </details>
 
     <details class="story"><summary>② 회사가인데 왜 A가 아닐까 — 강남·서울역</summary>
+      <div class="tl">규칙으로는 ‘회사가’인 강남·서울역이 A그룹이 아니라 C그룹입니다. 특히 서울역은 동네 일자리 수로도 설명되지 않습니다.</div>
       <div class="steps">
-        <div><b>01 발견</b>처음에 정한 규칙으로 2024년 '회사가'인 역 45곳 가운데 22곳이 A그룹(아침 하차·저녁 승차 집중형)에, 17곳이 C그룹에 들어갔습니다. 규칙과 그룹이 어긋난 80곳 가운데 평일 이용이 가장 많은 두 곳, <a href="index.html?v=explore&amp;y=2024&amp;st=2-강남">강남</a>과 <a href="index.html?v=explore&amp;y=2024&amp;st=1-서울역">서울역</a>은 <b>C그룹(아침 하차·낮 활동형)</b>입니다.</div>
-        <div><b>02 근거 확인</b>하루 승하차 가운데 06–09시 하차 몫이 강남 11.3%, 서울역 12.6%로 A 중심(19.1%)보다 작고 C 중심(11.9%)과 비슷합니다. 10–17시 몫은 강남 34.0%, 서울역 38.4%로 A 중심(30.3%)보다 큽니다. 곡선 전체로 재도 C 중심과의 차이(강남 0.07, 서울역 0.07)가 A 중심과의 차이(0.12, 0.15)보다 작습니다. 주말 이용은 서울역이 평일의 76%로 C그룹 중앙값(68%)에 가깝고 A그룹 중앙값(44%)과는 멉니다. 강남은 55%로 두 그룹 사이입니다.</div>
-        <div><b>03 지역 맥락</b>역이 있는 동의 종사자밀도비(주민 100명당 일자리)는 2024년 그룹별 중앙값이 A 516, C 336입니다. 강남(서초2동)은 331로 C그룹과 거의 같아, 동네 일자리 수로 봐도 C에 가까운 역입니다. 반면 서울역(회현동)은 1,163으로 A그룹 중앙값보다도 두 배 넘게 큽니다. <b>서울역은 일자리 수만 보면 A에 들어갈 것 같은데 C</b>라서, 동네의 일자리 수만으로는 설명되지 않습니다.</div>
-        <div><b>04 다른 설명·한계</b>출근 말고도 낮과 주말에 찾아오는 사람이 많은 역일 수 있습니다. 서울역은 KTX·공항철도·광역버스로 갈아타는 사람이, 강남은 상가·학원을 찾는 사람이 낮 시간 몫을 키웠을 수 있습니다. 다만 이 자료에는 상업시설·환승 정보가 없어 확인하지 못했습니다. 또 강남역은 강남구·서초구 경계에 있어, 역 좌표가 놓인 동 하나로 이용권을 대표하기 어렵습니다.</div>
-        <div><b>05 다음 질문</b>상업시설이나 환승 인원 자료를 더하면 C그룹의 낮 활동을 설명할 수 있을까? 규칙과 그룹이 어긋난 나머지 78곳에도 같은 설명이 맞을까? <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
+        <div><b>01 발견</b>처음에 정한 규칙으로 2024년 '회사가'인 역 45곳 가운데 22곳이 A그룹(아침 하차·저녁 승차 집중형)에, 17곳이 C그룹에 들어갔습니다.
+          <span class="kv"><span><b>45곳</b>회사가 규칙</span><span><b>22곳</b>A그룹</span><span><b>17곳</b>C그룹</span></span>
+          규칙과 그룹이 어긋난 80곳 가운데 평일 이용이 가장 많은 두 곳, <a href="index.html?v=explore&amp;y=2024&amp;st=2-강남">강남</a>과 <a href="index.html?v=explore&amp;y=2024&amp;st=1-서울역">서울역</a>은 <b>C그룹(아침 하차·낮 활동형)</b>입니다.</div>
+        <div><b>02 근거 확인</b>
+          <ul><li><b>06–09시 하차 몫</b>: 강남 11.3%, 서울역 12.6%로 A 중심(19.1%)보다 작고 C 중심(11.9%)과 비슷합니다.</li><li><b>10–17시 몫</b>: 강남 34.0%, 서울역 38.4%로 A 중심(30.3%)보다 큽니다.</li><li><b>곡선 전체</b>: C 중심과의 차이(강남 0.07, 서울역 0.07)가 A 중심과의 차이(0.12, 0.15)보다 작습니다.</li><li><b>주말 이용</b>: 서울역은 평일의 76%로 C그룹 중앙값(68%)에 가깝고 A그룹 중앙값(44%)과는 멉니다. 강남은 55%로 두 그룹 사이입니다.</li></ul></div>
+        <div><b>03 지역 맥락</b>역이 있는 동의 종사자밀도비(주민 100명당 일자리)는 2024년 그룹별 중앙값이 A 516, C 336입니다.
+          <ul><li><b>강남</b>(서초2동)은 331로 C그룹과 거의 같아, 동네 일자리 수로 봐도 C에 가까운 역입니다.</li><li><b>서울역</b>(회현동)은 1,163으로 A그룹 중앙값보다도 두 배 넘게 큽니다.</li></ul>
+          <b>서울역은 일자리 수만 보면 A에 들어갈 것 같은데 C</b>라서, 동네의 일자리 수만으로는 설명되지 않습니다.</div>
+        <div class="warn"><b>04 다른 설명·한계</b>
+          <ul><li>출근 말고도 낮과 주말에 찾아오는 사람이 많은 역일 수 있습니다. 서울역은 KTX·공항철도·광역버스로 갈아타는 사람이, 강남은 상가·학원을 찾는 사람이 낮 시간 몫을 키웠을 수 있습니다.</li><li>다만 이 자료에는 상업시설·환승 정보가 없어 확인하지 못했습니다.</li><li>강남역은 강남구·서초구 경계에 있어, 역 좌표가 놓인 동 하나로 이용권을 대표하기 어렵습니다.</li></ul></div>
+        <div class="next"><b>05 다음 질문</b>
+          <ul><li>상업시설이나 환승 인원 자료를 더하면 C그룹의 낮 활동을 설명할 수 있을까?</li><li>규칙과 그룹이 어긋난 나머지 78곳에도 같은 설명이 맞을까?</li></ul>
+          <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
       </div>
     </details>
 
     <details class="story"><summary>③ 코로나 2년, 잠시 다른 그룹이 된 역들</summary>
+      <div class="tl">2019 → 2021년 사이 37곳이 그룹을 옮겼고, 그중 24곳은 2024년에 원래 그룹으로 돌아왔습니다.</div>
       <div class="steps">
-        <div><b>01 발견</b>2019년과 2021년 모두 그룹이 매겨진 294곳 가운데 <b>37곳</b>이 그룹을 옮겼습니다. 가장 많은 이동은 C → A(10곳)였고, 37곳 중 24곳은 2024년에 원래 그룹으로 돌아왔습니다.</div>
-        <div><b>02 근거 확인</b><a href="index.html?v=explore&amp;y=2019&amp;st=4-명동">명동</a>은 2019년 C그룹, 하루 79,679명이었다가 <a href="index.html?v=explore&amp;y=2021&amp;st=4-명동">2021년</a>에 A그룹, 29,709명(−63%)이 되었습니다. 이때 06–09시 하차 몫은 8.6% → 15.9%로 두 배 가까이 커졌습니다. <a href="index.html?v=explore&amp;y=2024&amp;st=4-명동">2024년</a>에는 70,531명, 9.4%로 다시 C그룹입니다. 안국·서초·봉은사도 C → A → C를 거쳤습니다. 대학과 가까운 숭실대입구(숭실대 287m)·상도·월곡은 E → F → E로 움직였습니다.</div>
+        <div><b>01 발견</b>2019년과 2021년 모두 그룹이 매겨진 294곳 가운데 <b>37곳</b>이 그룹을 옮겼습니다.
+          <span class="kv"><span><b>37곳</b>그룹 이동 (294곳 중)</span><span><b>10곳</b>C → A (가장 많은 이동)</span><span><b>24곳</b>2024년에 복귀</span></span></div>
+        <div><b>02 근거 확인</b>
+          <ul><li><b>명동</b>은 <a href="index.html?v=explore&amp;y=2019&amp;st=4-명동">2019년</a> C그룹, 하루 79,679명이었다가 <a href="index.html?v=explore&amp;y=2021&amp;st=4-명동">2021년</a>에 A그룹, 29,709명(−63%)이 되었습니다. 이때 06–09시 하차 몫은 8.6% → 15.9%로 두 배 가까이 커졌습니다. <a href="index.html?v=explore&amp;y=2024&amp;st=4-명동">2024년</a>에는 70,531명, 9.4%로 다시 C그룹입니다.</li><li>안국·서초·봉은사도 C → A → C를 거쳤습니다.</li><li>대학과 가까운 숭실대입구(숭실대 287m)·상도·월곡은 E → F → E로 움직였습니다.</li></ul></div>
         <div><b>03 지역 맥락</b>명동이 있는 동은 일자리가 주민의 약 34배(종사자밀도비 3,357)인 곳입니다. 2021년에도 일하러 오는 사람은 계속 왔지만, 쇼핑·관광처럼 미룰 수 있는 방문이 크게 줄면서 출근 모양만 두드러진 것으로 볼 수 있습니다. 튜토리얼 03단계에서 본 "서울 전체의 아침 하차 비중이 2020년에 올랐다"는 관찰과 같은 방향입니다.</div>
-        <div><b>04 다른 설명·한계</b>그룹은 고정된 중심 가운데 가장 가까운 곳으로 정하므로, 원래 경계에 가까웠던 역은 작은 변화로도 그룹이 바뀝니다. 실제로 옮긴 37곳의 2019년 경계 지표(가장 가까운 중심까지 거리 ÷ 두 번째 중심까지 거리, 1에 가까울수록 경계)는 중앙값 0.78로, 옮기지 않은 역(0.59)보다 경계에 가까웠습니다. 예를 들어 <a href="index.html?v=explore&amp;y=2019&amp;st=2-삼성">삼성</a>은 2019년 0.95로 거의 경계였고, 2020년부터 A그룹에 머물러 있습니다. 월 합계 자료라 한 해 안에서 언제 바뀌었는지는 볼 수 없습니다.</div>
-        <div><b>05 다음 질문</b>돌아오지 않은 13곳(삼성·언주·상봉·망원 등)에서는 무엇이 바뀌었을까? 재택근무가 자리 잡은 뒤 아침 하차 몫이 2019년보다 높게 남은 역은 어디일까? 지도 아래 연도 막대를 2019 → 2021 → 2024로 바꿔 보세요.</div>
+        <div class="warn"><b>04 다른 설명·한계</b>
+          <ul><li>그룹은 고정된 중심 가운데 가장 가까운 곳으로 정하므로, 원래 경계에 가까웠던 역은 작은 변화로도 그룹이 바뀝니다.</li><li>옮긴 37곳의 2019년 경계 지표(가장 가까운 중심까지 거리 ÷ 두 번째 중심까지 거리, 1에 가까울수록 경계)는 중앙값 0.78로, 옮기지 않은 역(0.59)보다 경계에 가까웠습니다. 예를 들어 <a href="index.html?v=explore&amp;y=2019&amp;st=2-삼성">삼성</a>은 2019년 0.95로 거의 경계였고, 2020년부터 A그룹에 머물러 있습니다.</li><li>월 합계 자료라 한 해 안에서 언제 바뀌었는지는 볼 수 없습니다.</li></ul></div>
+        <div class="next"><b>05 다음 질문</b>
+          <ul><li>돌아오지 않은 13곳(삼성·언주·상봉·망원 등)에서는 무엇이 바뀌었을까?</li><li>재택근무가 자리 잡은 뒤 아침 하차 몫이 2019년보다 높게 남은 역은 어디일까?</li><li>지도 아래 연도 막대를 2019 → 2021 → 2024로 바꿔 보세요.</li></ul></div>
       </div>
     </details>
 

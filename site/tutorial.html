@@ -14,58 +14,188 @@
   지도 화면 링크: index.html?v=explore | groups | compare | stories  (예: index.html?v=groups)
 -->
 <style>
-:root{--ink:#16202b;--ink2:#4a5661;--muted:#7b8790;--line:#e3e7ea;--soft:#f4f7f7;--ac:#0f766e;--acs:#e7f4f2}
+:root{--ink:#16202b;--ink2:#3b4650;--muted:#6b7780;--line:#e3e7ea;--soft:#f5f8f8;--ac:#0f766e;--acs:#e7f4f2;--acb:#bfe3de;--warn:#92400e;--warns:#fff7e6;--warnb:#f3d9a4;--info:#1e40af;--infos:#eef4ff;--infob:#c9daf8}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:30}
 header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 20px}
 header a.brand{font-weight:900;letter-spacing:.14em;font-size:13.5px;color:var(--ink);text-decoration:none}
-header nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+header nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;min-width:0;scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+header a.brand{flex:none}
 header nav a{padding:5px 10px;border-radius:8px;font-size:13px;color:var(--ink2);text-decoration:none;white-space:nowrap}
 header nav a:hover{background:var(--soft)}
-main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:34px;line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
-.who{color:var(--muted);font-size:14px;margin-bottom:28px}
-h2{font-size:24px;margin:56px 0 8px;letter-spacing:-.02em;scroll-margin-top:70px}
-h2 small{display:block;font-size:12px;font-weight:800;color:var(--ac);letter-spacing:.08em}
-h3{font-size:17px;margin:28px 0 6px}
-p,li{color:var(--ink2);font-size:16px}
+header nav a.on{background:var(--acs);color:var(--ac);font-weight:700}
+main{max-width:800px;margin:0 auto;padding:44px 22px 110px}
+
+/* 첫 화면 */
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--ac);margin:0 0 10px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.2;margin:0 0 10px;letter-spacing:-.03em}
+.who{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.lead{font-size:19.5px;line-height:1.75;color:var(--ink);margin:0 0 18px}
+.ask{background:var(--ink);color:#fff;border-radius:16px;padding:20px 24px;font-size:22px;font-weight:700;line-height:1.5;margin:22px 0;letter-spacing:-.01em}
+.ask small{display:block;font-size:12px;letter-spacing:.12em;color:#7fd6cc;margin-bottom:6px;font-weight:800}
+.ask.light{background:var(--acs);color:var(--ink);font-size:18.5px;border:1px solid var(--acb)}
+.ask.light small{color:var(--ac)}
+.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0;margin:18px 0}
+.shapes li{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.6;margin:0}
+h2.mini{font-size:13px;letter-spacing:.1em;color:var(--muted);margin:44px 0 10px;font-weight:800}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.vs>div{border-radius:14px;padding:16px 18px;border:1px solid var(--line);font-size:15.5px;line-height:1.7;color:var(--ink2)}
+.vs .old{background:#f8f9fa;color:var(--muted)}
+.vs .new{background:var(--acs);border-color:var(--acb)}
+.vs h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.08em;color:var(--ink)}
+.vs .new h4{color:var(--ac)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px;list-style:none;padding:0}
+.flow li{margin:0}
+.flow a{display:block;height:100%;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:.15s}
+.flow a:hover{border-color:var(--ac);background:var(--acs)}
+.flow b{display:block;color:var(--ac);font-size:12px;letter-spacing:.1em}
+.flow span{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
+.flow em{display:block;font-style:normal;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+.order{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:4px 0 10px}
+.order span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 13px;font-weight:700;color:var(--ink)}
+.order i{color:var(--muted);font-style:normal}
+
+/* 단계 머리 */
+section{scroll-margin-top:64px}
+section.step{margin-top:84px}
+.sh{display:flex;gap:18px;align-items:flex-start;padding-bottom:16px;margin-bottom:6px;border-bottom:2px solid var(--ink)}
+.sh .no{font-size:54px;line-height:.95;font-weight:900;color:var(--acb);letter-spacing:-.04em;min-width:64px}
+h2{font-size:28px;margin:0;letter-spacing:-.02em;line-height:1.3}
+.take{margin:6px 0 0;color:var(--ink2);font-size:16.5px;line-height:1.6}
+h3{font-size:20.5px;margin:46px 0 12px;padding-left:13px;border-left:4px solid var(--ac);line-height:1.4;letter-spacing:-.01em}
+
+/* 본문 */
+p{margin:0 0 1.1em;color:var(--ink2);font-size:17px}
+p.small{font-size:14px;color:var(--muted);line-height:1.7}
+p b,li b,td b{color:var(--ink)}
 a{color:var(--ac)}
-pre{background:#16202b;color:#e8eef0;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+ul,ol{padding-left:1.35em;margin:0 0 1.2em}
+li{margin:.45em 0;color:var(--ink2);font-size:16.5px;padding-left:.2em}
+li::marker{color:var(--ac);font-weight:800}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-p code,li code{background:var(--soft);border-radius:4px;padding:1px 5px;font-size:.92em}
-.try{background:var(--acs);border-left:3px solid var(--ac);border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0}
-.todo{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:14px}
-figure{margin:18px 0}figure img{max-width:100%;border:1px solid var(--line);border-radius:10px}
-figcaption{font-size:13px;color:var(--muted)}
-/* 코드 블록 위 출처 줄, 표, 더 읽을거리 */
-.src{font-size:12.5px;color:var(--muted);margin:18px 0 -4px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;color:var(--ink2)}
-th{color:var(--ink);font-weight:700;background:var(--soft)}
-td.n{text-align:right;font-variant-numeric:tabular-nums}
-.more{font-size:14px;border-top:1px solid var(--line);margin-top:22px;padding-top:8px}
-.more li{font-size:14px}
+p code,li code,td code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--ink)}
+
+/* 강조 상자 */
+.callout{border-radius:14px;padding:15px 20px 16px;margin:22px 0;font-size:16px;line-height:1.75;border:1px solid;color:var(--ink2)}
+.callout>b:first-child{display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:3px}
+.callout.key{background:var(--acs);border-color:var(--acb)}.callout.key>b:first-child{color:var(--ac)}
+.callout.warn{background:var(--warns);border-color:var(--warnb)}.callout.warn>b:first-child{color:var(--warn)}
+.callout.info{background:var(--infos);border-color:var(--infob)}.callout.info>b:first-child{color:var(--info)}
+
+/* 숫자 카드 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:12px;padding:13px 15px 12px}
+.stat b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--ac);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:5px}
+.eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:22px 0}
+.eq .stat{flex:1;min-width:120px}
+.eq .stat b{font-size:30px}
+.eq .op{align-self:center;font-size:28px;color:var(--muted);font-weight:300}
+
+/* 코드 */
+.src{display:flex;align-items:center;gap:9px;background:#223140;color:#a9bccb;font-size:12.5px;line-height:1.4;padding:8px 16px;border-radius:12px 12px 0 0;margin:24px 0 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.src::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#34d399}
+pre{background:#101a24;color:#e8eef0;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:0 0 22px}
+.src+pre{border-radius:0 0 12px 12px}
+
+/* 그림·표 */
+figure{margin:26px 0;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.65}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:20px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 13px;text-align:left;vertical-align:top;color:var(--ink2);border-bottom:1px solid var(--line);line-height:1.6}
+th{color:var(--ink);font-weight:800;background:var(--soft);font-size:13.5px}
+tr:last-child td{border-bottom:0}
+tr:nth-child(even) td{background:#fbfcfc}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* 해보기·더 읽을거리 */
+.try{background:#fff;border:1.5px solid var(--ac);border-radius:14px;padding:14px 20px 15px;margin:28px 0;color:var(--ink2);font-size:15.5px;line-height:1.75}
+.try::before{content:"직접 해보기 →";display:block;font-size:12.5px;letter-spacing:.08em;font-weight:800;color:var(--ac);margin-bottom:2px}
+.more{list-style:none;padding:14px 0 0;border-top:1px dashed #cfd6da;margin:26px 0 0}
+.more::before{content:"더 읽을거리";display:block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.more li{font-size:14.5px;margin:.3em 0;padding:0}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 26px}
+.subnav a{font-size:12.5px;padding:3px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);text-decoration:none;font-weight:700}
+.subnav a:hover{background:var(--acs);border-color:var(--acb);color:var(--ac)}
+h3{scroll-margin-top:70px}
+@media(max-width:680px){
+  body{font-size:16px}
+  main{padding:30px 16px 80px}
+  .shapes,.vs{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .sh{gap:12px}.sh .no{font-size:38px;min-width:46px}
+  h2{font-size:23px}h3{font-size:18.5px}
+  p,li{font-size:16px}
+  .ask{font-size:19px;padding:16px 18px}
+  .lead{font-size:17.5px}
+  table{display:block;overflow-x:auto}
+  pre{font-size:12.5px;padding:14px}
+  .eq .op{display:none}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <header>
   <a class="brand" href="index.html">METROVERSE</a>
-  <nav>
-    <a href="#s1">01 문제·수집</a><a href="#s2">02 정제</a><a href="#s3">03 EDA</a><a href="#s4">04 군집</a><a href="#s5">05 비교·가설 검정</a><a href="#s6">06 해석</a><a href="#code">코드·재실행</a><a href="index.html">지도로 돌아가기</a>
+  <nav id="nav">
+    <a href="#s1">01 문제·수집</a><a href="#s2">02 정제</a><a href="#s3">03 EDA</a><a href="#s4">04 군집</a><a href="#s5">05 가설 검정</a><a href="#s6">06 해석</a><a href="#code">코드·재실행</a><a href="index.html">지도로 돌아가기</a>
   </nav>
 </header>
 
 <main>
+  <p class="eyebrow">DATA SCIENCE TUTORIAL</p>
   <h1>같은 지하철, 서로 다른 하루</h1>
   <div class="who">박성준 · 이민재 · 데이터사이언스 웹 튜토리얼</div>
 
-  <p>서울 지하철에는 하루 평균 900만 번이 넘는 승하차가 찍힙니다. 개찰구를 지날 때마다 교통카드가 남기는 이 기록을 시간대별로 모으면, 역마다 고유한 <b>하루의 모양</b>이 드러납니다. 아침에 사람이 쏟아져 내리고 저녁에 다시 타고 떠나는 역이 있는가 하면, 아침에 타고 나갔다가 밤늦게 돌아오는 역도 있고, 하루 종일 고르게 오가는 역도 있습니다.</p>
-  <p>이 튜토리얼이 묻는 질문은 하나입니다. <b>"어떤 역들이 비슷한 하루를 보내고, 왜 그런가?"</b> 역을 미리 '회사가', '주거지' 같은 이름으로 나눠 두고 맞는지 확인하는 대신, 데이터가 스스로 비슷한 역끼리 묶게 한 뒤 그 묶음이 무엇을 공유하는지 나중에 확인합니다. 정답을 먼저 정하면 데이터는 그 정답을 확인하는 데에만 쓰입니다. 순서를 바꾸면 예상하지 못한 묶음과 예외가 보이고, 그것이 새로운 질문이 됩니다.</p>
-  <p>이 질문을 따라가다 보면 데이터 사이언스의 전체 과정을 한 번씩 거치게 됩니다. 공개 API로 자료를 받고(01), 해마다 형식이 다른 원자료를 같은 표로 맞추고(02), 그림으로 자료의 성격을 파악하고(03), 비지도 학습인 군집분석으로 역을 묶고(04), 평일과 주말의 차이를 가설 검정으로 확인하고(05), 마지막으로 지역 자료와 함께 해석합니다(06). 단계마다 <b>개념 설명 → 실제로 쓴 Python 코드 → 결과 → 지도에서 직접 해보기</b> 순서로 진행합니다. 코드 블록은 저장소의 <code>analysis/</code> 폴더에 있는 파이프라인과 노트북에서 발췌했고(읽기 쉽게 주석을 더하거나 일부 줄을 뺐습니다), 위에 출처 파일과 함수 이름을 적었습니다. 01단계의 수집 함수와 03단계의 거리 함수만 이 튜토리얼을 위해 정리한 코드입니다.</p>
+  <p class="lead">서울 지하철에는 하루 평균 900만 번이 넘는 승하차가 찍힙니다. 개찰구를 지날 때마다 교통카드가 남기는 이 기록을 시간대별로 모으면, 역마다 고유한 <b>하루의 모양</b>이 드러납니다.</p>
+  <ul class="shapes">
+    <li>아침에 사람이 쏟아져 내리고, 저녁에 다시 타고 떠나는 역</li>
+    <li>아침에 타고 나갔다가, 밤늦게 돌아오는 역</li>
+    <li>하루 종일 고르게 오가는 역</li>
+  </ul>
+  <div class="ask"><small>이 튜토리얼의 질문</small>“어떤 역들이 비슷한 하루를 보내고, 왜 그런가?”</div>
 
-  <section id="s1"><h2><small>STEP 01</small>문제와 데이터 수집</h2>
+  <h2 class="mini">먼저 결과부터</h2>
+  <div class="stats">
+    <div class="stat"><b>6가지</b><span>서울 지하철 역이 보내는 하루의 모양 → <a href="#s4">STEP 04</a></span></div>
+    <div class="stat"><b>−14.3%p</b><span>주말 아침(07–10시) 하차 비중이 평일보다 줄어든 정도 → <a href="#s5">STEP 05</a></span></div>
+    <div class="stat"><b>10배 넘게</b><span>그 줄어드는 폭이 그룹마다 다름 (A −39.4%p … F −3.4%p) → <a href="#s5">STEP 05</a></span></div>
+    <div class="stat"><b>80곳 (40%)</b><span>사람이 정한 ‘역 성격’ 규칙과 다른 그룹에 묶인 역 (201곳 중) → <a href="#s6">STEP 06</a></span></div>
+  </div>
+  <figure><img src="assets/tutorial/fig_4_2_group_centers.png" alt="패턴 그룹 6개의 중심 곡선"><figcaption>이 튜토리얼이 만들어 내는 결과: 데이터가 스스로 묶은 여섯 가지 하루의 모양(STEP 04). 실선은 승차, 점선은 하차의 하루 중 비중.</figcaption></figure>
+  <p class="small">분량: 본문 약 4,000어절 · Python 코드 약 200줄 · 그림 7장 · 단계마다 지도에서 직접 해보기. 결과만 보고 싶다면 STEP 04 → 05 → 06 순으로 읽어도 됩니다.</p>
+
+  <h2 class="mini">접근 방식</h2>
+  <div class="vs">
+    <div class="old"><h4>보통의 순서</h4>역을 먼저 ‘회사가’, ‘주거지’ 같은 이름으로 나눠 둡니다. 그다음 데이터로 맞는지 확인합니다. 정답을 먼저 정했으니 데이터는 그 정답을 확인하는 데에만 쓰입니다.</div>
+    <div class="new"><h4>이 튜토리얼의 순서</h4>데이터가 스스로 비슷한 역끼리 묶게 합니다. 그 묶음이 무엇을 공유하는지는 나중에 확인합니다. 예상하지 못한 묶음과 예외가 보이고, 그것이 새로운 질문이 됩니다.</div>
+  </div>
+
+  <h2 class="mini">여섯 단계 (눌러서 이동)</h2>
+  <p>이 질문을 따라가면 데이터 사이언스의 전체 과정을 한 번씩 거칩니다.</p>
+  <ul class="flow">
+    <li><a href="#s1"><b>STEP 01</b><span>수집</span><em>공개 API로 자료 받기</em></a></li>
+    <li><a href="#s2"><b>STEP 02</b><span>정제</span><em>형식이 다른 원자료를 같은 표로</em></a></li>
+    <li><a href="#s3"><b>STEP 03</b><span>EDA</span><em>그림으로 자료의 성격 파악</em></a></li>
+    <li><a href="#s4"><b>STEP 04</b><span>군집분석</span><em>비지도 학습으로 역 묶기</em></a></li>
+    <li><a href="#s5"><b>STEP 05</b><span>가설 검정</span><em>평일·주말 차이 확인</em></a></li>
+    <li><a href="#s6"><b>STEP 06</b><span>해석</span><em>지역 자료와 함께 읽기</em></a></li>
+  </ul>
+  <p style="margin-bottom:6px">단계마다 같은 순서로 진행합니다.</p>
+  <div class="order"><span>개념 설명</span><i>→</i><span>Python 코드</span><i>→</i><span>결과</span><i>→</i><span>지도에서 해보기</span></div>
+  <p class="small">코드 블록은 저장소의 <code>analysis/</code> 폴더에 있는 파이프라인과 노트북에서 발췌했고(읽기 쉽게 주석을 더하거나 일부 줄을 뺐습니다), 위에 출처 파일과 함수 이름을 적었습니다. 01단계의 수집 함수와 03단계의 거리 함수만 이 튜토리얼을 위해 정리한 코드입니다.</p>
+
+<section id="s1" class="step"><div class="sh"><span class="no">01</span><div><h2>문제와 데이터 수집</h2><p class="take">질문을 숫자로 바꾸고, 어떤 자료로 무엇을 말할 수 있는지 정합니다.</p></div></div>
     <h3>질문을 데이터로 바꾸기</h3>
-    <p>"하루의 모양"은 막연한 말이라서, 먼저 숫자로 정의해야 합니다. 이 튜토리얼에서 한 역의 하루는 <b>시간대 24칸 × 승차·하차 2가지 = 48개의 숫자</b>입니다. 예를 들어 "08–09시 하차"는 그 역에서 08시와 09시 사이에 개찰구를 나간 사람 수입니다. 이 48칸을 역마다 만들 수 있다면, 역끼리 비교하고 묶는 일은 48차원 벡터를 비교하는 일이 됩니다.</p>
+<p>“하루의 모양”은 막연한 말이라서, 먼저 숫자로 정의해야 합니다. 한 역의 하루를 이렇게 48개의 숫자로 나타냅니다.</p>
+<div class="eq"><div class="stat"><b>24</b><span>시간대</span></div><span class="op">×</span><div class="stat"><b>2</b><span>승차 · 하차</span></div><span class="op">=</span><div class="stat"><b>48</b><span>역마다 하루를 나타내는 숫자</span></div></div>
+<p>예를 들어 “08–09시 하차”는 그 역에서 08시와 09시 사이에 개찰구를 나간 사람 수입니다. 이 48칸을 역마다 만들 수 있다면, 역끼리 비교하고 묶는 일은 <b>48차원 벡터를 비교하는 일</b>이 됩니다.</p>
     <p>그러려면 역 × 시간대 단위로 승하차 인원을 기록한 자료가 필요합니다. 공개 자료를 찾아보면 조건이 조금씩 다른 세 가지가 있고, 단계마다 목적에 맞는 것을 씁니다.</p>
     <table>
       <tr><th>자료</th><th>단위·범위</th><th>쓰는 단계</th></tr>
@@ -73,10 +203,14 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
       <tr><td>공공데이터포털 <a href="https://www.data.go.kr/data/15048032/fileData.do">15048032</a> 서울교통공사 역별 일별 시간대별 승하차인원</td><td>역 × <b>날짜</b> × 시간대, 1~8호선, 2016–2024</td><td>02·05 (평일·주말, 가설 검정)</td></tr>
       <tr><td>서울시 사업체·종사자 밀도(동별), 행정동 경계, OpenStreetMap 대학 위치</td><td>행정동·지점, 2024</td><td>06 (지역 맥락)</td></tr>
     </table>
-    <p>1~9호선 전체를 10년 넘게 함께 담은 공개 자료는 OA-12252뿐이라 지도와 군집은 이 자료로 만듭니다. 대신 이 자료는 <b>한 달 합계</b>라서 평일과 주말이 섞여 있다는 한계가 있습니다. 그래서 평일·주말 비교는 날짜별 기록이 있는 서울교통공사 자료로 따로 합니다. 이처럼 <b>어떤 자료로 무엇을 말할 수 있고 무엇은 말할 수 없는지</b>를 수집 단계에서 정해 두는 것이 이후 모든 해석의 기준이 됩니다.</p>
+<p>1~9호선 전체를 10년 넘게 함께 담은 공개 자료는 OA-12252뿐이라, 지도와 군집은 이 자료로 만듭니다.</p>
+<div class="callout warn"><b>한계</b>이 자료는 <b>한 달 합계</b>라서 평일과 주말이 섞여 있습니다. 그래서 평일·주말 비교는 날짜별 기록이 있는 서울교통공사 자료로 따로 합니다.</div>
+<div class="callout key"><b>기억할 점</b>어떤 자료로 <b>무엇을 말할 수 있고 무엇은 말할 수 없는지</b>를 수집 단계에서 정해 두는 것이 이후 모든 해석의 기준이 됩니다.</div>
 
     <h3>API로 받기</h3>
-    <p>OA-12252는 Open API로 제공됩니다. 주소에 인증키, 응답 형식(json), 서비스 이름(<code>CardSubwayTime</code>), 가져올 행 범위(1~1000), 조회할 달(<code>YYYYMM</code>)을 차례로 넣으면 그 달의 역별 시간대별 승하차 인원이 돌아옵니다. 한 달은 약 620행이라 한 번 요청으로 다 받을 수 있습니다. 인증키는 열린데이터광장에서 무료로 신청할 수 있으며, 코드에 직접 적지 않고 환경변수나 별도 파일에서 읽습니다. 키가 저장소에 올라가면 누구나 내 이름으로 API를 쓸 수 있기 때문입니다.</p>
+<p>OA-12252는 Open API로 제공됩니다. 요청 주소는 아래 값을 차례로 이어 붙여 만듭니다.</p>
+<ul><li><b>인증키</b> — 열린데이터광장에서 무료로 신청</li><li><b>응답 형식</b> — <code>json</code></li><li><b>서비스 이름</b> — <code>CardSubwayTime</code></li><li><b>가져올 행 범위</b> — <code>1~1000</code> (한 달은 약 620행이라 한 번에 다 받음)</li><li><b>조회할 달</b> — <code>YYYYMM</code></li></ul>
+<div class="callout warn"><b>인증키는 코드에 적지 않습니다</b>환경변수나 별도 파일에서 읽습니다. 키가 저장소에 올라가면 누구나 내 이름으로 API를 쓸 수 있기 때문입니다.</div>
     <p class="src">수집 함수 (OA-12252 → data/raw/seoul_hourly_monthly/YYYYMM.json)</p>
 <pre><code>import json, os, time
 from pathlib import Path
@@ -106,21 +240,29 @@ def fetch_month(ym: str) -&gt; Path:
 months = [f"{y}{m:02d}" for y in range(2016, 2027) for m in range(1, 13)][:130]   # 2016.01–2026.10
 for ym in months:
     fetch_month(ym)</code></pre>
-    <p>코드에서 눈여겨볼 점은 세 가지입니다. 첫째, <b>이미 받은 달은 건너뜁니다.</b> 130번 요청하다 중간에 끊겨도 다시 실행하면 남은 달만 받습니다. 둘째, <code>assert</code>로 응답 코드와 행 수를 확인합니다. API가 오류 메시지를 정상 응답처럼 돌려주는 경우가 있어, 확인하지 않으면 빈 자료가 조용히 저장됩니다. 셋째, 요청 사이에 잠깐 쉽니다. 공공 API는 여러 사람이 함께 쓰는 자원입니다.</p>
-    <p>이 함수로 2024년 10월을 다시 받아 저장소의 원자료와 비교했더니 621행이 모두 같았습니다. 받은 한 행은 아래처럼 생겼습니다. 열 이름의 <code>HR_8_GET_OFF_NOPE</code>는 "8시대 하차 인원"이고, 이런 열이 04시부터 다음 날 03시까지 24시간 × 승하차 2가지로 48개 있습니다.</p>
+<p>코드에서 눈여겨볼 점은 세 가지입니다.</p>
+<ol><li><b>이미 받은 달은 건너뜁니다.</b> 130번 요청하다 중간에 끊겨도 다시 실행하면 남은 달만 받습니다.</li><li><b><code>assert</code>로 응답 코드와 행 수를 확인합니다.</b> API가 오류 메시지를 정상 응답처럼 돌려주는 경우가 있어, 확인하지 않으면 빈 자료가 조용히 저장됩니다.</li><li><b>요청 사이에 잠깐 쉽니다.</b> 공공 API는 여러 사람이 함께 쓰는 자원입니다.</li></ol>
+<p>이 함수로 2024년 10월을 다시 받아 저장소의 원자료와 비교했더니 <b>621행이 모두 같았습니다.</b></p>
+<p>받은 한 행은 아래처럼 생겼습니다. 열 이름의 <code>HR_8_GET_OFF_NOPE</code>는 “8시대 하차 인원”이고, 이런 열이 04시부터 다음 날 03시까지 24시간 × 승하차 2가지로 48개 있습니다.</p>
 <pre><code>{"USE_MM": "202410", "SBWY_ROUT_LN_NM": "1호선", "STTN": "서울역",
  "HR_4_GET_ON_NOPE": 573.0, "HR_4_GET_OFF_NOPE": 9.0,
  "HR_5_GET_ON_NOPE": 8623.0, "HR_5_GET_OFF_NOPE": 9367.0, ...}</code></pre>
     <p>130개월을 모두 받으면 79,444행이 됩니다. 서울교통공사 일별 자료는 공공데이터포털에서 연도별 CSV 파일로 내려받으며(2024년 한 해만 199,424행), 이 파일은 API가 아니라 내려받기 링크로 제공됩니다.</p>
-    <div class="try">직접 해보기 — <a href="index.html?v=explore">데이터 탐험</a>에서 역 이름을 검색하면, 이렇게 받은 자료로 만든 그 역의 시간대별 승하차 곡선을 볼 수 있습니다.</div>
+    <div class="try"><a href="index.html?v=explore">데이터 탐험</a>에서 역 이름을 검색하면, 이렇게 받은 자료로 만든 그 역의 시간대별 승하차 곡선을 볼 수 있습니다.</div>
     <ul class="more"><li><a href="https://data.seoul.go.kr/dataList/OA-12252/S/1/datasetView.do">서울 열린데이터광장 OA-12252 (자료 설명, 인증키 신청)</a></li><li><a href="https://requests.readthedocs.io/en/latest/user/quickstart/">requests 빠른 시작 — GET 요청과 JSON 응답</a></li><li><a href="https://www.data.go.kr/data/15048032/fileData.do">공공데이터포털 15048032 서울교통공사 일별 시간대별 승하차인원</a></li></ul>
   </section>
 
-  <section id="s2"><h2><small>STEP 02</small>정제와 관리</h2>
-    <p>공개 자료는 받은 그대로 분석할 수 있는 경우가 드뭅니다. 정제의 목표는 <b>"같은 것은 같게, 다른 것은 다르게"</b> 만드는 것입니다. 같은 역이 이름이 바뀌어 두 역으로 세어지면 안 되고, 같은 달이 두 번 들어가 두 배로 세어져도 안 됩니다. 반대로 실제로 이용이 달랐던 날을 오류로 보고 지워서도 안 됩니다. 이 단계의 코드는 <code>analysis/pipeline_map.py</code>(월 자료)와 <a href="assets/tutorial/data_preparation.html">analysis/data_preparation.ipynb</a>(일별 자료)에 있습니다.</p>
+<section id="s2" class="step"><div class="sh"><span class="no">02</span><div><h2>정제와 관리</h2><p class="take">원자료를 같은 표로 맞추고, 지워야 할 것과 지우면 안 되는 것을 구분합니다.</p></div></div>
+<p>공개 자료는 받은 그대로 분석할 수 있는 경우가 드뭅니다. 정제의 목표는 <b>“같은 것은 같게, 다른 것은 다르게”</b> 만드는 것입니다.</p>
+<ul><li>같은 역이 이름이 바뀌어 두 역으로 세어지면 안 됩니다.</li><li>같은 달이 두 번 들어가 두 배로 세어져도 안 됩니다.</li><li>반대로 실제로 이용이 달랐던 날을 오류로 보고 지워서도 안 됩니다.</li></ul>
+<div class="stats"><div class="stat"><b>628행</b><span>두 번 들어 있던 달(2026-03, 07) 제거</span></div><div class="stat"><b>3곳</b><span>이름이 바뀐 역 통일</span></div><div class="stat"><b>24곳</b><span>서울 밖 역 제외</span></div><div class="stat"><b>299곳</b><span>남은 서울 소재 역</span></div></div>
+<p>이 단계의 코드는 <code>analysis/pipeline_map.py</code>(월 자료)와 <a href="assets/tutorial/data_preparation.html">analysis/data_preparation.ipynb</a>(일별 자료)에 있습니다.</p>
+    <div class="callout info"><b>세부 과정이 길게 느껴진다면</b>결과만 궁금하다면 아래 <a href="#s2-6">정제 결과 요약 표</a>만 보고 <a href="#s3">STEP 03</a>으로 넘어가도 됩니다. 뒤 단계를 이해하는 데 필요한 것은 “무엇을 고쳤고, 무엇을 지웠는가”뿐입니다.</div>
 
     <h3>월 자료: 중복, 이름 변경, 노선 합치기</h3>
-    <p>OA-12252에서 발견한 문제는 세 가지입니다. 2026년 3월과 7월 자료가 두 번씩 들어 있었고(628행), 그 사이 이름이 바뀐 역이 세 곳 있었으며(신천 → 잠실새내, 뚝섬유원지 → 자양, 당고개 → 불암산), 9호선은 시기에 따라 "9호선", "9호선2단계", "9호선2~3단계"로 나뉘어 기록되어 있었습니다. 중복 행은 지우기 전에 <b>값까지 같은지</b> 먼저 확인합니다. 값이 다르다면 어느 쪽이 맞는지 따로 판단해야 하기 때문입니다.</p>
+<p>OA-12252에서 발견한 문제는 세 가지입니다.</p>
+<ol><li><b>중복 달.</b> 2026년 3월과 7월 자료가 두 번씩 들어 있었습니다(628행).</li><li><b>바뀐 역 이름.</b> 신천 → 잠실새내, 뚝섬유원지 → 자양, 당고개 → 불암산.</li><li><b>9호선 표기.</b> 시기에 따라 “9호선”, “9호선2단계”, “9호선2~3단계”로 나뉘어 기록되어 있었습니다.</li></ol>
+<div class="callout key"><b>지우기 전에 확인</b>중복 행은 지우기 전에 <b>값까지 같은지</b> 먼저 확인합니다. 값이 다르다면 어느 쪽이 맞는지 따로 판단해야 하기 때문입니다.</div>
     <p class="src">analysis/pipeline_map.py · load() 일부</p>
 <pre><code>LINES = {f"{i}호선": f"{i}호선" for i in range(1, 10)} | {"9호선2~3단계": "9호선", "9호선2단계": "9호선"}
 RENAME = {"신천": "잠실새내", "뚝섬유원지": "자양", "당고개": "불암산"}  # 옛 이름 → 지금 이름
@@ -137,7 +279,8 @@ log["duplicates_identical"] = bool(df[dup].groupby(key)[on + off].nunique().max(
 df = df.drop_duplicates(key)
 df["line"] = df["SBWY_ROUT_LN_NM"].map(LINES)     # 9호선 2·3단계 → 9호선
 df["name"] = df["STTN"].map(norm)</code></pre>
-    <p>그다음 서울 밖에 있는 역을 뺍니다. 역 좌표(OpenStreetMap)가 서울 자치구 경계 다각형 안에 있는지 <code>matplotlib.path.Path.contains_point</code>로 판정합니다. 지축·미사·하남검단산처럼 1~9호선이지만 서울 밖에 있는 역 24곳이 이렇게 빠졌고, 남은 서울 소재 역은 299곳입니다. 승차나 하차 한쪽이 하루 합의 5%도 안 되는 역(3호선 충무로, 6호선 연신내·신내)은 환승역을 다른 호선 쪽에 몰아서 집계한 것으로 보여 그룹을 매기지 않습니다.</p>
+<p>그다음 서울 밖에 있는 역을 뺍니다. 역 좌표(OpenStreetMap)가 서울 자치구 경계 다각형 안에 있는지 <code>matplotlib.path.Path.contains_point</code>로 판정합니다.</p>
+<ul><li><b>서울 밖 24곳 제외</b> — 지축·미사·하남검단산처럼 1~9호선이지만 서울 밖에 있는 역입니다. 남은 서울 소재 역은 299곳입니다.</li><li><b>한쪽만 기록된 역은 그룹을 매기지 않음</b> — 승차나 하차 한쪽이 하루 합의 5%도 안 되는 역(3호선 충무로, 6호선 연신내·신내)은 환승역을 다른 호선 쪽에 몰아서 집계한 것으로 보입니다.</li></ul>
 
     <h3>일별 자료: 해마다 바뀌는 형식</h3>
     <p>서울교통공사 일별 자료는 더 까다롭습니다. 해마다 파일 형식이 다르기 때문입니다. 본격적으로 읽기 전에 <b>열 이름만</b> 읽어(<code>nrows=0</code>) 해마다 비교해 보면 문제가 한눈에 보입니다.</p>
@@ -160,10 +303,15 @@ schema = pd.DataFrame(rows).set_index("year")</code></pre>
       <tr><td>2021</td><td class="n">26</td><td>있음</td><td>날짜</td><td>06시 이전</td><td>합 계</td></tr>
       <tr><td>2022–2024</td><td class="n">26</td><td>있음</td><td>수송일자</td><td>06시이전</td><td>24시이후</td></tr>
     </table>
-    <p>날짜 열 이름이 <code>날짜</code>였다가 <code>수송일자</code>로 바뀌고, 2016·2017년에는 호선 열이 없으며, 시간 구간의 시작과 끝이 해마다 다릅니다. 이렇게 형식이 바뀌는 자료(schema drift)는 해마다 따로 코드를 짜기보다, <b>모든 해가 공통으로 가진 가장 거친 구간</b>에 맞추는 편이 안전합니다. 여기서는 2020·2021년이 23시 이후를 한 칸으로 주기 때문에, 모든 해를 19칸(06시 이전, 06–07시 … 22–23시, 23시 이후)으로 맞췄습니다. 호선 열이 없는 해는 역번호에서 호선을 계산합니다(1xx~4xx는 1~4호선, 25xx~28xx는 5~8호선).</p>
+<p>표에서 보이는 차이는 세 가지입니다.</p>
+<ul><li>날짜 열 이름이 <code>날짜</code>였다가 <code>수송일자</code>로 바뀝니다.</li><li>2016·2017년에는 호선 열이 없습니다.</li><li>시간 구간의 시작과 끝이 해마다 다릅니다.</li></ul>
+<div class="callout key"><b>해결 방법</b>이렇게 형식이 바뀌는 자료(schema drift)는 해마다 따로 코드를 짜기보다 <b>모든 해가 공통으로 가진 가장 거친 구간</b>에 맞추는 편이 안전합니다. 2020·2021년이 23시 이후를 한 칸으로 주기 때문에, 모든 해를 <b>19칸</b>(06시 이전, 06–07시 … 22–23시, 23시 이후)으로 맞췄습니다.</div>
+<p>호선 열이 없는 해는 역번호에서 호선을 계산합니다(1xx~4xx는 1~4호선, 25xx~28xx는 5~8호선).</p>
 
     <h3>숨어 있는 오류: 소계 칸</h3>
-    <p>열 이름이 맞아도 값이 밀려 있을 수 있습니다. 2024년 4월 파일은 13–14시 자리에 <b>앞 칸들의 합계(소계)</b>가 들어 있어 그 뒤 시간대가 모두 한 칸씩 밀려 있었습니다. 이런 오류는 열 이름으로는 보이지 않으므로 값의 성질로 찾습니다. "어떤 칸의 값이 바로 앞까지의 누적 합과 같은 행"이 한 달 안에서 절반을 넘으면 소계 칸으로 보고, 그 칸을 빼고 뒤 칸들을 당깁니다.</p>
+<p>열 이름이 맞아도 값이 밀려 있을 수 있습니다.</p>
+<div class="callout warn"><b>2024년 4월 파일</b>13–14시 자리에 <b>앞 칸들의 합계(소계)</b>가 들어 있어 그 뒤 시간대가 모두 한 칸씩 밀려 있었습니다.</div>
+<p>이런 오류는 열 이름으로는 보이지 않으므로 <b>값의 성질</b>로 찾습니다. 어떤 칸의 값이 바로 앞까지의 누적 합과 같은 행이 한 달 안에서 절반을 넘으면 소계 칸으로 보고, 그 칸을 빼고 뒤 칸들을 당깁니다.</p>
     <p class="src">analysis/data_preparation.ipynb · 4절 fix_subtotal()</p>
 <pre><code>def fix_subtotal(df, hour_cols):
     V = df[hour_cols].to_numpy(float)
@@ -179,20 +327,22 @@ schema = pd.DataFrame(rows).set_index("year")</code></pre>
             df.loc[m, hour_cols[-1]] = 0
             fixes.append(f"{per} {hour_cols[k]} ({share[per]:.0%} 행)")
     return df, fixes</code></pre>
-    <p>9년치 파일 가운데 이 규칙에 걸린 것은 2024년 4월 13–14시 칸 하나였고, 그 달 행의 99.99%(16,322행)가 해당했습니다. 우연히 누적 합과 같아지는 행은 극히 드물기 때문에 "절반 이상"이라는 기준은 실제 소계 칸만 골라냅니다.</p>
+<div class="callout info"><b>결과</b>9년치 파일 가운데 이 규칙에 걸린 것은 2024년 4월 13–14시 칸 하나였고, 그 달 행의 <b>99.99%(16,322행)</b>가 해당했습니다. 우연히 누적 합과 같아지는 행은 극히 드물기 때문에 “절반 이상”이라는 기준은 실제 소계 칸만 골라냅니다.</div>
 
     <h3>wide에서 long으로</h3>
-    <p>원자료는 한 행에 시간대 19칸이 옆으로 늘어선 <b>wide</b> 형식입니다. 사람이 읽기에는 편하지만, "시간대별 평균"처럼 시간대를 기준으로 묶는 계산에는 불편합니다. 그래서 한 행이 (날짜, 역, 승하차, 시간대, 인원) 하나의 관측이 되도록 <b>long</b> 형식(tidy data)으로 바꿉니다.</p>
+<p>원자료는 한 행에 시간대 19칸이 옆으로 늘어선 <b>wide</b> 형식입니다. 시간대를 기준으로 묶는 계산(예: 시간대별 평균)에는 불편하므로, 한 행이 하나의 관측이 되는 <b>long</b> 형식(tidy data)으로 바꿉니다.</p>
+<div class="vs"><div class="old"><h4>WIDE · 원자료</h4>한 행에 시간대 19칸이 옆으로 늘어섭니다. 사람이 읽기에는 편합니다.</div><div class="new"><h4>LONG · 정리한 자료</h4>한 행 = (날짜, 역, 승하차, 시간대, 인원) 하나의 관측입니다. 시간대 기준 계산에 편합니다.</div></div>
     <p class="src">analysis/data_preparation.ipynb · 5절 to_long()</p>
 <pre><code>def to_long(df, hour_cols):
     long = df.melt(id_vars=["date", "code", "dir"], value_vars=hour_cols,
                    var_name="hour_col", value_name="riders")
     long["bin"] = long["hour_col"].map(hour_bin)     # 해마다 다른 열 이름 → 공통 19칸 번호
     return long.groupby(["date", "code", "dir", "bin"], as_index=False)["riders"].sum()</code></pre>
-    <p>2024년 자료는 199,424행(wide)에서 3,789,056행(long)이 됩니다. 행이 19배 늘지만, 이제 어느 해 자료든 같은 다섯 열을 가지므로 9년치를 한 방식으로 다룰 수 있습니다.</p>
+<p>2024년 자료는 <b>199,424행(wide)에서 3,789,056행(long)</b>이 됩니다. 행이 19배 늘지만, 이제 어느 해 자료든 같은 다섯 열을 가지므로 9년치를 한 방식으로 다룰 수 있습니다.</p>
 
     <h3>이상한 날 찾기</h3>
-    <p>마지막으로 날짜 단위의 이상값을 봅니다. 서울 전체의 07–09시 하차 비중은 평일 중앙값이 0.098, 주말 중앙값이 0.029로 크게 다릅니다. 그 중간(0.063)을 경계로 두고 "평일인데 주말처럼 보이는 날"을 찾았더니 2017·2018·2019·2020·2023·2024년의 <b>5월 1일</b>이 나왔습니다. 모두 근로자의 날이 평일이었던 해입니다. 공휴일은 아니지만 많은 회사가 쉬는 날이라, 평일 평균을 흐리지 않도록 평일에서 빼고 따로 셉니다.</p>
+<p>마지막으로 날짜 단위의 이상값을 봅니다. 서울 전체의 07–09시 하차 비중은 평일 중앙값이 <b>0.098</b>, 주말 중앙값이 <b>0.029</b>로 크게 다릅니다. 그 중간(0.063)을 경계로 두고 “평일인데 주말처럼 보이는 날”을 찾았습니다.</p>
+<div class="callout info"><b>찾은 날: 5월 1일</b>2017·2018·2019·2020·2023·2024년의 5월 1일이 나왔습니다. 모두 근로자의 날이 평일이었던 해입니다. 공휴일은 아니지만 많은 회사가 쉬는 날이라, 평일 평균을 흐리지 않도록 평일에서 빼고 따로 셉니다.</div>
     <p>한 시간대만 이상한 날도 찾습니다. 날마다 17–18시 비중을 구하고, 앞뒤 15일의 중앙값과의 차이를 <b>MAD(중앙값 절대 편차)</b>로 나눈 robust z 점수를 계산합니다. 평균과 표준편차 대신 중앙값과 MAD를 쓰는 이유는 이상값 자체가 기준을 끌어당기지 않게 하기 위해서입니다.</p>
     <p class="src">analysis/data_preparation.ipynb · 6-2절</p>
 <pre><code>share17 = (sys_bin[("on", 12)] + sys_bin[("off", 12)]) / sys_total       # 12번 칸 = 17–18시
@@ -204,10 +354,13 @@ for k in ("weekday", "weekend"):                                       # 평일�
     z_parts.append((resid - resid.median()) / (1.4826 * mad))
 robust_z = pd.concat(z_parts).sort_index()
 flag = robust_z[robust_z.abs() &gt; 3.5]</code></pre>
-    <p>9년 동안 z가 가장 낮은 6일이 모두 <b>2020년 9월 24~29일</b>이었습니다(z = −3.4 ~ −12.2). 한 시간대만 일주일 내내 20% 낮고 일부 역에는 음수 값까지 있어, 실제 이용 변화보다 집계 오류로 보고 2020-09-24~30을 모든 역에서 뺐습니다. 반대로 z가 크게 높은 날(130일)은 95%가 다음 날이 주말이나 공휴일인 날이었습니다. 이런 날은 사람들이 실제로 다르게 움직인 날이므로 지우지 않습니다. 이상값을 찾는 것과 지우는 것은 다른 결정이며, 지울 때는 이유를 기록해 두어야 합니다.</p>
+<p>z 점수가 낮은 쪽과 높은 쪽은 다르게 다룹니다.</p>
+<div class="vs"><div class="old"><h4>z가 가장 낮은 6일 → 뺌</h4>모두 <b>2020년 9월 24~29일</b>(z = −3.4 ~ −12.2). 한 시간대만 일주일 내내 20% 낮고 일부 역에는 음수 값까지 있어 집계 오류로 보고 2020-09-24~30을 모든 역에서 뺐습니다.</div><div class="new"><h4>z가 크게 높은 130일 → 둠</h4>95%가 다음 날이 주말이나 공휴일인 날이었습니다. 사람들이 실제로 다르게 움직인 날이므로 지우지 않습니다.</div></div>
+<div class="callout key"><b>기억할 점</b>이상값을 찾는 것과 지우는 것은 다른 결정이며, 지울 때는 이유를 기록해 두어야 합니다.</div>
 
     <h3>정제가 맞았는지 확인하기</h3>
-    <p>정제 결과는 다른 자료와 맞춰 보아야 믿을 수 있습니다. 같은 역·같은 달의 합계를 일별 자료와 월 자료(OA-12252)에서 각각 구해 비교하면, 비율이 1.0016~1.0084로 1% 안에서 일치합니다. 또 노트북으로 처음부터 다시 만든 결과를 사이트가 쓰는 자료와 비교했더니, 평일·주말 시간대 평균 4,620/4,620, 월별 시간대 평균 3,257/3,257이 모두 같았습니다.</p>
+<p>정제 결과는 다른 자료와 맞춰 보아야 믿을 수 있습니다.</p>
+<ul><li><b>월 자료와 대조</b> — 같은 역·같은 달의 합계를 일별 자료와 월 자료(OA-12252)에서 각각 구하면 비율이 1.0016~1.0084로 1% 안에서 일치합니다.</li><li><b>처음부터 다시 만들기</b> — 노트북으로 다시 만든 결과를 사이트가 쓰는 자료와 비교했더니, 평일·주말 시간대 평균 4,620/4,620, 월별 시간대 평균 3,257/3,257이 모두 같았습니다.</li></ul>
     <table>
       <tr><th>정제 항목</th><th>결과</th></tr>
       <tr><td>월 자료 원본</td><td>130개월, 79,444행</td></tr>
@@ -221,20 +374,25 @@ flag = robust_z[robust_z.abs() &gt; 3.5]</code></pre>
       <tr><td>모든 역에서 뺀 날</td><td>2020-09-24 ~ 09-30 (17–18시 집계 오류)</td></tr>
       <tr><td>월 자료와 대조</td><td>같은 역·달 합계 비율 1.0016 ~ 1.0084</td></tr>
     </table>
-    <div class="try">직접 해보기 — 지도 화면 오른쪽 위 <b>출처·방법·한계</b> 버튼을 누르면 정제 기록 전체를 볼 수 있습니다. <a href="index.html?v=compare">패턴 비교</a>에서 5월 1일이 들어간 달을 떠올리며 평일과 주말 곡선을 비교해 보세요.</div>
+    <div class="try">지도 화면 오른쪽 위 <b>출처·방법·한계</b> 버튼을 누르면 정제 기록 전체를 볼 수 있습니다. <a href="index.html?v=compare">패턴 비교</a>에서 5월 1일이 들어간 달을 떠올리며 평일과 주말 곡선을 비교해 보세요.</div>
     <ul class="more"><li><a href="https://www.jstatsoft.org/article/view/v059i10">Hadley Wickham, "Tidy Data" (Journal of Statistical Software, 2014)</a></li><li><a href="https://pandas.pydata.org/docs/reference/api/pandas.melt.html">pandas.melt 문서</a> · <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html">drop_duplicates 문서</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST/SEMATECH e-Handbook — 이상값 찾기와 MAD 기반 수정 z 점수</a></li><li><a href="https://matplotlib.org/stable/api/path_api.html#matplotlib.path.Path.contains_point">matplotlib.path.Path.contains_point (점이 다각형 안에 있는지)</a></li></ul>
   </section>
 
-  <section id="s3"><h2><small>STEP 03</small>탐색적 분석(EDA): 인원과 비중</h2>
-    <p>정제한 자료로 바로 군집분석을 하고 싶겠지만, 그 전에 자료가 어떻게 생겼는지 그림으로 봐야 합니다. 탐색적 분석(EDA)은 모델이 무엇을 보게 될지 미리 확인하는 단계입니다. 여기서 확인할 것은 하나입니다. <b>역을 비교할 때 '몇 명'을 볼 것인가, '언제 많은가'를 볼 것인가?</b></p>
+<section id="s3" class="step"><div class="sh"><span class="no">03</span><div><h2>탐색적 분석(EDA): 인원과 비중</h2><p class="take">역의 규모가 아니라 하루의 모양을 비교하기 위해, 인원을 비중으로 바꿉니다.</p></div></div>
+<p>정제한 자료로 바로 군집분석을 하고 싶겠지만, 그 전에 자료가 어떻게 생겼는지 그림으로 봐야 합니다. 탐색적 분석(EDA)은 모델이 무엇을 보게 될지 미리 확인하는 단계입니다.</p>
+<div class="ask light"><small>이 단계에서 확인할 것</small>역을 비교할 때 <b>‘몇 명’</b>을 볼 것인가, <b>‘언제 많은가’</b>를 볼 것인가?</div>
 
     <h3>역 사이의 규모 차이</h3>
-    <p>먼저 역마다 하루에 몇 명이 오가는지 봅니다. 2024년 서울 소재 역 295곳의 하루 승하차 인원은 가장 적은 9호선 구반포가 약 2,400명, 가장 많은 2호선 잠실이 약 155,900명으로 60배 넘게 차이 납니다. 가운데 80%만 봐도 9,027명에서 58,219명까지 6배 넘게 벌어집니다. 분포가 오른쪽으로 길게 늘어져 있어 로그 눈금으로 그렸습니다.</p>
+<p>먼저 역마다 하루에 몇 명이 오가는지 봅니다. 2024년 서울 소재 역 295곳의 하루 승하차 인원입니다.</p>
+<div class="stats"><div class="stat"><b>약 2,400명</b><span>가장 적은 역 · 9호선 구반포</span></div><div class="stat"><b>약 155,900명</b><span>가장 많은 역 · 2호선 잠실</span></div><div class="stat"><b>60배 넘게</b><span>최소와 최대의 차이</span></div><div class="stat"><b>6배 넘게</b><span>가운데 80%만 봐도 (9,027 ~ 58,219명)</span></div></div>
+<p>분포가 오른쪽으로 길게 늘어져 있어 로그 눈금으로 그렸습니다.</p>
     <figure><img src="assets/tutorial/fig_3_1_station_totals.png" alt="2024년 역별 하루 승하차 인원 히스토그램, 로그 눈금"><figcaption>그림 3-1. 2024년 역별 하루 승하차 인원 (12개월 합계 ÷ 날 수). 점선은 하위 10%, 50%, 90% 지점.</figcaption></figure>
-    <p>이 상태로 48칸을 비교하면 거리 계산이 규모에 끌려갑니다. 큰 역끼리는 모양이 달라도 가깝게, 작은 역과 큰 역은 모양이 같아도 멀게 나옵니다. 우리가 묻는 것은 "얼마나 붐비는가"가 아니라 "하루를 어떻게 보내는가"이므로, 규모를 빼고 모양만 남겨야 합니다.</p>
+<div class="callout warn"><b>문제</b>이 상태로 48칸을 비교하면 거리 계산이 <b>규모</b>에 끌려갑니다. 큰 역끼리는 모양이 달라도 가깝게, 작은 역과 큰 역은 모양이 같아도 멀게 나옵니다.</div>
+<p>우리가 묻는 것은 “얼마나 붐비는가”가 아니라 “하루를 어떻게 보내는가”이므로, 규모를 빼고 <b>모양만</b> 남겨야 합니다.</p>
 
     <h3>규모를 빼고 모양만 남기기</h3>
-    <p>방법은 간단합니다. 역·연도마다 48칸 값을 그 역의 하루 합으로 나눕니다. 그러면 48칸의 합이 1이 되고, 각 칸은 "그 역의 하루 이용 가운데 이 시간대·방향이 차지하는 비중"이 됩니다. 월 자료는 달마다 날 수가 다르므로, 먼저 관측한 달의 합계를 그 달들의 날 수로 나눠 하루 평균을 만든 뒤 비중을 구합니다.</p>
+<p>방법은 간단합니다. 역·연도마다 48칸 값을 그 역의 하루 합으로 나눕니다. 그러면 48칸의 합이 1이 되고, 각 칸은 “그 역의 하루 이용 가운데 이 시간대·방향이 차지하는 비중”이 됩니다.</p>
+<p>월 자료는 달마다 날 수가 다르므로, 먼저 관측한 달의 합계를 그 달들의 날 수로 나눠 하루 평균을 만든 뒤 비중을 구합니다.</p>
     <p class="src">analysis/pipeline_map.py · main() 일부</p>
 <pre><code># 역·연도 집계: 관측한 달의 합 ÷ 그 달들의 날 수 = 하루 평균
 agg = {}
@@ -246,31 +404,40 @@ for (i, y), g in df.groupby(["id", "year"]):
 # 군집에 쓰는 역·연도: 서울 소재, 6개월 이상 관측, 한쪽 기록만 있는 역 제외
 keys = [k for k in agg if k[0] in seoul_ids and agg[k]["months"] &gt;= MIN_MONTHS and not agg[k]["partial"]]
 X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1 → 규모를 뺀 '모양'</code></pre>
-    <p>아래 그림은 이 변환이 무엇을 바꾸는지 보여 줍니다. 왼쪽의 쌍문(4호선)과 여의도(5호선)는 하루 이용 인원이 약 5만 5천 명으로 거의 같습니다. 그런데 여의도는 08–09시에 하루 하차의 큰 몫이 몰리고, 쌍문은 저녁 18–19시에 하차가 가장 많습니다. 출근하는 사람이 내리는 역과 퇴근하는 사람이 돌아오는 역입니다. 오른쪽의 수유(4호선)와 공항시장(9호선)은 규모가 10배 넘게 차이 나서 위쪽 인원 그림에서는 전혀 닮아 보이지 않지만, 아래쪽 비중 그림에서는 두 곡선이 거의 겹칩니다.</p>
+<p>아래 그림은 이 변환이 무엇을 바꾸는지 보여 줍니다.</p>
+<ul><li><b>왼쪽 — 인원은 같고 모양은 다름.</b> 쌍문(4호선)과 여의도(5호선)는 하루 이용 인원이 약 5만 5천 명으로 거의 같습니다. 그런데 여의도는 08–09시에 하루 하차의 큰 몫이 몰리고, 쌍문은 저녁 18–19시에 하차가 가장 많습니다. 출근하는 사람이 내리는 역과 퇴근하는 사람이 돌아오는 역입니다.</li><li><b>오른쪽 — 인원은 다르고 모양은 같음.</b> 수유(4호선)와 공항시장(9호선)은 규모가 10배 넘게 차이 나서 위쪽 인원 그림에서는 전혀 닮아 보이지 않지만, 아래쪽 비중 그림에서는 두 곡선이 거의 겹칩니다.</li></ul>
     <figure><img src="assets/tutorial/fig_3_2_scale_vs_shape.png" alt="쌍문과 여의도, 수유와 공항시장의 시간대별 하차 인원과 비중 비교"><figcaption>그림 3-2. 위는 하차 인원, 아래는 하루 승하차 합으로 나눈 비중. 인원이 비슷한 두 역(왼쪽)은 모양이 다르고, 인원이 10배 차이 나는 두 역(오른쪽)은 모양이 같다.</figcaption></figure>
-    <p>두 모양이 얼마나 다른지는 하나의 숫자로 잴 수 있습니다. 비중 벡터 두 개의 칸별 차이의 절댓값을 모두 더해 2로 나누면, "한 역의 하루 이용 중 몇 %를 다른 시간대로 옮겨야 다른 역과 같은 모양이 되는가"가 됩니다(total variation distance). 수유와 공항시장은 0.042, 즉 4.2%만 옮기면 같아지고, 쌍문과 여의도는 0.52로 절반 넘게 옮겨야 합니다. 같은 규모의 역끼리 비교한 쌍 가운데 이보다 큰 차이도 여럿 있습니다(시청·신대방 0.53, 회현·까치산 0.54).</p>
+<p>두 모양이 얼마나 다른지는 하나의 숫자로 잴 수 있습니다. 비중 벡터 두 개의 칸별 차이의 절댓값을 모두 더해 2로 나누면, <b>“한 역의 하루 이용 중 몇 %를 다른 시간대로 옮겨야 다른 역과 같은 모양이 되는가”</b>가 됩니다(total variation distance).</p>
+<div class="stats"><div class="stat"><b>0.042</b><span>수유 · 공항시장 — 4.2%만 옮기면 같아짐</span></div><div class="stat"><b>0.52</b><span>쌍문 · 여의도 — 절반 넘게 옮겨야 함</span></div></div>
+<p>같은 규모의 역끼리 비교한 쌍 가운데 이보다 큰 차이도 여럿 있습니다(시청·신대방 0.53, 회현·까치산 0.54).</p>
     <p class="src">두 역의 모양 차이 (0 = 같음, 1 = 전혀 겹치지 않음)</p>
 <pre><code>def shape_distance(a, b):
     """비중 벡터 두 개의 total variation distance = 옮겨야 하는 이용 비중."""
     return 0.5 * np.abs(a / a.sum() - b / b.sum()).sum()</code></pre>
 
     <h3>같은 비중, 다른 이야기: 2020년</h3>
-    <p>인원과 비중이 서로 다른 이야기를 한다는 것은 서울 전체에서도 보입니다. 아래 그림의 막대는 해마다 하루 하차 인원, 선은 그중 07–09시에 내린 사람의 비중입니다. 2020년 하루 이용은 2019년보다 약 28% 줄었습니다. 그런데 같은 해 아침 하차 비중은 15.6%에서 17.9%로 올랐습니다.</p>
+<p>인원과 비중이 서로 다른 이야기를 한다는 것은 서울 전체에서도 보입니다. 아래 그림의 막대는 해마다 하루 하차 인원, 선은 그중 07–09시에 내린 사람의 비중입니다.</p>
+<div class="stats"><div class="stat"><b>약 −28%</b><span>2020년 하루 이용 (2019년 대비)</span></div><div class="stat"><b>15.6% → 17.9%</b><span>같은 해 07–09시 하차 비중</span></div></div>
     <figure><img src="assets/tutorial/fig_3_3_system_by_year.png" alt="연도별 서울 지하철 하루 하차 인원과 07-09시 하차 비중"><figcaption>그림 3-3. 연도별 하루 하차 인원(막대)과 07–09시 하차 비중(선). 2026년은 1–10월만 있음. 오른쪽 축은 0이 아니라 15%대에서 시작하므로 선의 기울기가 실제보다 커 보인다.</figcaption></figure>
-    <p>인원만 보면 "모두가 지하철을 덜 탔다"로 읽히지만, 비중을 함께 보면 <b>줄어든 것은 주로 출근 외의 이동</b>이었다는 해석이 가능합니다. 출근은 상당 부분 이어졌고, 약속이나 여가처럼 미룰 수 있는 이동이 더 많이 줄면서 하루 중 아침이 차지하는 몫이 커진 것입니다. 이후 인원이 회복되면서 비중도 2019년 수준으로 천천히 돌아가고 있습니다. 다만 이것은 월 합계 자료에서 본 관찰이며, 재택근무나 학교 수업 방식 같은 다른 변화도 함께 있었으므로 원인을 하나로 단정할 수는 없습니다.</p>
-    <p>EDA에서 얻은 결론은 군집분석의 입력을 정합니다. <b>역을 묶을 때는 인원이 아니라 비중을 쓴다.</b> 규모는 지도에서 점 크기로 따로 보여 주고, 묶음은 하루의 모양만으로 만듭니다. 또 2020·2021년처럼 전체 모양이 크게 흔들린 해가 있으므로, 다음 단계에서는 해마다 따로 묶지 않고 모든 해를 함께 학습해 같은 기준으로 비교합니다.</p>
+<p>인원만 보면 “모두가 지하철을 덜 탔다”로 읽히지만, 비중을 함께 보면 <b>줄어든 것은 주로 출근 외의 이동</b>이었다는 해석이 가능합니다. 출근은 상당 부분 이어졌고, 약속이나 여가처럼 미룰 수 있는 이동이 더 많이 줄면서 하루 중 아침이 차지하는 몫이 커진 것입니다. 이후 인원이 회복되면서 비중도 2019년 수준으로 천천히 돌아가고 있습니다.</p>
+<div class="callout warn"><b>해석의 한계</b>이것은 월 합계 자료에서 본 관찰이며, 재택근무나 학교 수업 방식 같은 다른 변화도 함께 있었으므로 원인을 하나로 단정할 수는 없습니다.</div>
+<div class="callout key"><b>EDA의 결론 — 군집의 입력을 정합니다</b><b>역을 묶을 때는 인원이 아니라 비중을 쓴다.</b> 규모는 지도에서 점 크기로 따로 보여 주고, 묶음은 하루의 모양만으로 만듭니다. 또 2020·2021년처럼 전체 모양이 크게 흔들린 해가 있으므로, 다음 단계에서는 해마다 따로 묶지 않고 모든 해를 함께 학습해 같은 기준으로 비교합니다.</div>
     <p class="src">그림 다시 만들기 — 원자료 없이 저장소의 사이트 자료만으로 실행됩니다</p>
 <pre><code>python site/assets/tutorial/make_figures.py   # → site/assets/tutorial/fig_3_*.png</code></pre>
-    <div class="try">직접 해보기 — <a href="index.html?v=explore&amp;y=2024&amp;st=4-%EC%8C%8D%EB%AC%B8">데이터 탐험에서 2024년 쌍문역 열기</a>. 이어서 검색창에 여의도를 넣어 두 역의 곡선을 비교해 보세요. 아래 연도 막대를 2019와 2020으로 바꿔 보면 같은 역의 모양이 어떻게 달라졌는지도 볼 수 있습니다.</div>
+    <div class="try"><a href="index.html?v=explore&amp;y=2024&amp;st=4-%EC%8C%8D%EB%AC%B8">데이터 탐험에서 2024년 쌍문역 열기</a>. 이어서 검색창에 여의도를 넣어 두 역의 곡선을 비교해 보세요. 아래 연도 막대를 2019와 2020으로 바꿔 보면 같은 역의 모양이 어떻게 달라졌는지도 볼 수 있습니다.</div>
     <ul class="more"><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm">NIST/SEMATECH e-Handbook — 탐색적 자료 분석(EDA)이란</a></li><li><a href="https://en.wikipedia.org/wiki/Total_variation_distance_of_probability_measures">Total variation distance (위키백과)</a></li><li><a href="https://matplotlib.org/stable/gallery/subplots_axes_and_figures/two_scales.html">matplotlib — 축 두 개로 그리기(twinx)</a></li></ul>
   </section>
 
-  <section id="s4"><h2><small>STEP 04</small>군집분석: 비슷한 하루를 보내는 역</h2>
-    <p>이제 역마다 48개 비중으로 된 "하루의 모양"이 있습니다. 비슷한 모양끼리 묶는 일은 정답(라벨)이 없는 상태에서 구조를 찾는 <b>비지도 학습</b>입니다. 여기서는 가장 기본적인 군집 방법인 <b>K-means</b>를 씁니다. K-means는 k개의 중심점을 놓고, 각 역을 가장 가까운 중심에 배정한 뒤 중심을 그 역들의 평균으로 옮기는 일을 더 이상 바뀌지 않을 때까지 반복합니다. 그러면 각 중심은 그 그룹의 "평균적인 하루"가 됩니다.</p>
-    <p>군집에 넣는 값은 <b>48개 비중뿐</b>입니다. 역 이름, 좌표, 호선, 구, 이용 인원은 넣지 않습니다. 그래야 나중에 "같은 그룹 역들이 실제로 비슷한 동네에 있는가"를 물었을 때 그 답이 군집 과정에서 미리 정해진 것이 아니게 됩니다. 앞 단계 코드의 <code>X</code>를 만드는 줄에서 볼 수 있듯이, 입력 행렬에는 시간대 값만 들어 있습니다. 아래 <code>cluster()</code>에 함께 넘기는 <code>sids</code>(역 번호)는 안정성을 잴 때 역 단위로 다시 뽑는 데만 쓰고, K-means에는 <code>KMeans(...).fit(X)</code>처럼 <code>X</code>만 들어갑니다.</p>
+<section id="s4" class="step"><div class="sh"><span class="no">04</span><div><h2>군집분석: 비슷한 하루를 보내는 역</h2><p class="take">하루의 모양이 비슷한 역끼리 K-means로 묶고, 그룹 수 k=6을 고른 근거를 봅니다.</p></div></div>
+<p>이제 역마다 48개 비중으로 된 “하루의 모양”이 있습니다. 비슷한 모양끼리 묶는 일은 정답(라벨)이 없는 상태에서 구조를 찾는 <b>비지도 학습</b>입니다. 여기서는 가장 기본적인 군집 방법인 <b>K-means</b>를 씁니다.</p>
+<ol><li>k개의 중심점을 놓습니다.</li><li>각 역을 가장 가까운 중심에 배정합니다.</li><li>중심을 그 역들의 평균으로 옮깁니다.</li><li>더 이상 바뀌지 않을 때까지 2~3을 반복합니다.</li></ol>
+<p>그러면 각 중심은 그 그룹의 <b>“평균적인 하루”</b>가 됩니다.</p>
+<div class="callout key"><b>군집에 넣는 값은 48개 비중뿐</b>역 이름, 좌표, 호선, 구, 이용 인원은 넣지 않습니다. 그래야 나중에 “같은 그룹 역들이 실제로 비슷한 동네에 있는가”를 물었을 때 그 답이 군집 과정에서 미리 정해진 것이 아니게 됩니다.</div>
+<p>앞 단계 코드의 <code>X</code>를 만드는 줄에서 볼 수 있듯이, 입력 행렬에는 시간대 값만 들어 있습니다. 아래 <code>cluster()</code>에 함께 넘기는 <code>sids</code>(역 번호)는 안정성을 잴 때 역 단위로 다시 뽑는 데만 쓰고, K-means에는 <code>KMeans(...).fit(X)</code>처럼 <code>X</code>만 들어갑니다.</p>
 
     <h3>모든 해를 함께 학습하기</h3>
-    <p>해마다 따로 군집하면 2019년의 그룹 A와 2021년의 그룹 A가 같은 모양이라는 보장이 없습니다. 그래서 2016년부터 2026년까지 <b>모든 역·연도(3,218개)를 한꺼번에</b> 학습해 중심을 고정하고, 각 해의 역을 이 고정 중심 가운데 가장 가까운 곳에 배정합니다. 이렇게 하면 "이 역이 2019년과 2021년에 다른 그룹에 있다"는 말이 같은 기준 위에서 의미를 갖습니다. 6개월 이상 관측한 역·연도만 학습에 쓰고, 한쪽 기록만 있는 역은 뺍니다.</p>
+<p>해마다 따로 군집하면 2019년의 그룹 A와 2021년의 그룹 A가 같은 모양이라는 보장이 없습니다. 그래서 2016년부터 2026년까지 <b>모든 역·연도(3,218개)를 한꺼번에</b> 학습해 중심을 고정하고, 각 해의 역을 이 고정 중심 가운데 가장 가까운 곳에 배정합니다.</p>
+<ul><li>이렇게 하면 “이 역이 2019년과 2021년에 다른 그룹에 있다”는 말이 <b>같은 기준 위에서</b> 의미를 갖습니다.</li><li>6개월 이상 관측한 역·연도만 학습에 쓰고, 한쪽 기록만 있는 역은 뺍니다.</li></ul>
     <p class="src">analysis/pipeline_map.py · cluster()</p>
 <pre><code>def cluster(X, sids, rng):
     """X: 역·연도 비중 벡터. 부트스트랩은 '역' 단위로 뽑는다(같은 역의 여러 해가 함께 움직이게)."""
@@ -295,11 +462,16 @@ X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1
     C = fits[K].cluster_centers_
     order = np.argsort([-describe(c)["morning_off"] for c in C])   # 아침 하차가 큰 순서로 A, B, C …
     return K, C[order], metrics</code></pre>
-    <p><code>n_init=30</code>은 시작 중심을 30번 다르게 놓고 가장 좋은 결과를 고른다는 뜻입니다. K-means는 시작점에 따라 결과가 달라질 수 있어서 한 번만 돌리면 운이 나쁜 결과를 받을 수 있습니다. <code>random_state</code>를 고정해 두었기 때문에 누가 다시 실행해도 같은 그룹이 나옵니다. 실제로 저장소의 정리된 자료로 처음부터 다시 학습했을 때 3,218개 역·연도 모두 사이트의 그룹과 같았습니다.</p>
+<p><code>n_init=30</code>은 시작 중심을 30번 다르게 놓고 가장 좋은 결과를 고른다는 뜻입니다. K-means는 시작점에 따라 결과가 달라질 수 있어서 한 번만 돌리면 운이 나쁜 결과를 받을 수 있습니다.</p>
+<p><code>random_state</code>를 고정해 두었기 때문에 누가 다시 실행해도 같은 그룹이 나옵니다. 실제로 저장소의 정리된 자료로 처음부터 다시 학습했을 때 <b>3,218개 역·연도 모두 사이트의 그룹과 같았습니다.</b></p>
 
     <h3>k를 몇으로 할까</h3>
-    <p>K-means의 가장 어려운 결정은 그룹 수 k입니다. 흔히 쓰는 <b>실루엣 점수</b>는 "같은 그룹 안은 가깝고 다른 그룹과는 먼 정도"를 −1~1로 잽니다. 그런데 이 자료에서 실루엣은 k=2일 때 가장 높습니다(0.454). Davies–Bouldin, Calinski–Harabasz 같은 다른 점수도 모두 k=2를 고릅니다. k=2는 "아침에 내리는 역"과 "아침에 타는 역" 두 덩어리뿐입니다. 하루 곡선처럼 모양이 연속적으로 변하는 자료에서는 이런 점수들이 작은 k를 고르는 경향이 있어서, 점수 하나만으로는 판단하기 어렵습니다.</p>
-    <p>그래서 두 가지 기준을 함께 봤습니다. 첫째는 <b>안정성</b>입니다. 역을 복원 추출해 다시 학습해도 같은 묶음이 나오는지를 ARI(조정 랜드 지수, 1이면 완전히 같음)로 잽니다. 안정성이 0.8 이상인 가장 큰 k는 6입니다. 둘째는 <b>해석 가능성</b>입니다. 그룹 중심 곡선에 "아침 하차·낮 활동형"처럼 모양을 그대로 묘사하는 이름을 규칙으로 붙였을 때, 모든 그룹 이름이 서로 다른 가장 큰 k도 6입니다. k=5, 7, 8에서는 같은 이름이 둘씩 생기는데, 이는 늘어난 그룹이 모양으로는 구분되지 않는다는 뜻입니다. 서로 다른 두 기준이 같은 답을 가리킨다는 점이 k=6의 근거입니다.</p>
+<p>K-means의 가장 어려운 결정은 그룹 수 k입니다. 흔히 쓰는 <b>실루엣 점수</b>는 “같은 그룹 안은 가깝고 다른 그룹과는 먼 정도”를 −1~1로 잽니다.</p>
+<div class="callout warn"><b>점수만 보면 k=2</b>이 자료에서 실루엣은 k=2일 때 가장 높고(0.454), Davies–Bouldin, Calinski–Harabasz 같은 다른 점수도 모두 k=2를 고릅니다. 그런데 k=2는 “아침에 내리는 역”과 “아침에 타는 역” 두 덩어리뿐입니다. 하루 곡선처럼 모양이 연속적으로 변하는 자료에서는 이런 점수들이 작은 k를 고르는 경향이 있어서, 점수 하나만으로는 판단하기 어렵습니다.</div>
+<p>그래서 두 가지 기준을 함께 봤습니다.</p>
+<div class="vs"><div class="new"><h4>① 안정성</h4>역을 복원 추출해 다시 학습해도 같은 묶음이 나오는지를 ARI(조정 랜드 지수, 1이면 완전히 같음)로 잽니다. 안정성이 0.8 이상인 가장 큰 k는 <b>6</b>입니다.</div><div class="new"><h4>② 해석 가능성</h4>그룹 중심 곡선에 “아침 하차·낮 활동형”처럼 모양을 묘사하는 이름을 규칙으로 붙였을 때, 모든 그룹 이름이 서로 다른 가장 큰 k도 <b>6</b>입니다.</div></div>
+<p>k=5, 7, 8에서는 같은 이름이 둘씩 생기는데, 이는 늘어난 그룹이 모양으로는 구분되지 않는다는 뜻입니다.</p>
+<div class="callout key"><b>k=6의 근거</b>서로 다른 두 기준이 같은 답을 가리킵니다.</div>
     <figure><img src="assets/tutorial/fig_4_1_k_choice.png" alt="k에 따른 안정성과 실루엣 점수"><figcaption>그림 4-1. k마다 안정성(실선)과 실루엣(점선). 빨간 글씨는 그룹 이름이 겹치는 k. 세로선이 선택한 k=6. 아래 표의 DB는 Davies–Bouldin(작을수록 잘 나뉨), 최소 그룹은 가장 작은 그룹이 전체에서 차지하는 비율, 이름 수는 서로 다른 그룹 이름의 수.</figcaption></figure>
     <table>
       <tr><th class="n">k</th><th class="n">실루엣 ↑</th><th class="n">DB ↓</th><th class="n">안정성 ↑</th><th class="n">최소 그룹</th><th class="n">이름 수</th></tr>
@@ -328,10 +500,14 @@ X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1
         return f"아침 {a} 우세·낮 분산형"
     return "낮 활동·균형형" if mid &gt;= MIDDAY_HIGH else "아침·저녁 균형형"</code></pre>
     <figure><img src="assets/tutorial/fig_4_2_group_centers.png" alt="패턴 그룹 6개의 중심 곡선"><figcaption>그림 4-2. 여섯 그룹의 중심 곡선. 실선은 승차, 점선은 하차의 하루 중 비중.</figcaption></figure>
-    <p>여섯 곡선은 "아침에 내리는 역"에서 "아침에 타는 역"까지 이어지는 스펙트럼처럼 보입니다. A는 하루 승하차 전체의 약 19%가 06–09시 하차 한 가지에 몰리고 저녁에는 승차가 몰리는, 가장 극단적인 "들어오는" 역입니다. F는 정반대로 아침에 승차가 몰리고 저녁에 하차가 몰립니다. D는 아침과 저녁의 차이가 작고 낮 시간 비중이 가장 큽니다. 2024년에는 F(78곳)와 E(78곳)가 가장 많고 A(27곳)가 가장 적습니다. 서울에는 아침에 사람을 내보내는 역이 받아들이는 역보다 훨씬 많다는 뜻입니다.</p>
+<p>여섯 곡선은 “아침에 내리는 역”에서 “아침에 타는 역”까지 이어지는 스펙트럼처럼 보입니다.</p>
+<ul><li><b>A</b> — 하루 승하차 전체의 약 19%가 06–09시 하차 한 가지에 몰리고 저녁에는 승차가 몰리는, 가장 극단적인 “들어오는” 역입니다.</li><li><b>F</b> — 정반대로 아침에 승차가 몰리고 저녁에 하차가 몰립니다.</li><li><b>D</b> — 아침과 저녁의 차이가 작고 낮 시간 비중이 가장 큽니다.</li></ul>
+<p>2024년에는 F(78곳)와 E(78곳)가 가장 많고 A(27곳)가 가장 적습니다. 서울에는 아침에 사람을 내보내는 역이 받아들이는 역보다 훨씬 많다는 뜻입니다.</p>
 
     <h3>이 군집의 한계</h3>
-    <p>이 군집은 월 합계 자료로 만들었으므로 <b>평일과 주말이 섞인 하루</b>를 묶은 것입니다. 이것이 결과를 크게 바꾸는지 확인하려고, 1~8호선 일별 자료에서 <b>평일만</b> 뽑아 따로 6개 그룹으로 묶어 봤습니다. 그룹 번호를 가장 잘 맞는 짝끼리 맞춘 뒤 비교하면 역·연도의 92.5%가 같은 그룹에 들어갔습니다(ARI 0.83). 그룹 구성은 요일이 섞여도 크게 흔들리지 않습니다. 다만 평일만 쓴 경우 k=6의 안정성은 0.77로 기준 0.8에 조금 못 미칩니다. 그룹 경계에 있는 몇몇 역은 자료에 따라 다른 그룹으로 갈 수 있다는 뜻이고, 그래서 지도에서는 각 역이 중심과 얼마나 잘 맞는지(일치도)를 함께 보여 줍니다.</p>
+<p>이 군집은 월 합계 자료로 만들었으므로 <b>평일과 주말이 섞인 하루</b>를 묶은 것입니다. 이것이 결과를 크게 바꾸는지 확인하려고, 1~8호선 일별 자료에서 <b>평일만</b> 뽑아 따로 6개 그룹으로 묶어 봤습니다.</p>
+<div class="stats"><div class="stat"><b>92.5%</b><span>같은 그룹에 들어간 역·연도 (그룹 번호를 가장 잘 맞는 짝끼리 맞춘 뒤)</span></div><div class="stat"><b>0.83</b><span>ARI</span></div><div class="stat"><b>0.77</b><span>평일만 쓴 k=6의 안정성 (기준 0.8에 조금 못 미침)</span></div></div>
+<p>그룹 구성은 요일이 섞여도 크게 흔들리지 않습니다. 다만 그룹 경계에 있는 몇몇 역은 자료에 따라 다른 그룹으로 갈 수 있고, 그래서 지도에서는 각 역이 중심과 얼마나 잘 맞는지(일치도)를 함께 보여 줍니다.</p>
     <p class="src">analysis/pipeline_map.py · main() 안의 assign() — 고정 중심에 배정하고 일치도 계산</p>
 <pre><code>def assign(v):
     s = v / v.sum()                                   # 이 역·연도의 비중
@@ -339,11 +515,11 @@ X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1
     o = np.argsort(d)
     # (가장 가까운 그룹, 일치도 = 1 − 옮겨야 하는 비중, 1등 거리 ÷ 2등 거리 — 1에 가까우면 경계)
     return int(o[0]), float(1 - 0.5 * np.abs(s - C[o[0]]).sum()), float(d[o[0]] / d[o[1]])</code></pre>
-    <div class="try">직접 해보기 — <a href="index.html?v=groups">패턴 그룹</a>에서 그룹을 하나씩 눌러 지도에 어떤 역이 켜지는지 보세요. 같은 그룹이 지도 위에서 어떻게 모여 있는지가 06단계의 질문이 됩니다.</div>
+    <div class="try"><a href="index.html?v=groups">패턴 그룹</a>에서 그룹을 하나씩 눌러 지도에 어떤 역이 켜지는지 보세요. 같은 그룹이 지도 위에서 어떻게 모여 있는지가 06단계의 질문이 됩니다.</div>
     <ul class="more"><li><a href="https://scikit-learn.org/stable/modules/clustering.html#k-means">scikit-learn 사용자 안내 — K-means</a></li><li><a href="https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation">scikit-learn — 군집 평가 지표(실루엣, ARI, Davies–Bouldin)</a></li><li><a href="https://doi.org/10.1016/0377-0427(87)90125-7">Rousseeuw (1987), 실루엣 원 논문</a></li><li><a href="https://doi.org/10.1162/089976604773717621">Lange 외 (2004), 군집 안정성으로 k 고르기</a></li></ul>
   </section>
 
-  <section id="s5"><h2><small>STEP 05</small>비교와 가설 검정</h2>
+<section id="s5" class="step"><div class="sh"><span class="no">05</span><div><h2>비교와 가설 검정</h2><p class="take">주말 아침 하차 비중이 정말 다른지, 우연이 아닌지 가설 검정으로 확인합니다.</p></div></div>
     <p>04단계의 그룹은 평일과 주말이 섞인 자료로 만들었습니다. 그렇다면 같은 역의 평일과 주말은 얼마나 다를까요? 그림으로 보면 주말 아침이 한산해 보이는 것은 분명하지만, "보인다"와 "우연으로 설명하기 어렵다"는 다른 주장입니다. 이 단계에서는 하나의 질문을 정해 <b>가설 검정</b>으로 확인합니다.</p>
     <table>
       <tr><th>항목</th><th>내용</th></tr>
@@ -353,7 +529,7 @@ X = np.array([agg[k]["v"] / agg[k]["v"].sum() for k in keys])   # 하루 합 = 1
       <tr><td>대립가설 H1</td><td>차이 ≠ 0 (양측)</td></tr>
       <tr><td>자료</td><td>서울교통공사 일별 자료, 2022–2024년 학기(3·4·5·9·10·11월), 1~8호선 257개 역</td></tr>
     </table>
-    <p>학기 달만 쓰는 이유는 방학이 섞이면 평일 자체의 모양이 바뀌기 때문입니다. 2020·2021년은 비대면 수업으로 학기 중 모습이 달라 뺐습니다.</p>
+<div class="callout info"><b>왜 학기 달만 쓰나요?</b>방학이 섞이면 평일 자체의 모양이 바뀌기 때문입니다. 2020·2021년은 비대면 수업으로 학기 중 모습이 달라 뺐습니다.</div>
 
     <h3>표본의 단위를 정하기</h3>
     <p>날마다 한 값씩 세면 표본이 수만 개가 되어 어떤 차이든 p값이 0에 가깝게 나옵니다. 하지만 같은 역의 이웃한 날은 서로 닮아 있어(자기상관) 독립된 관측이 아닙니다. 독립이 아닌 표본을 독립으로 세면 실제보다 확신이 과장됩니다. 그래서 단위를 점점 크게 묶습니다.</p>
@@ -385,10 +561,13 @@ def station_week_delta(df: pd.DataFrame, weeks: set) -&gt; pd.DataFrame:
     out = pd.DataFrame({"wd": share[False], "we": share[True]}).reset_index()
     out["delta"] = out.we - out.wd
     return out</code></pre>
-    <p>세 해를 합치면 완전 주 53개, 블록 29개, 역·주 13,621개가 됩니다. 검정에 들어가는 표본 수는 13,621이 아니라 <b>29</b>라는 점이 중요합니다.</p>
+<div class="stats"><div class="stat"><b>53개</b><span>완전 주</span></div><div class="stat"><b>13,621개</b><span>역·주</span></div><div class="stat"><b>29개</b><span>2주 블록 — 검정의 표본 수</span></div></div>
+<p>검정에 들어가는 표본 수는 13,621이 아니라 <b>29</b>라는 점이 중요합니다.</p>
 
     <h3>부호 뒤집기 검정</h3>
-    <p>블록이 29개뿐이고 분포 모양도 알 수 없으므로, 정규분포를 가정하는 t검정 대신 <b>부호 뒤집기 순열 검정(sign-flip permutation test)</b>을 씁니다. 생각은 단순합니다. H0가 맞다면 주말과 평일은 바꿔 불러도 상관없으므로, 각 블록의 Δ가 +이든 −이든 똑같이 그럴듯해야 합니다. 그래서 블록 Δ의 부호를 무작위로 뒤집어 평균을 수없이 다시 계산하고, 실제 평균보다 극단적인 평균이 얼마나 자주 나오는지를 p값으로 씁니다. 블록이 16개 이하면 2<sup>B</sup>가지 부호 조합을 모두 따진 정확한 p값을 구하고, 그보다 많으면 10,000번 무작위로 뒤집습니다.</p>
+<p>블록이 29개뿐이고 분포 모양도 알 수 없으므로, 정규분포를 가정하는 t검정 대신 <b>부호 뒤집기 순열 검정(sign-flip permutation test)</b>을 씁니다.</p>
+<ol><li>H0가 맞다면 주말과 평일은 바꿔 불러도 상관없으므로, 각 블록의 Δ가 +이든 −이든 똑같이 그럴듯해야 합니다.</li><li>블록 Δ의 부호를 무작위로 뒤집어 평균을 수없이 다시 계산합니다.</li><li>실제 평균보다 극단적인 평균이 얼마나 자주 나오는지를 p값으로 씁니다.</li></ol>
+<p>블록이 16개 이하면 2<sup>B</sup>가지 부호 조합을 모두 따진 정확한 p값을 구하고, 그보다 많으면 10,000번 무작위로 뒤집습니다.</p>
     <p class="src">analysis/pipeline_hypothesis.py · sign_flip_test(), block_bootstrap_ci()</p>
 <pre><code>def sign_flip_test(x: np.ndarray, n_perm: int = N_RESAMPLE, seed: int = SEED) -&gt; float:
     """블록 값 x의 평균이 0인지 보는 양측 부호 뒤집기 검정의 p값."""
@@ -412,11 +591,17 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
     means = x[rng.integers(0, len(x), size=(n_boot, len(x)))].mean(axis=1)
     a = (1 - level) / 2
     return float(np.quantile(means, a)), float(np.quantile(means, 1 - a))</code></pre>
-    <p>무작위 검정의 p값을 <code>(1 + hits) / (1 + n_perm)</code>로 계산하는 이유는, 10,000번 뒤집어 극단값이 한 번도 안 나와도 p값을 0이라고 하지 않기 위해서입니다. 실제 결과도 가능한 경우 중 하나이므로 최소 1/10,001입니다. 같은 이유로 블록이 너무 적으면 검정 자체가 의미가 없습니다. 블록이 5개면 부호 조합이 32가지뿐이라 가장 작은 p값이 2/32 = 0.0625여서 0.05를 넘을 수 없습니다. 그래서 블록이 6개보다 적으면 p값 대신 그 이유를 표시합니다.</p>
+<p>무작위 검정의 p값을 <code>(1 + hits) / (1 + n_perm)</code>로 계산하는 이유는, 10,000번 뒤집어 극단값이 한 번도 안 나와도 p값을 0이라고 하지 않기 위해서입니다. 실제 결과도 가능한 경우 중 하나이므로 최소 1/10,001입니다.</p>
+<div class="callout warn"><b>블록이 너무 적으면</b>검정 자체가 의미가 없습니다. 블록이 5개면 부호 조합이 32가지뿐이라 가장 작은 p값이 2/32 = 0.0625여서 0.05를 넘을 수 없습니다. 그래서 블록이 6개보다 적으면 p값 대신 그 이유를 표시합니다.</div>
 
     <h3>결과</h3>
-    <p>학기 중 평일에는 하루 하차의 25.7%가 07–10시에 일어나고, 주말에는 11.4%입니다. 주말 − 평일 차이는 <b>−14.3%p</b>이고, 블록 bootstrap 95% 신뢰구간은 −14.5 ~ −14.2%p, 부호 뒤집기 검정의 p값은 10,000번 가운데 극단값이 한 번도 나오지 않아 가능한 최솟값(약 0.0001)입니다. H0를 기각합니다. 해마다 따로 봐도 2022년 −14.7, 2023년 −14.2, 2024년 −14.0%p로 거의 같습니다. 해마다 따로 볼 때는 블록이 9~10개라 모든 부호 조합을 따진 정확한 p값을 계산했고, 세 해 모두 가능한 최솟값(블록 9개면 2/512 ≈ 0.0039, 10개면 2/1024 ≈ 0.0020)이 나왔습니다.</p>
-    <p>사실 주말 아침이 한산하다는 것은 누구나 예상할 수 있습니다. 더 흥미로운 것은 <b>크기</b>입니다. 04단계의 그룹별로 같은 검정을 하면 여섯 그룹 모두 유의하지만, 차이의 크기는 A그룹 −39.4%p(평일 55.0% → 주말 15.6%)에서 F그룹 −3.4%p(12.7% → 9.3%)까지 10배 넘게 벌어집니다. 여섯 번 검정했으므로 우연히 작은 p가 나올 가능성을 고려해 <b>Holm 방법</b>으로 p값을 보정했고, 보정 후에도 모두 0.001보다 작습니다.</p>
+<p>학기 중 평일에는 하루 하차의 25.7%가 07–10시에 일어나고, 주말에는 11.4%입니다.</p>
+<div class="stats"><div class="stat"><b>−14.3%p</b><span>주말 − 평일 차이 (25.7% → 11.4%)</span></div><div class="stat"><b>−14.5 ~ −14.2</b><span>블록 bootstrap 95% 신뢰구간 (%p)</span></div><div class="stat"><b>≈ 0.0001</b><span>부호 뒤집기 p값 — 가능한 최솟값</span></div></div>
+<p>10,000번 가운데 극단값이 한 번도 나오지 않았으므로 p값은 가능한 최솟값이고, <b>H0를 기각합니다.</b></p>
+<p>해마다 따로 봐도 2022년 −14.7, 2023년 −14.2, 2024년 −14.0%p로 거의 같습니다. 해마다 따로 볼 때는 블록이 9~10개라 모든 부호 조합을 따진 정확한 p값을 계산했고, 세 해 모두 가능한 최솟값(블록 9개면 2/512 ≈ 0.0039, 10개면 2/1024 ≈ 0.0020)이 나왔습니다.</p>
+<p>사실 주말 아침이 한산하다는 것은 누구나 예상할 수 있습니다. 더 흥미로운 것은 <b>크기</b>입니다. 04단계의 그룹별로 같은 검정을 하면 여섯 그룹 모두 유의하지만, 차이의 크기는 10배 넘게 벌어집니다.</p>
+<div class="stats"><div class="stat"><b>A그룹 −39.4%p</b><span>평일 55.0% → 주말 15.6%</span></div><div class="stat"><b>F그룹 −3.4%p</b><span>평일 12.7% → 주말 9.3%</span></div></div>
+<p>여섯 번 검정했으므로 우연히 작은 p가 나올 가능성을 고려해 <b>Holm 방법</b>으로 p값을 보정했고, 보정 후에도 모두 0.001보다 작습니다.</p>
     <figure><img src="assets/tutorial/fig_5_1_group_effects.png" alt="그룹별 주말과 평일의 아침 하차 비중 차이"><figcaption>그림 5-1. 학기 중 주말 − 평일의 07–10시 하차 비중 차이. 95% 신뢰구간은 점보다 좁아 거의 보이지 않는다.</figcaption></figure>
     <p class="src">analysis/pipeline_hypothesis.py · holm() — 여러 번 검정할 때 p값 보정</p>
 <pre><code>def holm(p, m=None):
@@ -430,17 +615,21 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
         running = max(running, min(1.0, (m - rank) * p[i]))   # 남은 가설 수만큼 곱하고, 순서를 지킴
         adj[i] = running
     return adj.tolist()</code></pre>
-    <p>이 결과는 04단계의 그룹이 단지 평균 곡선의 차이가 아니라, <b>평일과 주말 사이에 다르게 반응하는 역들</b>이라는 것을 보여 줍니다. A그룹 역은 주말이 되면 아침 하차가 거의 사라지고, F그룹 역은 주말에도 아침 모양이 크게 변하지 않습니다.</p>
-    <p>역마다 따로 보면 반대 방향인 역도 있습니다. 257개 역 가운데 <b>독바위(+4.8%p), 도봉산(+3.3), 불암산(+2.4), 수락산(+1.9), 구파발(+1.0)</b>은 주말 아침 하차 비중이 오히려 평일보다 높았고, 95% 신뢰구간이 모두 0보다 위에 있습니다. 257번 검정했으므로 여러 번 검정 문제가 있지만, 이 다섯 곳은 가장 엄격한 Bonferroni 보정(0.0001 × 257 ≈ 0.026)으로도 0.05 아래입니다. 다섯 곳 모두 북한산·도봉산·수락산·불암산 같은 산 입구에 있는 역입니다. 주말 아침에 등산하러 온 사람들이 내리는 역이라는 설명이 자연스럽지만, 이것은 데이터가 직접 보여 주는 사실이 아니라 해석입니다.</p>
-    <div class="try">직접 해보기 — <a href="index.html?v=compare">패턴 비교</a>의 가설 검정 카드에서 그룹별 결과를 보고, 지도에서 도봉산역이나 독바위역을 눌러 평일과 주말 곡선을 비교해 보세요.</div>
+<div class="callout key"><b>의미</b>이 결과는 04단계의 그룹이 단지 평균 곡선의 차이가 아니라, <b>평일과 주말 사이에 다르게 반응하는 역들</b>이라는 것을 보여 줍니다. A그룹 역은 주말이 되면 아침 하차가 거의 사라지고, F그룹 역은 주말에도 아침 모양이 크게 변하지 않습니다.</div>
+<p>역마다 따로 보면 반대 방향인 역도 있습니다. 257개 역 가운데 <b>독바위(+4.8%p), 도봉산(+3.3), 불암산(+2.4), 수락산(+1.9), 구파발(+1.0)</b>은 주말 아침 하차 비중이 오히려 평일보다 높았고, 95% 신뢰구간이 모두 0보다 위에 있습니다.</p>
+<ul><li>257번 검정했으므로 여러 번 검정 문제가 있지만, 이 다섯 곳은 가장 엄격한 Bonferroni 보정(0.0001 × 257 ≈ 0.026)으로도 0.05 아래입니다.</li><li>다섯 곳 모두 북한산·도봉산·수락산·불암산 같은 산 입구에 있는 역입니다.</li></ul>
+<div class="callout warn"><b>관찰과 해석을 구분합니다</b>주말 아침에 등산하러 온 사람들이 내리는 역이라는 설명이 자연스럽지만, 이것은 데이터가 직접 보여 주는 사실이 아니라 해석입니다.</div>
+    <div class="try"><a href="index.html?v=compare">패턴 비교</a>의 가설 검정 카드에서 그룹별 결과를 보고, 지도에서 도봉산역이나 독바위역을 눌러 평일과 주말 곡선을 비교해 보세요.</div>
     <ul class="more"><li><a href="https://en.wikipedia.org/wiki/Permutation_test">순열 검정(Permutation test) 개요</a></li><li><a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)#Block_bootstrap">블록 bootstrap — 자기상관이 있는 자료의 bootstrap</a></li><li><a href="https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method">Holm–Bonferroni 방법</a></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html">NumPy 난수 생성기(Generator)와 seed</a></li></ul>
   </section>
 
-  <section id="s6"><h2><small>STEP 06</small>해석과 인사이트</h2>
-    <p>지금까지 데이터는 "어떤 역들이 비슷한 하루를 보내는가"에 답했습니다. 남은 질문은 "<b>왜</b> 그런가"입니다. 이 질문에는 승하차 자료만으로 답할 수 없으므로, 군집에 넣지 않았던 <b>지역 자료</b>를 묶음이 끝난 뒤에 붙여 봅니다. 순서가 중요합니다. 지역 자료를 군집에 넣었다면 "같은 그룹 역이 비슷한 동네에 있다"는 결과는 당연한 것이 되어 아무것도 확인하지 못합니다.</p>
+<section id="s6" class="step"><div class="sh"><span class="no">06</span><div><h2>해석과 인사이트</h2><p class="take">지역 자료를 묶음이 끝난 뒤에 붙여 “왜”를 읽고, 한계를 함께 적습니다.</p></div></div>
+<p>지금까지 데이터는 “어떤 역들이 비슷한 하루를 보내는가”에 답했습니다. 남은 질문은 “<b>왜</b> 그런가”입니다. 이 질문에는 승하차 자료만으로 답할 수 없으므로, 군집에 넣지 않았던 <b>지역 자료</b>를 묶음이 끝난 뒤에 붙여 봅니다.</p>
+<div class="callout key"><b>순서가 중요합니다</b>지역 자료를 군집에 넣었다면 “같은 그룹 역이 비슷한 동네에 있다”는 결과는 당연한 것이 되어 아무것도 확인하지 못합니다.</div>
 
     <h3>역이 있는 동네 붙이기</h3>
-    <p>각 역의 좌표가 어느 행정동 경계 안에 있는지 찾고(02단계와 같은 점-다각형 판정), 그 동의 2024년 사업체조사 값(종사자 밀도, 인구 밀도)을 붙입니다. 핵심 지표는 <b>종사자밀도비</b> = 그 동에서 일하는 사람 수 ÷ 사는 사람 수 × 100입니다. 100보다 크면 주민보다 일하러 오는 사람이 많은 동입니다. 가장 가까운 대학 캠퍼스(OpenStreetMap)까지의 거리도 함께 구합니다.</p>
+<p>각 역의 좌표가 어느 행정동 경계 안에 있는지 찾고(02단계와 같은 점-다각형 판정), 그 동의 2024년 사업체조사 값(종사자 밀도, 인구 밀도)을 붙입니다.</p>
+<ul><li><b>종사자밀도비</b> = 그 동에서 일하는 사람 수 ÷ 사는 사람 수 × 100. 100보다 크면 주민보다 일하러 오는 사람이 많은 동입니다.</li><li><b>대학 거리</b> — 가장 가까운 대학 캠퍼스(OpenStreetMap)까지의 거리도 함께 구합니다.</li></ul>
     <p class="src">analysis/pipeline_context.py · station_context()</p>
 <pre><code>def station_context(stations, dongs, B, U):
     rows = []
@@ -457,7 +646,8 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
         rec.update(univ=U.name.iloc[int(d.argmin())], univ_m=float(d.min()), univ_n1k=int((d &lt;= UNIV_NEAR_M).sum()))
         rows.append(rec)
     return pd.DataFrame(rows)</code></pre>
-    <p>역 299곳이 모두 행정동과 사업체 자료에 연결되었습니다. 아래 그림과 표의 역 수는 2024년에 그룹이 매겨진 역 전부라서, 6개월 이상 관측한 역만 센 04단계 그림 4-2와 한 곳 차이가 납니다(F그룹 78곳 대 79곳 — 2024년에 5개월만 관측된 8호선 암사역사공원).</p>
+<p>역 299곳이 모두 행정동과 사업체 자료에 연결되었습니다.</p>
+<p class="small">아래 그림과 표의 역 수는 2024년에 그룹이 매겨진 역 전부라서, 6개월 이상 관측한 역만 센 04단계 그림 4-2와 한 곳 차이가 납니다(F그룹 78곳 대 79곳 — 2024년에 5개월만 관측된 8호선 암사역사공원).</p>
     <figure><img src="assets/tutorial/fig_6_1_context_ratio.png" alt="그룹별 종사자밀도비 중앙값과 사분위 범위"><figcaption>그림 6-1. 그룹별로 역이 있는 행정동의 종사자밀도비(로그 눈금). 점선 오른쪽은 일하는 사람이 사는 사람보다 많은 동.</figcaption></figure>
     <table>
       <tr><th>그룹</th><th class="n">역</th><th class="n">일자리 ÷ 주민 (중앙값)</th><th class="n">종사자/㎢</th><th class="n">인구/㎢</th><th class="n">대학 1km 안</th></tr>
@@ -470,8 +660,13 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
     </table>
 
     <h3>관찰한 것</h3>
-    <p>아침에 <b>내리는</b> 그룹(A·C)의 역은 일하는 사람이 사는 사람보다 3~5배 많은 동에 있고, 아침에 <b>타는</b> 그룹(E·F)의 역은 주민이 일하는 사람보다 2~4배 많은 동에 있습니다. A그룹의 대표 역은 을지로입구, 청담, 선릉이고, F그룹은 신방화, 중화, 길음입니다. 승하차 모양만으로 묶은 그룹이 동네의 일자리·주거 구성과 같은 순서로 늘어서 있다는 것은, 군집이 단순히 수학적인 덩어리가 아니라 <b>사람들이 사는 곳과 일하는 곳 사이의 이동</b>을 반영한다는 근거입니다. C그룹은 A만큼 일자리가 많은 동에 있으면서 대학 1km 안 비율이 44%로 가장 높고, 낮 시간 비중도 큽니다. 출근 시간 이후에도 학생이나 방문객의 이동이 이어지는 역들로 볼 수 있습니다.</p>
-    <p>처음에 사람이 정한 규칙과 비교해도 같은 메시지가 나옵니다. 프로젝트 초기에 우리는 역을 대학가·상권·회사가·주거·환승으로 나누는 규칙을 먼저 만들었습니다. 2024년에 이 규칙으로 분류된 201곳 가운데 <b>80곳(40%)</b>이 같은 성격의 다른 역들과 다른 그룹에 묶였습니다. 예를 들어 강남과 서울역은 규칙상 회사가인데 A가 아니라 C그룹이고, 신도림은 환승역 규칙에 걸렸지만 E그룹입니다. 반면 주거지역 규칙에 걸린 69곳 가운데 59곳은 F그룹에 모였습니다. 규칙이 잘 맞는 성격도 있고, 하나의 이름으로는 담기지 않는 역도 많다는 것입니다. 정답을 먼저 정하지 않은 덕분에 이런 어긋남을 볼 수 있었습니다.</p>
+<p>아침에 <b>내리는</b> 그룹(A·C)과 아침에 <b>타는</b> 그룹(E·F)은 동네의 모습이 반대입니다.</p>
+<ul><li><b>A·C</b> — 일하는 사람이 사는 사람보다 3~5배 많은 동에 있습니다. A그룹의 대표 역은 을지로입구, 청담, 선릉입니다.</li><li><b>E·F</b> — 주민이 일하는 사람보다 2~4배 많은 동에 있습니다. F그룹의 대표 역은 신방화, 중화, 길음입니다.</li><li><b>C그룹</b> — A만큼 일자리가 많은 동에 있으면서 대학 1km 안 비율이 44%로 가장 높고, 낮 시간 비중도 큽니다. 출근 시간 이후에도 학생이나 방문객의 이동이 이어지는 역들로 볼 수 있습니다.</li></ul>
+<div class="callout key"><b>의미</b>승하차 모양만으로 묶은 그룹이 동네의 일자리·주거 구성과 같은 순서로 늘어서 있다는 것은, 군집이 단순히 수학적인 덩어리가 아니라 <b>사람들이 사는 곳과 일하는 곳 사이의 이동</b>을 반영한다는 근거입니다.</div>
+<p>처음에 사람이 정한 규칙과 비교해도 같은 메시지가 나옵니다. 프로젝트 초기에 우리는 역을 대학가·상권·회사가·주거·환승으로 나누는 규칙을 먼저 만들었습니다.</p>
+<div class="stats"><div class="stat"><b>80곳 (40%)</b><span>규칙으로 분류된 201곳 가운데, 같은 성격의 다른 역들과 다른 그룹에 묶인 역</span></div><div class="stat"><b>59 / 69곳</b><span>주거지역 규칙에 걸린 역 중 F그룹에 모인 역</span></div></div>
+<ul><li>강남과 서울역은 규칙상 회사가인데 A가 아니라 C그룹입니다.</li><li>신도림은 환승역 규칙에 걸렸지만 E그룹입니다.</li></ul>
+<p>규칙이 잘 맞는 성격도 있고, 하나의 이름으로는 담기지 않는 역도 많다는 것입니다. 정답을 먼저 정하지 않은 덕분에 이런 어긋남을 볼 수 있었습니다.</p>
 
     <h3>한계와 다른 설명</h3>
     <ul>
@@ -483,13 +678,15 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
     </ul>
 
     <h3>메시지와 다음 질문</h3>
-    <p>정리하면, 서울 지하철 역들은 하루를 보내는 방식에 따라 <b>아침에 사람을 받아들이는 역에서 내보내는 역까지 이어지는 여섯 가지 모양</b>으로 묶이고, 이 모양은 역이 있는 동네의 일자리와 주거 구성을 잘 따라갑니다. 평일과 주말의 차이는 모든 그룹에 있지만 그 크기는 그룹마다 10배 넘게 다르며, 산 입구 역처럼 주말에 오히려 아침이 붐비는 예외도 있습니다. 숫자 하나(이용 인원)로 보면 보이지 않던 차이가, 규모를 빼고 모양을 보면 드러났습니다.</p>
-    <p>이 결과는 새로운 질문으로 이어집니다. 2020년 전후로 그룹을 옮긴 역은 어디이고, 그 동네에는 무슨 변화가 있었을까요? 같은 이름의 환승역이 호선마다 다른 그룹에 속하는 이유는 무엇일까요? 상업시설이나 버스 노선 자료를 더하면 C·D그룹의 낮 시간 활동을 더 잘 설명할 수 있을까요? <a href="index.html?v=stories">발견한 이야기</a>에서 이런 예외 사례를 하나씩 따라가 봅니다.</p>
-    <div class="try">직접 해보기 — <a href="index.html?v=groups">패턴 그룹</a>에서 그룹을 누르면 "관찰한 패턴"과 "지역 설명" 카드가 나뉘어 나옵니다. <a href="index.html?v=types">규칙 vs 데이터 대조표</a>에서 숫자를 누르면 규칙과 어긋난 역 목록을 볼 수 있습니다.</div>
+<div class="callout key"><b>한 문단 요약</b>서울 지하철 역들은 하루를 보내는 방식에 따라 <b>아침에 사람을 받아들이는 역에서 내보내는 역까지 이어지는 여섯 가지 모양</b>으로 묶이고, 이 모양은 역이 있는 동네의 일자리와 주거 구성을 잘 따라갑니다. 평일과 주말의 차이는 모든 그룹에 있지만 그 크기는 그룹마다 10배 넘게 다르며, 산 입구 역처럼 주말에 오히려 아침이 붐비는 예외도 있습니다. 숫자 하나(이용 인원)로 보면 보이지 않던 차이가, 규모를 빼고 모양을 보면 드러났습니다.</div>
+<p>이 결과는 새로운 질문으로 이어집니다.</p>
+<ul><li>2020년 전후로 그룹을 옮긴 역은 어디이고, 그 동네에는 무슨 변화가 있었을까요?</li><li>같은 이름의 환승역이 호선마다 다른 그룹에 속하는 이유는 무엇일까요?</li><li>상업시설이나 버스 노선 자료를 더하면 C·D그룹의 낮 시간 활동을 더 잘 설명할 수 있을까요?</li></ul>
+<p><a href="index.html?v=stories">발견한 이야기</a>에서 이런 예외 사례를 하나씩 따라가 봅니다.</p>
+    <div class="try"><a href="index.html?v=groups">패턴 그룹</a>에서 그룹을 누르면 "관찰한 패턴"과 "지역 설명" 카드가 나뉘어 나옵니다. <a href="index.html?v=types">규칙 vs 데이터 대조표</a>에서 숫자를 누르면 규칙과 어긋난 역 목록을 볼 수 있습니다.</div>
     <ul class="more"><li><a href="https://data.seoul.go.kr/dataList/DT201004C010014/S/2/datasetView.do">서울 열린데이터광장 — 사업체 및 종사자 밀도(동별)</a></li><li><a href="https://github.com/vuski/admdongkor">vuski/admdongkor — 행정동 경계 자료</a></li><li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap 저작권과 라이선스(ODbL)</a></li><li><a href="https://en.wikipedia.org/wiki/Ecological_fallacy">생태학적 오류 — 지역 평균으로 개인을 해석할 때의 함정</a></li></ul>
   </section>
 
-  <section id="code"><h2><small>APPENDIX</small>코드와 다시 실행하기</h2>
+<section id="code" class="step"><div class="sh"><span class="no">+</span><div><h2>코드와 다시 실행하기</h2><p class="take">저장소의 스크립트와 노트북으로 결과를 처음부터 다시 만들 수 있습니다.</p></div></div>
     <p>사이트의 결과 파일(<code>site/data/map/*.json</code>)은 저장소 <code>tjdwns4570/METROVERSE</code>의 <code>analysis/</code> 스크립트가 만들었고, 원자료가 있으면 아래 순서로 다시 만들 수 있습니다. 정제 과정 전체는 실행 결과가 들어 있는 노트북으로 볼 수 있습니다: <a href="assets/tutorial/data_preparation.ipynb" download>data_preparation.ipynb (원본 내려받기)</a> · <a href="assets/tutorial/data_preparation.html">HTML로 보기</a>.</p>
 <pre><code>python -m venv .venv &amp;&amp; source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -501,8 +698,31 @@ python analysis/pipeline_k.py            # 04 k 선정 근거 → k_select.json 
 python analysis/pipeline_hypothesis.py   # 05 가설 검정 → test.json
 python analysis/pipeline_context.py      # 06 지역 맥락 → context.json
 python site/assets/tutorial/make_figures.py   # 튜토리얼 그림 (원자료 없이 실행 가능)</code></pre>
-    <p>원자료는 용량과 이용 조건 때문에 저장소에 넣지 않았습니다. 01단계의 수집 코드와 각 자료의 공개 주소로 받을 수 있습니다.</p>
+    <h3>어디까지 바로 실행되나요?</h3>
+    <p>원자료(합쳐서 약 550MB)는 용량 때문에 저장소에 넣지 않았습니다. 그래서 하는 일마다 필요한 것이 다릅니다.</p>
+    <table>
+      <tr><th>하고 싶은 일</th><th>필요한 것</th><th>원자료</th></tr>
+      <tr><td>사이트·튜토리얼 그림 7장 다시 만들기 (<code>make_figures.py</code>)</td><td>저장소에 들어 있는 <code>site/data/map/*.json</code></td><td><b>필요 없음</b> — 클론 후 바로 실행</td></tr>
+      <tr><td>정제 과정의 결과 확인</td><td>실행 결과가 들어 있는 노트북 HTML</td><td><b>필요 없음</b> — 위 링크로 읽기</td></tr>
+      <tr><td>지역 맥락 (<code>pipeline_context.py</code>)</td><td>사업체·대학 자료(저장소 포함), 행정동 경계 35MB</td><td>경계 파일만 필요, 없으면 스크립트가 <a href="https://github.com/vuski/admdongkor">공개 주소</a>에서 자동으로 받음</td></tr>
+      <tr><td>지도·군집 (<code>pipeline_map.py</code>), k 선정 (<code>pipeline_k.py</code>)</td><td>OA-12252 월 자료 130개월</td><td><b>필요</b> — 01단계 수집 코드로 받기</td></tr>
+      <tr><td>평일·주말 (<code>pipeline_week.py</code>), 가설 검정 (<code>pipeline_hypothesis.py</code>), 정제 노트북</td><td>서울교통공사 일별 시간대별 승하차 CSV 2016–2024</td><td><b>필요</b> — <a href="https://www.data.go.kr/data/15048032/fileData.do">공공데이터포털 15048032</a>에서 내려받기</td></tr>
+    </table>
+    <p class="small">모든 파이프라인의 결과는 <code>site/data/map/</code>에 JSON으로 저장소에 올라가 있으므로, 원자료가 없어도 결과를 확인하고 그림을 다시 만들 수 있습니다. 원자료부터 전부 다시 만들려면 위 순서대로 실행하세요(<code>pipeline_k.py</code>는 노트북이 만든 정리 자료가 먼저 필요합니다).</p>
   </section>
 </main>
+<script>
+(function(){
+  document.querySelectorAll('section.step').forEach(function(sec){var hs=sec.querySelectorAll('h3');if(hs.length<3)return;var nav=document.createElement('div');nav.className='subnav';hs.forEach(function(h,i){h.id=sec.id+'-'+(i+1);var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;nav.appendChild(a)});var sh=sec.querySelector('.sh');if(sh)sh.after(nav)});
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var links={};document.querySelectorAll('#nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('on')});var a=links[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'})}}})},{rootMargin:'-20% 0px -70% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+  }
+})();
+</script>
 </body>
 </html>
