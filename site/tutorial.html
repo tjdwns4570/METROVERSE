@@ -96,10 +96,15 @@ p code,li code,td code{background:var(--soft);border:1px solid var(--line);borde
 .eq .op{align-self:center;font-size:28px;color:var(--muted);font-weight:300}
 
 /* 코드 */
-.src{display:flex;align-items:center;gap:9px;background:#223140;color:#a9bccb;font-size:12.5px;line-height:1.4;padding:8px 16px;border-radius:12px 12px 0 0;margin:24px 0 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-.src::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#34d399}
-pre{background:#101a24;color:#e8eef0;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:0 0 22px}
-.src+pre{border-radius:0 0 12px 12px}
+/* 코랩(Colab) 코드 셀처럼: 밝은 바탕 + 문법 색 (색칠은 assets/tutorial/code-cells.js) */
+.src{display:flex;align-items:center;gap:9px;background:#eef1f4;color:#5f6368;font-size:12.5px;line-height:1.4;padding:8px 16px;border:1px solid #dadce0;border-bottom:0;border-radius:10px 10px 0 0;margin:24px 0 0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.src::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#34a853}
+pre{background:#f7f7f7;color:#1f1f1f;border:1px solid #dadce0;border-left:3px solid #9aa0a6;border-radius:10px;padding:14px 18px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0 0 22px;font-family:"Roboto Mono",ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}
+pre code{font-family:inherit}
+.src+pre{border-radius:0 0 10px 10px}
+pre.cell-shell{background:#fbfbfb;border-left-color:#1a73e8}
+.t-kw{color:#af00db}.t-kd{color:#0000ff}.t-str{color:#a31515}.t-com{color:#008000}.t-num{color:#098658}
+.t-fn,.t-bi,.t-call{color:#795e26}.t-cls{color:#267f99}.t-dec{color:#af00db}.t-self{color:#001080}
 
 /* 그림·표 */
 figure{margin:26px 0;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -134,7 +139,7 @@ h3{scroll-margin-top:70px}
   .ask{font-size:19px;padding:16px 18px}
   .lead{font-size:17.5px}
   table{display:block;overflow-x:auto}
-  pre{font-size:12.5px;padding:14px}
+  pre{font-size:12.5px;padding:12px 14px}
   .eq .op{display:none}
 }
 </style>
@@ -724,5 +729,6 @@ python site/assets/tutorial/make_figures.py   # 튜토리얼 그림 (원자료 �
   }
 })();
 </script>
+<script src="assets/tutorial/code-cells.js"></script>
 </body>
 </html>
