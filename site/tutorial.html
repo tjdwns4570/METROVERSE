@@ -627,6 +627,7 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
 <div class="callout warn"><b>관찰과 해석을 구분합니다</b>주말 아침에 등산하러 온 사람들이 내리는 역이라는 설명이 자연스럽지만, 이것은 데이터가 직접 보여 주는 사실이 아니라 해석입니다.</div>
     <div class="try"><a href="index.html?v=compare">패턴 비교</a>의 가설 검정 카드에서 그룹별 결과를 보고, 지도에서 도봉산역이나 독바위역을 눌러 평일과 주말 곡선을 비교해 보세요.</div>
     <ul class="more"><li><a href="https://en.wikipedia.org/wiki/Permutation_test">순열 검정(Permutation test) 개요</a></li><li><a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)#Block_bootstrap">블록 bootstrap — 자기상관이 있는 자료의 bootstrap</a></li><li><a href="https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method">Holm–Bonferroni 방법</a></li><li><a href="https://numpy.org/doc/stable/reference/random/generator.html">NumPy 난수 생성기(Generator)와 seed</a></li></ul>
+    <p class="small">이 검정을 처음부터 실행한 결과는 <a href="assets/tutorial/analysis.html">분석 노트북</a> 3절에서 볼 수 있습니다. 군집분석(04)은 2절입니다.</p>
   </section>
 
 <section id="s6" class="step"><div class="sh"><span class="no">06</span><div><h2>해석과 인사이트</h2><p class="take">지역 자료를 묶음이 끝난 뒤에 붙여 “왜”를 읽고, 한계를 함께 적습니다.</p></div></div>
@@ -693,23 +694,27 @@ def block_bootstrap_ci(x, n_boot=N_RESAMPLE, seed=SEED, level=0.95):
   </section>
 
 <section id="code" class="step"><div class="sh"><span class="no">+</span><div><h2>코드와 다시 실행하기</h2><p class="take">저장소의 스크립트와 노트북으로 결과를 처음부터 다시 만들 수 있습니다.</p></div></div>
+    <p><b>분석 노트북</b> (탐색 → K-means 군집 → 가설 검정, 실행 결과 포함): <a href="assets/tutorial/analysis.html">HTML로 보기</a> · <a href="assets/tutorial/analysis.ipynb" download>analysis.ipynb 내려받기</a><br>
+    <b>전체 코드</b>: <a href="https://github.com/tjdwns4570/METROVERSE">GitHub 저장소</a> · <b>자료 묶음</b>: <a href="https://github.com/tjdwns4570/METROVERSE/releases/tag/data-v1">Release data-v1</a></p>
     <p>사이트의 결과 파일(<code>site/data/map/*.json</code>)은 저장소 <code>tjdwns4570/METROVERSE</code>의 <code>analysis/</code> 스크립트가 만들었고, 원자료가 있으면 아래 순서로 다시 만들 수 있습니다. 정제 과정 전체는 실행 결과가 들어 있는 노트북으로 볼 수 있습니다: <a href="assets/tutorial/data_preparation.ipynb" download>data_preparation.ipynb (원본 내려받기)</a> · <a href="assets/tutorial/data_preparation.html">HTML로 보기</a>.</p>
 <pre><code>python -m venv .venv &amp;&amp; source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python analysis/pipeline_map.py          # 02–04 정제·군집 → site/data/map/metro.json
 python analysis/pipeline_week.py         # 02·05 평일·주말 → week.json
 python analysis/pipeline_type.py         # 06 규칙 분류 대조 → type.json
+jupyter nbconvert --to notebook --execute --inplace analysis/analysis.ipynb      # 03–05 분석 노트북 (자료는 자동으로 내려받음)
 jupyter nbconvert --to notebook --execute --inplace analysis/data_preparation.ipynb   # 02 정제 노트북 → data/processed/lecture_version/
 python analysis/pipeline_k.py            # 04 k 선정 근거 → k_select.json (노트북 결과 필요)
 python analysis/pipeline_hypothesis.py   # 05 가설 검정 → test.json
 python analysis/pipeline_context.py      # 06 지역 맥락 → context.json
 python site/assets/tutorial/make_figures.py   # 튜토리얼 그림 (원자료 없이 실행 가능)</code></pre>
     <h3>어디까지 바로 실행되나요?</h3>
-    <p>원자료(합쳐서 약 550MB)는 용량 때문에 저장소에 넣지 않았습니다. 그래서 하는 일마다 필요한 것이 다릅니다.</p>
+    <p>원자료(합쳐서 약 550MB)는 용량 때문에 저장소에 넣지 않고 <a href="https://github.com/tjdwns4570/METROVERSE/releases/tag/data-v1">Release의 압축 파일</a>로 올렸습니다. 저장소 최상위 폴더에 풀면 됩니다. 다만 OA-12252 월 원자료 JSON은 묶음에 없고, 그 정제 결과 <code>monthly_hourly.csv</code>가 들어 있습니다.</p>
     <table>
       <tr><th>하고 싶은 일</th><th>필요한 것</th><th>원자료</th></tr>
       <tr><td>사이트·튜토리얼 그림 7장 다시 만들기 (<code>make_figures.py</code>)</td><td>저장소에 들어 있는 <code>site/data/map/*.json</code></td><td><b>필요 없음</b> — 클론 후 바로 실행</td></tr>
       <tr><td>정제 과정의 결과 확인</td><td>실행 결과가 들어 있는 노트북 HTML</td><td><b>필요 없음</b> — 위 링크로 읽기</td></tr>
+      <tr><td>분석 노트북 (<code>analysis.ipynb</code>): 탐색·군집·검정</td><td><code>monthly_hourly.csv</code>, 2022–2024 일별 CSV</td><td><b>자동</b> — 실행하면 Release에서 내려받음</td></tr>
       <tr><td>지역 맥락 (<code>pipeline_context.py</code>)</td><td>사업체·대학 자료(저장소 포함), 행정동 경계 35MB</td><td>경계 파일만 필요, 없으면 스크립트가 <a href="https://github.com/vuski/admdongkor">공개 주소</a>에서 자동으로 받음</td></tr>
       <tr><td>지도·군집 (<code>pipeline_map.py</code>), k 선정 (<code>pipeline_k.py</code>)</td><td>OA-12252 월 자료 130개월</td><td><b>필요</b> — 01단계 수집 코드로 받기</td></tr>
       <tr><td>평일·주말 (<code>pipeline_week.py</code>), 가설 검정 (<code>pipeline_hypothesis.py</code>), 정제 노트북</td><td>서울교통공사 일별 시간대별 승하차 CSV 2016–2024</td><td><b>필요</b> — <a href="https://www.data.go.kr/data/15048032/fileData.do">공공데이터포털 15048032</a>에서 내려받기</td></tr>
