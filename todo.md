@@ -15,7 +15,7 @@
 | 가설 검정 | 🟢 완료 | `analysis/pipeline_hypothesis.py`, 비교 화면 카드, 튜토리얼 05단계 |
 | 지역 맥락 자료·발견 이야기 | 🟢 완료 | 지역 맥락(PR #10), 이야기 3개(PR #16). 쓰지 않은 후보는 이번 범위에서 뺌 |
 | 튜토리얼 본문(글·코드) | 🟢 완료 | 6단계 + 부록(재현성 표). 읽기 쉽게 구조 개선(PR #20). 팀원 외 1명 읽기 점검은 남음 |
-| 배포·작성자 이름 | 🟡 진행 중 | 이름 기입 완료. 배포는 Actions 실행이 `configure-pages`에서 실패 → 저장소 Settings → Pages → Source를 "GitHub Actions"로 설정해야 함 |
+| 배포·작성자 이름 | 🟢 완료 | 저장소 공개, Pages 배포, `tjdwns4570.github.io` 게시, 분석 노트북(ipynb+HTML)·자료 Release |
 
 ---
 
@@ -80,10 +80,10 @@
 
 - [x] 작성자·팀원 이름 기입 (`site/index.html`의 `○○○`, `site/tutorial.html` 머리말 포함)
   - [x] 지침: **제목 바로 아래**에 팀원 전원 이름 (박성준, 이민재)
-- [ ] GitHub Pages 배포
+- [x] GitHub Pages 배포
   - [ ] `site/`가 하위 폴더라 브랜치 배포 불가 → GitHub Actions 배포 또는 `docs/`로 이동 결정
   - [ ] 지침: `username.github.io` 저장소 아래 프로젝트 사이트 형태 → 현재 `METROVERSE` 저장소의 Pages URL로 충분한지 확인
-  - [ ] 지침: 사이트에 **노트북(.ipynb) 원본 + HTML 내보내기** 함께 올리기
+  - [x] 지침: 사이트에 **노트북(.ipynb) 원본 + HTML 내보내기** 함께 올리기
   - [ ] 공개 URL에서 새로고침·자산 경로·데이터 로딩 확인
 - [ ] 제출물은 **공개 URL 1개**, 지각 제출 불가 → 마감 전날까지 최종 URL 확정
 
