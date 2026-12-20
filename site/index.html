@@ -93,10 +93,11 @@ select{font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radi
 .note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:8px}
 .glist{display:grid;gap:8px}
 .gcard{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}
-.gcard b.l{grid-row:1/3;width:30px;height:30px;border-radius:9px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
+.gcard b.l{width:30px;height:30px;border-radius:9px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px}
 .gcard strong{font-size:13.5px}.gcard small{color:var(--muted);font-size:12px}
-.gcard .n{grid-row:1/3;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+.gcard .n{grid-column:3;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
 .gcard .sp{grid-column:1/4;margin-top:4px}
+.gcap{font-size:12.5px;color:var(--muted);margin:10px 0 6px;text-align:right}
 .gcard.on{border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 25%,transparent)}
 .members{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:6px;max-height:260px;overflow:auto}
 .members button{display:flex;align-items:center;gap:6px;border:0;background:none;padding:5px 2px;cursor:pointer;font-size:12.5px;text-align:left;border-bottom:1px solid #f0f2f4}
@@ -268,7 +269,7 @@ body.playing .legend{display:none}
 .rank{position:fixed;z-index:800;top:86px;right:60px;width:270px;background:rgba(255,255,255,.96);border-radius:12px;padding:10px 12px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.1)}
 .rank .seg{margin-bottom:6px}
 .rank .row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid #f0f2f4;cursor:pointer}
-.rank .row span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.rank .row span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
 .timeline{position:fixed;z-index:960;left:calc(var(--panel-w) + 28px);right:14px;bottom:82px;background:rgba(255,255,255,.97);border-radius:14px;padding:10px 14px 8px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 .timeline .row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .tbtn{width:40px;height:40px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:15px;font-weight:900;cursor:pointer}
@@ -364,6 +365,7 @@ body.playing .legend{display:none}
     <div class="ey">03 · 패턴 그룹</div>
     <h2>비슷한 하루를 보내는 역끼리</h2>
     <p>이용 규모를 지우고 ‘언제 타고 내리는가’(24시간 × 승차·하차 비중)만 남겨 묶었습니다. 이름은 지역 유형이 아니라 곡선 모양으로 붙였습니다. 그룹을 누르면 지도에서 그 역들만 남습니다.</p>
+    <p class="gcap" id="gcap"></p>
     <div class="glist" id="glist"></div>
     <div id="gdetail"></div>
     <p class="note" id="gnote"></p>
@@ -376,10 +378,10 @@ body.playing .legend{display:none}
     <p>분석 결과와 어긋난 사례 세 가지입니다. 이름이나 숫자를 누르면 그 해·그 역으로 지도가 열립니다.</p>
     <div class="story-intro"><span>발견</span><i>→</i><span>근거</span><i>→</i><span>지역 맥락</span><i>→</i><span>한계·다음 질문</span></div>
 
-    <details class="story" open><summary>① 평일엔 주거지, 주말엔 목적지 — 산 입구 역</summary>
-      <div class="tl">서울 전체는 주말 아침 하차가 14.3%p 줄지만, 산 입구 역 5곳은 거꾸로 늘어납니다.</div>
-      <div class="vz"><div class="cap">주말 − 평일, 아침(07–10시) 하차 비중 (%p)</div>
-        <div class="r dn"><span class="l">서울 전체</span><i style="--w:95.3%"></i><b>−14.3</b></div>
+    <details class="story" name="story" open><summary>① 평일엔 주거지, 주말엔 목적지 — 산 입구 역</summary>
+      <div class="tl">주말에는 하루 하차 중 아침이 차지하는 비중이 평균 14.3%p 줄지만, 산 가까운 역 5곳은 거꾸로 커집니다.</div>
+      <div class="vz"><div class="cap">주말 − 평일, 아침(07–10시) 하차 비중 (%p, 2022–2024년 학기)</div>
+        <div class="r dn"><span class="l">257곳 평균</span><i style="--w:95.3%"></i><b>−14.3</b></div>
         <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=6-독바위">독바위</a></span><i style="--w:32%"></i><b>+4.8</b></div>
         <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=7-도봉산">도봉산</a></span><i style="--w:22%"></i><b>+3.3</b></div>
         <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=4-불암산">불암산</a></span><i style="--w:16%"></i><b>+2.4</b></div>
@@ -387,9 +389,9 @@ body.playing .legend{display:none}
         <div class="r hi"><span class="l"><a href="index.html?v=compare&amp;y=2024&amp;st=3-구파발">구파발</a></span><i style="--w:6.7%"></i><b>+1.0</b></div>
       </div>
       <div class="steps">
-        <div><b>01 발견</b>1~8호선 257곳 중 8곳은 주말 쪽이 높습니다. 여러 번 검정한 것을 보정(Bonferroni)해도 유의한 <b>5곳은 모두 산 입구 역</b>입니다.</div>
-        <div><b>02 근거 확인</b>다섯 곳 모두 2024년 <b>F그룹</b>(아침 승차·저녁 하차 집중형)입니다. 바뀐 것은 양이 아니라 <b>언제 내리는가</b>입니다.
-          <span class="kv"><span><b>8.7→12.2%</b>독바위</span><span><b>11.2→15.3%</b>도봉산</span><span><b>65~74%</b>평일 대비 주말 인원</span></span></div>
+        <div><b>01 발견</b>1~8호선 257곳 중 8곳은 주말 쪽이 높습니다. 여러 번 검정한 것을 보정(Bonferroni)해도 유의한 <b>5곳은 모두 산 가까이에 있습니다.</b></div>
+        <div><b>02 근거 확인</b>다섯 곳 모두 2024년 <b>F그룹</b>(아침 승차·저녁 하차 집중형)입니다. 커진 것은 <b>비중</b>입니다. 하루 이용은 평일의 65~74%로 줄고, 검정 기간의 아침 하차 인원도 독바위(279 → 306명)만 늘었습니다. 아래는 2024년 한 해 평균이라 위 그래프의 3년 학기 값과 조금 다릅니다.
+          <span class="kv"><span><b>8.7→12.2%</b>독바위 아침 비중</span><span><b>11.2→15.3%</b>도봉산 아침 비중</span><span><b>65~74%</b>평일 대비 주말 인원</span></span></div>
         <div><b>03 지역 맥락</b>동네 일자리는 주민의 20~29%이고 1km 안에 대학도 없습니다. 모두 등산로 입구 가까이라, 주말 아침에 내리는 사람은 일하러 오는 사람일 가능성이 낮습니다.</div>
       </div>
       <details class="more"><summary>한계와 다음 질문 보기</summary>
@@ -402,7 +404,7 @@ body.playing .legend{display:none}
       </details>
     </details>
 
-    <details class="story"><summary>② 회사가인데 왜 A가 아닐까 — 강남·서울역</summary>
+    <details class="story" name="story"><summary>② 회사가인데 왜 A가 아닐까 — 강남·서울역</summary>
       <div class="tl">규칙으로는 ‘회사가’인 강남·서울역이 A그룹이 아니라 C그룹입니다. 특히 서울역은 동네 일자리 수로도 설명되지 않습니다.</div>
       <div class="vz"><div class="cap">06–09시 하차 몫 (%)</div>
         <div class="r hi"><span class="l">강남</span><i style="--w:56.5%"></i><b>11.3</b></div>
@@ -417,7 +419,7 @@ body.playing .legend{display:none}
       <div class="steps">
         <div><b>01 발견</b>처음 정한 규칙으로 2024년 ‘회사가’인 45곳 중 22곳은 A그룹, 17곳은 C그룹입니다. 규칙과 어긋난 80곳 중 평일 이용이 가장 많은 <a href="index.html?v=explore&amp;y=2024&amp;st=2-강남">강남</a>과 <a href="index.html?v=explore&amp;y=2024&amp;st=1-서울역">서울역</a>은 <b>C그룹(아침 하차·낮 활동형)</b>입니다.
           <span class="kv"><span><b>45곳</b>회사가 규칙</span><span><b>22곳</b>A그룹</span><span><b>17곳</b>C그룹</span></span></div>
-        <div><b>02 근거 확인</b>위 그래프처럼 아침 몫은 C 중심과 비슷하고 낮 몫은 A 중심보다 큽니다. 곡선 전체 차이도 C 중심과 더 가깝습니다(강남·서울역 모두 0.07, A 중심과는 0.12·0.15). 서울역의 주말 이용은 평일의 76%로 C그룹 중앙값(68%)에 가깝습니다.</div>
+        <div><b>02 근거 확인</b>위 그래프처럼 아침 몫은 C 중심과 비슷하고 낮 몫은 A 중심보다 큽니다. 서울역의 주말 이용은 평일의 76%로 C그룹 중앙값(68%)에 가깝습니다.</div>
         <div><b>03 지역 맥락</b>종사자밀도비(주민 100명당 일자리)의 2024년 중앙값은 A 516, C 336입니다. 강남(서초2동)은 331로 C와 같지만, 서울역(회현동)은 <b>1,163으로 A보다 두 배 넘게 커서</b> 동네 일자리 수만으로는 설명되지 않습니다.</div>
       </div>
       <details class="more"><summary>한계와 다음 질문 보기</summary>
@@ -431,7 +433,7 @@ body.playing .legend{display:none}
       </details>
     </details>
 
-    <details class="story"><summary>③ 코로나 2년, 잠시 다른 그룹이 된 역들</summary>
+    <details class="story" name="story"><summary>③ 코로나 2년, 잠시 다른 그룹이 된 역들</summary>
       <div class="tl">2019 → 2021년 사이 37곳이 그룹을 옮겼고, 그중 24곳은 2024년에 원래 그룹으로 돌아왔습니다.</div>
       <div class="vz"><div class="cap">명동역 하루 평균 이용 (명)</div>
         <div class="r neg"><span class="l"><a href="index.html?v=explore&amp;y=2019&amp;st=4-명동">2019 · C그룹</a></span><i style="--w:100%"></i><b>79,679</b></div>
@@ -454,7 +456,7 @@ body.playing .legend{display:none}
       </details>
     </details>
 
-    <div class="find"><b>대조</b>사람이 먼저 정한 ‘역 성격’ 규칙과 데이터가 묶은 그룹이 어긋나는 역은 2024년 201곳 중 80곳(40%)입니다. <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
+    <div class="find"><b>대조</b>사람이 먼저 정한 ‘역 성격’ 규칙과 데이터가 묶은 그룹이 어긋나는 역은 2024년 201곳 중 80곳(40%)입니다. 규칙이 틀렸다는 뜻이 아니라 두 분류가 보는 점이 다르다는 뜻입니다. <button data-go="types">규칙 vs 데이터 대조표 →</button></div>
     <p class="note">다른 후보: 같은 이름인데 호선마다 다른 그룹인 환승역, 주말에 오히려 더 붐비는 역(패턴 비교 화면의 목록), 평일인데 주말처럼 보인 근로자의 날(튜토리얼 02단계).</p>
   </section>
 
