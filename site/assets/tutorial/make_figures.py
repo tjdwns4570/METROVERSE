@@ -15,6 +15,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
+from matplotlib.ticker import NullFormatter
 
 matplotlib.use("Agg")
 HERE = Path(__file__).resolve().parent
@@ -32,7 +33,8 @@ for name in ["AppleGothic", "Apple SD Gothic Neo", "Malgun Gothic", "NanumGothic
         plt.rcParams["font.family"] = name
         break
 plt.rcParams.update({"axes.unicode_minus": False, "axes.spines.top": False, "axes.spines.right": False,
-                     "axes.grid": True, "grid.color": "#e3e7ea", "grid.linewidth": 0.6, "font.size": 10})
+                     "axes.grid": True, "grid.color": "#e3e7ea", "grid.linewidth": 0.6, "font.size": 10,
+                     "text.hinting": "no_hinting"})
 
 NH = len(M["meta"]["hours"])                    # 24시간 (04시부터 다음 날 03시까지)
 HOURS = M["meta"]["hours"]
@@ -144,7 +146,7 @@ def k_choice():
     ax.plot(k, [r["stability"] for r in rows], "o-", color="#0f766e", label="안정성 (역 단위 부트스트랩 ARI 평균)")
     ax.plot(k, [r["silhouette"] for r in rows], "s--", color="#7b8790", label="실루엣 (전체 표본)")
     ax.axhline(KS["meta"]["stab_min"], color="#0f766e", lw=0.8, ls=":")
-    ax.text(8.05, KS["meta"]["stab_min"], f" 기준 {KS['meta']['stab_min']}", va="center", fontsize=8)
+    ax.text(8.05, KS["meta"]["stab_min"], f"기준 {KS['meta']['stab_min']}", va="bottom", fontsize=8)
     for r in rows:
         if r["distinct_names"] < r["k"]:          # 이름이 겹치는 k: 늘어난 그룹이 모양으로 구분되지 않음
             ax.annotate(f"이름 {r['distinct_names']}종", (r["k"], r["stability"]), textcoords="offset points",
@@ -174,7 +176,7 @@ def group_effects():
     ax.set_yticks(y, [f"{r['letter']} {r['name']}" for r in rows], fontsize=8.5)
     ax.set_ylim(-0.5, len(rows) - 0.2)
     ax.set_xlabel("주말 - 평일, 07–10시 하차 비중 (%p)")
-    ax.set_title("학기 중(2022–2024) 주말에는 아침 하차 비중이 모든 그룹에서 줄지만, 줄어드는 크기는 그룹마다 10배 넘게 다르다", fontsize=10)
+    ax.set_title("학기 중(2022–2024) 주말에는 아침 하차 비중이 모든 그룹에서 줄지만, 아침에 많이 내리던 그룹일수록 더 크게 준다", fontsize=10)
     fig.tight_layout()
     fig.savefig(HERE / "fig_5_1_group_effects.png", dpi=150)
 
@@ -193,6 +195,7 @@ def context_ratio():
     ax.set_xscale("log")
     ticks = [20, 50, 100, 200, 500, 1000]
     ax.set_xticks(ticks, [str(t) for t in ticks])
+    ax.xaxis.set_minor_formatter(NullFormatter())          # 로그 눈금의 작은 눈금 글자가 겹치지 않게
     ax.set_ylim(-0.7, len(G) - 0.5)
     ax.set_yticks(y, [f"{g['letter']} {g['name']} ({g['n']}곳)" for g in G], fontsize=8.5)
     ax.set_xlabel("종사자밀도비 = 종사자 수 ÷ 주민 수 × 100 (로그 눈금) · 점 = 중앙값, 막대 = 사분위 범위")
