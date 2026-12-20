@@ -91,6 +91,9 @@ p code,li code,td code{background:var(--soft);border:1px solid var(--line);borde
 .stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:12px;padding:13px 15px 12px}
 .stat b{display:block;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--ac);font-variant-numeric:tabular-nums}
 .stat span{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:5px}
+/* 두 값 대비 카드("72% vs 27%"): 뒤 값은 흐리게 */
+.stat b .stat-vs{font-size:14px;font-weight:400;color:var(--muted);margin:0 6px}
+.stat b .stat-b2{font-style:normal;color:var(--muted)}
 .eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:22px 0}
 .eq .stat{flex:1;min-width:120px}
 .eq .stat b{font-size:30px}
@@ -175,11 +178,11 @@ h3{scroll-margin-top:70px}
   <div class="stats">
     <div class="stat"><b>6가지</b><span>서울 지하철 역이 보내는 하루의 모양 → <a href="#s4">STEP 04</a></span></div>
     <div class="stat"><b>−14.3%p</b><span>주말 아침(07–10시) 하차 비중이 평일보다 줄어든 정도 → <a href="#s5">STEP 05</a></span></div>
-    <div class="stat"><b>−72% / −27%</b><span>평일 값에서 줄어든 비율: A그룹 / F그룹 (−39.4%p / −3.4%p) → <a href="#s5">STEP 05</a></span></div>
+    <div class="stat"><b>72%<small class="stat-vs">vs</small><em class="stat-b2">27%</em></b><span>주말에 줄어든 아침 하차 (평일 대비) · A그룹 vs F그룹 → <a href="#s5">STEP 05</a></span></div>
     <div class="stat"><b>80곳 (40%)</b><span>사람이 정한 ‘역 성격’ 규칙과 다른 그룹에 묶인 역 (201곳 중) → <a href="#s6">STEP 06</a></span></div>
   </div>
   <figure><img src="assets/tutorial/fig_4_2_group_centers.png" alt="패턴 그룹 6개의 중심 곡선"><figcaption>이 튜토리얼이 만들어 내는 결과: 데이터가 스스로 묶은 여섯 가지 하루의 모양(STEP 04). 실선은 승차, 점선은 하차의 하루 중 비중.</figcaption></figure>
-  <p class="small">분량: 본문 약 4,000어절 · Python 코드 약 200줄 · 그림 7장 · 단계마다 지도에서 직접 해보기. 결과만 보고 싶다면 STEP 04 → 05 → 06 순으로 읽어도 됩니다.</p>
+  <p class="small">결과만 보고 싶다면 STEP 04 → 05 → 06 순으로 읽어도 됩니다.</p>
 
   <h2 class="mini">접근 방식</h2>
   <div class="vs">
