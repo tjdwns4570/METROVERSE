@@ -579,7 +579,8 @@
 
   /* ---------------------------------------------------------------- 역 성격 (팀 메모의 다섯 성격, analysis/pipeline_type.py와 같은 규칙) */
   const TY = window.TYPE || null;
-  const TCOL = { univ: "#8457c9", shop: "#e5763a", biz: "#26389b", home: "#2f9e6e", xfer: "#c79a1a", mix: "#9aa4ac" };
+  // 패턴 그룹 색(GC)과 겹치지 않게 고른 색: 교차표에서 같은 색이 같은 뜻으로 읽히지 않도록
+  const TCOL = { univ: "#c2408f", shop: "#8a5a3c", biz: "#0e8fa8", home: "#3d9140", xfer: "#7f8f14", mix: "#9aa4ac" };
   const TNAME = TY ? Object.fromEntries(TY.meta.types.map((t) => [t.key, t.name])) : {};
   S.T = TY ? { ...TY.meta.defaults } : {};
   let tCache = {};
@@ -892,8 +893,9 @@
 
   function renderGroups() {
     const Y = M.years[S.year];
+    $("#gcap").textContent = `숫자 = ${S.year}년에 6개월 이상 관측한 역 수`;
     $("#glist").innerHTML = G.map((g) => `<button class="gcard${S.group === g.id ? " on" : ""}" style="--g:${GC[g.id]}" data-group="${g.id}">
-      <b class="l">${g.letter}</b><strong>${g.name}</strong><span class="n">${Y.groups[g.id]}</span><small>${S.year}년 · 6개월 이상 관측한 역</small><span class="sp" data-spark="${g.id}"></span></button>`).join("");
+      <b class="l">${g.letter}</b><strong>${g.name}</strong><span class="n">${Y.groups[g.id]}</span><span class="sp" data-spark="${g.id}"></span></button>`).join("");
     document.querySelectorAll("[data-spark]").forEach((e) => { const g = G[+e.dataset.spark]; spark(e, g.on, g.off, GC[g.id]); });
     if (S.group !== null) {
       const mem = Object.entries(Y.st).filter(([, d]) => d.g === S.group).sort((a, b) => b[1].fit - a[1].fit);
